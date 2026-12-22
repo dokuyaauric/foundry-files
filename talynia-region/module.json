@@ -1,0 +1,91 @@
+{
+  "id": "talynia-region",
+  "title": "Talynia Region",
+  "description": "Talynia Region content for the Poké-RP system: Talynia's Pokémon and regional forms, items, moves and abilities.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ryrin"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.364"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "poke-rp",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.0.17"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/talynia-region.mjs"
+  ],
+  "packs": [
+    {
+      "name": "pokemon",
+      "label": "Talynia Pokémon",
+      "path": "packs/pokemon",
+      "type": "Actor",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "moves",
+      "label": "Talynia Moves",
+      "path": "packs/moves",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "abilities",
+      "label": "Talynia Abilities",
+      "path": "packs/abilities",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "items",
+      "label": "Talynia Items",
+      "path": "packs/items",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Talynia Region",
+      "sorting": "m",
+      "color": "#5b3f8c",
+      "packs": [
+        "pokemon",
+        "moves",
+        "abilities",
+        "items"
+      ]
+    }
+  ],
+  "url": "https://github.com/dokuyaauric/foundry-files",
+  "manifest": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/talynia-module.json",
+  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/talynia-region.zip"
+}

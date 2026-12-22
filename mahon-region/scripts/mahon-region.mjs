@@ -53,3 +53,21 @@ Hooks.on("deleteCombat", async (combat) => {
     content: `<p>${cured.join(", ")} ${cured.length === 1 ? "was" : "were"} cleansed by the Cleansing Cloth!</p>`
   });
 });
+
+/** Female art: a Pokémon whose gender is set to Female switches to its female art (and back), unless it uses custom art. */
+const FEMALE_ART = {
+  "Chardinal": { normal: "modules/mahon-region/images/pokemon/chardinal.png", female: "modules/mahon-region/images/pokemon/chardinal-female.png" }
+};
+Hooks.on("updateActor", async (actor, changes, options, userId) => {
+  if (userId !== game.user.id || actor.type !== "pokemon" || !foundry.utils.hasProperty(changes, "system.gender")) return;
+  const art = FEMALE_ART[actor.system.species];
+  if (!art) return;
+  const [from, to] = actor.system.gender === "female" ? [art.normal, art.female] : [art.female, art.normal];
+  const update = {};
+  if (actor.img === from) update.img = to;
+  if (!actor.isToken && actor.prototypeToken.texture.src === from) update["prototypeToken.texture.src"] = to;
+  if (Object.keys(update).length) await actor.update(update);
+  for (const token of actor.getActiveTokens(false, true)) {
+    if (token.isOwner && token.texture.src === from) await token.update({ "texture.src": to });
+  }
+});

@@ -1,9 +1,11 @@
-# Pushing a tag that starts with "release-" builds both packages and publishes them as a GitHub release.
-# Foundry reads the manifests from the newest release, so every release carries both the system and the module.
+# Whenever Poké-RP's or Mahon Region's version changes on main, build both packages and publish them as one
+# GitHub release. Foundry reads the manifests from the newest release, so every release carries both.
 name: Release
 on:
   push:
-    tags: ["release-*"]
+    branches: [main]
+    paths: ["poke-rp/system.json", "mahon-region/module.json"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,11 +19,16 @@ jobs:
           zip -qr mahon-region.zip mahon-region -x '*/LOCK'
           cp poke-rp/system.json system.json
           cp mahon-region/module.json module.json
-          echo "PRP=$(jq -r .version system.json)" >> "$GITHUB_ENV"
-          echo "MAHON=$(jq -r .version module.json)" >> "$GITHUB_ENV"
+          PRP=$(jq -r .version system.json); MAHON=$(jq -r .version module.json)
+          echo "PRP=$PRP" >> "$GITHUB_ENV"; echo "MAHON=$MAHON" >> "$GITHUB_ENV"
+          echo "TAG=release-prp$PRP-mahon$MAHON" >> "$GITHUB_ENV"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" poke-rp.zip system.json mahon-region.zip module.json \
-            --title "Poké-RP $PRP + Mahon Region $MAHON" --notes "Poké-RP $PRP and Mahon Region $MAHON." --latest
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" poke-rp.zip system.json mahon-region.zip module.json --clobber
+          else
+            gh release create "$TAG" poke-rp.zip system.json mahon-region.zip module.json --target "$GITHUB_SHA" \
+              --title "Poké-RP $PRP + Mahon Region $MAHON" --notes "Poké-RP $PRP and Mahon Region $MAHON." --latest
+          fi

@@ -25,3 +25,6 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 
 ### 1.0.4
 - Level-up learnsets for all 101 Mahon Pokémon (from the Mahon Region Stats workbook), so raising one from level 1 teaches its moves (needs Poké-RP 1.0.7). Granboa's "New Move" and Domaze's "Form Move (click)" are placeholders in the workbook and are skipped.
+
+### 1.0.5
+- **Cleansing Cloth** is now a real held item: when an encounter ends, a Pokémon holding it is cured of poisoning, paralysis, sleep and burns (a chat message says who was cleansed). It's still what Ducklett (Mahonian Form) holds to evolve into Scrubbaduck.

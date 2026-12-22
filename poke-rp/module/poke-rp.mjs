@@ -3,7 +3,7 @@
  * A rules-light Foundry VTT system forked from foundry-pokerole 0.8.0 (MIT).
  */
 import { CONFIG_PL, PATH, SYSTEM_ID } from "./helpers/config.mjs";
-import { PokemonData, TrainerData, MoveData, AbilityData, ItemData } from "./data/models.mjs";
+import { PokemonData, TrainerData, MoveData, AbilityData, ItemData, RibbonData } from "./data/models.mjs";
 import { PokeRPActor, PokeRPItem } from "./documents/documents.mjs";
 import { PokeRPActorSheet } from "./sheets/actor-sheet.mjs";
 import { PokeRPItemSheet } from "./sheets/item-sheet.mjs";
@@ -19,7 +19,7 @@ Hooks.once("init", async () => {
   CONFIG.Actor.collection = pokemonImportsGetNewIds(CONFIG.Actor.collection);
   CONFIG.Item.documentClass = PokeRPItem;
   CONFIG.Actor.dataModels = { pokemon: PokemonData, trainer: TrainerData };
-  CONFIG.Item.dataModels = { move: MoveData, ability: AbilityData, item: ItemData };
+  CONFIG.Item.dataModels = { move: MoveData, ability: AbilityData, item: ItemData, ribbon: RibbonData };
   CONFIG.Actor.trackableAttributes = {
     pokemon: { bar: ["hp", "will"], value: ["level"] },
     trainer: { bar: [], value: ["money"] }
@@ -132,3 +132,23 @@ Hooks.on("renderPause", pokeballPause);       // older name, just in case
 
 // One-time: placed tokens pick up the WebP species art (Poké-RP 1.0.8).
 Hooks.once("ready", () => migratePlacedTokens().catch(err => console.error("Poké-RP | Token art update failed", err)));
+
+// Dynamax: turning the Dynamaxed condition on makes the Pokémon's tokens twice as big; turning it off restores them.
+// (Done by the user who changed the condition, for tokens they can edit.)
+async function dynamaxTokens(effect, on, userId) {
+  if (userId !== game.user.id || !effect.statuses?.has("dynamax")) return;
+  const actor = effect.parent;
+  if (!(actor instanceof Actor) || actor.type !== "pokemon") return;
+  for (const token of actor.getActiveTokens(false, true)) {
+    if (!token.isOwner) continue;
+    const saved = token.getFlag(SYSTEM_ID, "preDynamaxScale");
+    if (on && !saved) {
+      await token.update({ "texture.scaleX": token.texture.scaleX * 2, "texture.scaleY": token.texture.scaleY * 2,
+        [`flags.${SYSTEM_ID}.preDynamaxScale`]: { x: token.texture.scaleX, y: token.texture.scaleY } });
+    } else if (!on && saved) {
+      await token.update({ "texture.scaleX": saved.x, "texture.scaleY": saved.y, [`flags.${SYSTEM_ID}.-=preDynamaxScale`]: null });
+    }
+  }
+}
+Hooks.on("createActiveEffect", (effect, options, userId) => dynamaxTokens(effect, true, userId));
+Hooks.on("deleteActiveEffect", (effect, options, userId) => dynamaxTokens(effect, false, userId));

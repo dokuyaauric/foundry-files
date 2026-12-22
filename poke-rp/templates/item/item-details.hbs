@@ -48,6 +48,16 @@
   </div>
   {{/if}}
 
+  {{#if isRibbon}}
+  <div class="prp-row">
+    <label class="prp-field">Kind <select name="system.kind">{{selectOptions ribbonKinds selected=system.kind}}</select></label>
+    <label class="prp-field">Group <select name="system.category">{{selectOptions ribbonCategories selected=system.category}}</select></label>
+  </div>
+  <label class="prp-field">Title <input type="text" name="system.title" value="{{system.title}}" placeholder="e.g. the Sleepy (shown after the Pokémon's name)" /></label>
+  <label class="prp-field">How it's earned <input type="text" name="system.howObtained" value="{{system.howObtained}}" placeholder="e.g. Found on Pokémon met at night." /></label>
+  {{#if owned}}<label class="prp-field">Earned <input type="text" name="system.earned" value="{{system.earned}}" placeholder="When or where this Pokémon earned it" /></label>{{/if}}
+  {{/if}}
+
   {{#if isItem}}
   <div class="prp-row">
     <label class="prp-field">Pocket <select name="system.pocket">{{selectOptions pockets selected=system.pocket}}</select></label>

@@ -1,0 +1,27 @@
+{{!-- Pokémon Ribbons tab: Ribbons and marks it has earned; one title can be shown with its name --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="prp-ribbons-tab">
+    {{#each ribbonGroups as |group|}}
+    <fieldset class="prp-ribbon-group">
+      <legend>{{group.label}} <span class="prp-ribbon-count">{{group.items.length}}</span>
+        {{#if @root.editable}}<a data-action="createItem" data-type="ribbon" data-kind="{{group.kind}}" title="Create a custom {{#if (eq group.kind "mark")}}mark{{else}}Ribbon{{/if}}"><i class="fas fa-plus"></i></a>{{/if}}
+      </legend>
+      <div class="prp-ribbon-grid">
+        {{#each group.items as |r|}}
+        <div class="prp-ribbon{{#if r.shown}} shown{{/if}}" data-item-id="{{r.item.id}}" draggable="true"
+             data-tooltip="<strong>{{r.item.name}}</strong>{{#if r.title}}<br><em>{{r.title}}</em>{{/if}}{{#if r.item.system.earned}}<br>Earned: {{r.item.system.earned}}{{/if}}">
+          <a class="prp-ribbon-img" data-action="useItem"><img src="{{r.item.img}}" alt="{{r.item.name}}"></a>
+          <span class="prp-ribbon-name">{{r.item.name}}</span>
+          <span class="prp-ribbon-controls">
+            {{#if r.title}}<a data-action="showTitle" class="prp-title-toggle{{#if r.shown}} active{{/if}}" title="{{#if r.shown}}Hide{{else}}Show{{/if}} the title &quot;{{r.title}}&quot;"><i class="fa{{#if r.shown}}s{{else}}r{{/if}} fa-star"></i></a>{{/if}}
+            {{#if @root.editable}}<a data-action="editItem" title="Edit"><i class="fas fa-edit"></i></a><a data-action="deleteItem" title="Remove"><i class="fas fa-trash"></i></a>{{/if}}
+          </span>
+        </div>
+        {{else}}<p class="hint">{{group.empty}}</p>
+        {{/each}}
+      </div>
+    </fieldset>
+    {{/each}}
+    <p class="hint">Drag Ribbons and marks here from the Ribbons &amp; Marks compendium. The ☆ shows a title with the Pokémon's name, like in the games.</p>
+  </div>
+</section>

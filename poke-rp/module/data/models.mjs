@@ -38,6 +38,10 @@ export class PokemonData extends foundry.abstract.TypeDataModel {
       weight: new NumberField({ required: true, initial: 0, min: 0 }),
       gender: new StringField({ required: true, initial: "neutral", choices: Object.keys(CONFIG_PL.genders) }),
       nature: new StringField({ required: true, initial: "hardy", choices: Object.keys(CONFIG_PL.natures) }),
+      // A mint's nature: its stat changes replace the nature's (blank = no mint).
+      mint: new StringField({ required: true, blank: true, initial: "", choices: Object.keys(CONFIG_PL.mints) }),
+      // The Ribbon or mark whose title is shown with the Pokémon's name (an embedded item id; blank = none).
+      shownTitle: text(),
       variation: new StringField({ required: true, initial: "none", choices: Object.keys(CONFIG_PL.variations) }),
       activeAbility: text(),
       activeItem: text(),
@@ -168,6 +172,22 @@ export class AbilityData extends foundry.abstract.TypeDataModel {
       flavor: text(),
       description: new HTMLField({ required: true, initial: "" }),
       hidden: new BooleanField({ initial: false })
+    };
+  }
+}
+
+/** A Ribbon or mark a Pokémon has earned. Its title ("the Sleepy") can be shown with the Pokémon's name. */
+export class RibbonData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      description: new HTMLField({ required: true, initial: "" }),
+      kind: new StringField({ required: true, initial: "ribbon", choices: Object.keys(CONFIG_PL.ribbonKinds) }),
+      category: new StringField({ required: true, initial: "Custom", choices: Object.keys(CONFIG_PL.ribbonCategories) }),
+      // Title it grants, without the Pokémon's name, e.g. "the Sleepy" (blank = no title).
+      title: text(),
+      // How it's earned (from the games), and when/where this Pokémon earned it.
+      howObtained: text(),
+      earned: text()
     };
   }
 }

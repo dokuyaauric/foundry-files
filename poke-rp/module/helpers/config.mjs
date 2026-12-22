@@ -64,6 +64,10 @@ CONFIG_PL.pockets = {
   evolutionItem: "Evolution Items", item: "Items", keyItem: "Key Items", technicalMachine: "Technical Machines"
 };
 
+// Ribbons & Marks: kinds and the groups shown on a Pokémon's Ribbons tab.
+CONFIG_PL.ribbonKinds = { ribbon: "Ribbon", mark: "Mark" };
+CONFIG_PL.ribbonCategories = { League: "League", Contest: "Contest", Battle: "Battle", Memorial: "Memorial", Gift: "Gift", Mark: "Mark", Custom: "Custom" };
+
 CONFIG_PL.genders = { neutral: "None", male: "Male", female: "Female", genderless: "Genderless" };
 CONFIG_PL.genderImages = {
   male: `${PATH}/images/icons/msymbol2.png`,
@@ -85,6 +89,18 @@ CONFIG_PL.natures = Object.fromEntries([
   "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet", "Bashful", "Rash", "Calm", "Gentle", "Sassy", "Careful", "Quirky"
 ].map(n => [n.toLowerCase(), n]));
 
+/** Nature effects, in the games' order: each row raises one stat, each column lowers one (same stat = no change).
+ *  Flavours: a nature likes the flavour of the stat it raises and dislikes the one it lowers. */
+const NATURE_ORDER = ["atk", "def", "spe", "spa", "spd"];
+const FLAVORS = { atk: "Spicy", def: "Sour", spe: "Sweet", spa: "Dry", spd: "Bitter" };
+CONFIG_PL.natureEffects = Object.fromEntries(Object.keys(CONFIG_PL.natures).map((key, i) => {
+  const up = NATURE_ORDER[Math.floor(i / 5)], down = NATURE_ORDER[i % 5];
+  return [key, up === down ? { up: null, down: null, likes: null, dislikes: null }
+    : { up, down, likes: FLAVORS[up], dislikes: FLAVORS[down] }];
+}));
+// Mints: a Pokémon given a mint keeps its nature (and its tastes) but gets the mint's stat changes.
+CONFIG_PL.mints = { "": "No mint", ...Object.fromEntries(Object.entries(CONFIG_PL.natures).map(([k, n]) => [k, `${n} Mint`])) };
+
 CONFIG_PL.statLabels = { hp: "HP", atk: "Attack", def: "Defense", spa: "Sp. Atk", spd: "Sp. Def", spe: "Speed" };
 CONFIG_PL.statColors = { hp: "#69dc12", atk: "#efcc18", def: "#e86412", spa: "#14c3f1", spd: "#4a6adf", spe: "#d51dad" };
 
@@ -99,7 +115,8 @@ CONFIG_PL.statusEffects = [
   { id: "frozen", name: "Frozen", img: `${PATH}/images/ailments/frozen.svg` },
   { id: "confused", name: "Confused", img: "icons/svg/daze.svg" },
   { id: "flinch", name: "Flinched", img: "icons/svg/stoned.svg" },
-  { id: "infatuated", name: "Infatuated", img: "icons/svg/regen.svg" }
+  { id: "infatuated", name: "Infatuated", img: "icons/svg/regen.svg" },
+  { id: "dynamax", name: "Dynamaxed", img: `${PATH}/images/ailments/dynamax.svg` }
 ];
 
 /** Poké Balls a Pokémon can be caught in (value: item image name). Blank = not recorded. */

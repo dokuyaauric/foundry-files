@@ -63,7 +63,12 @@
     <div class="pokedex-number-name"><span class="number-sign">Character Data</span></div>
     <div class="pokedex">
       <div class="inner-list">
-        <fieldset><legend>Nature</legend><select name="system.nature">{{selectOptions natures selected=system.nature}}</select></fieldset>
+        <fieldset class="prp-nature"><legend>Nature</legend>
+          <select name="system.nature">{{selectOptions natures selected=system.nature}}</select>
+          <select name="system.mint" class="prp-mint{{#if system.mint}} active{{/if}}" title="A mint changes which stats the nature affects">{{selectOptions mints selected=system.mint}}</select>
+          <div class="prp-nature-effect">{{natureInfo.effect}}{{#if natureInfo.mint}} <em>({{natureInfo.mint}})</em>{{/if}}</div>
+          <div class="prp-nature-tastes">{{natureInfo.tastes}}</div>
+        </fieldset>
         <fieldset><legend>Gender</legend><select name="system.gender">{{selectOptions genders selected=system.gender}}</select></fieldset>
         <fieldset><legend>Variation</legend><select name="system.variation">{{selectOptions variations selected=system.variation}}</select></fieldset>
       </div>

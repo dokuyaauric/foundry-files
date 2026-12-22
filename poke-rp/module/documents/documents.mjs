@@ -98,6 +98,10 @@ export class PokeRPItem extends Item {
     } else if (this.type === "item") {
       properties.push(CONFIG_PL.pockets[s.pocket] ?? s.pocket);
       if (this.actor) properties.push(`Quantity: ${s.quantity}`);
+    } else if (this.type === "ribbon") {
+      properties.push(s.kind === "mark" ? "Mark" : `${CONFIG_PL.ribbonCategories[s.category] ?? ""} Ribbon`.trim());
+      if (s.title) properties.push(`Title: ${this.actor ? this.actor.name + " " : ""}${s.title}`);
+      if (s.earned) properties.push(`Earned: ${s.earned}`);
     } else if (this.type === "ability" && s.hidden) {
       properties.push("Hidden Ability");
     }

@@ -35,6 +35,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       trainMove: PokeRPActorSheet.#onTrainMove,
       learnTrainedMove: PokeRPActorSheet.#onLearnTrainedMove,
       clearTeamMember: PokeRPActorSheet.#onClearTeamMember,
+      showTitle: PokeRPActorSheet.#onShowTitle,
       pokemonCenter: PokeRPActorSheet.#onPokemonCenter,
       openTeamMember: PokeRPActorSheet.#onOpenTeamMember,
       evolve: PokeRPActorSheet.#onEvolve,
@@ -56,6 +57,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     biography: { template: `${PATH}/templates/actor/actor-biography.hbs`, scrollable: [""] },
     pokedex: { template: `${PATH}/templates/actor/actor-pokedex.hbs`, scrollable: ["", ".prp-dex-scroll"] },
     training: { template: `${PATH}/templates/actor/actor-training.hbs`, scrollable: [""] },
+    ribbons: { template: `${PATH}/templates/actor/actor-ribbons.hbs`, scrollable: [""] },
     team: { template: `${PATH}/templates/actor/actor-team.hbs`, scrollable: [""] }
   };
 
@@ -65,7 +67,8 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       { id: "moves", icon: "fa-solid fa-fist-raised", label: "Moves" },
       { id: "items", icon: "fa-solid fa-suitcase", label: "Items" },
       { id: "biography", icon: "fa-solid fa-book", label: "Biography" },
-      { id: "training", icon: "fa-solid fa-dumbbell", label: "Training" }
+      { id: "training", icon: "fa-solid fa-dumbbell", label: "Training" },
+      { id: "ribbons", icon: "fa-solid fa-award", label: "Ribbons" }
     ],
     trainer: [
       { id: "biography", icon: "fa-solid fa-book", label: "Biography" },
@@ -126,6 +129,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       genders: CONFIG_PL.genders,
       trainerGenders: CONFIG_PL.trainerGenders,
       natures: CONFIG_PL.natures,
+      mints: CONFIG_PL.mints,
       variations: CONFIG_PL.variations,
       variationImage: CONFIG_PL.variationImages[system.variation] ?? null,
       variationLabel: CONFIG_PL.variations[system.variation] ?? ""
@@ -137,6 +141,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       context.pokeBallImg = system.pokeBall ? `${PATH}/images/items/${system.pokeBall}.png` : null;
       context.pokeBallLabel = CONFIG_PL.pokeBalls[system.pokeBall] ?? "";
       context.friendshipHearts = [1, 2, 3, 4, 5].map(n => ({ value: n, filled: (system.friendship ?? 0) >= n }));
+      context.natureInfo = this._natureInfo();
     }
     if (actor.type === "trainer") {
       const typeImg = t => `${PATH}/images/types/${t && t !== "none" ? t : "none"}.svg`;
@@ -153,6 +158,17 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     const moves = items.filter(i => i.type === "move");
     context.abilities = items.filter(i => i.type === "ability");
     context.gear = items.filter(i => i.type === "item");
+    if (actor.type === "pokemon") {
+      const ribbons = items.filter(i => i.type === "ribbon");
+      const row = r => ({ item: r, title: r.system.title ? r.system.title.replace("[Trainer]", "Trainer") : "", shown: r.id === system.shownTitle });
+      context.ribbonGroups = [
+        { label: "Ribbons", kind: "ribbon", empty: "No Ribbons yet.", items: ribbons.filter(r => r.system.kind === "ribbon").map(row) },
+        { label: "Marks", kind: "mark", empty: "No marks yet.", items: ribbons.filter(r => r.system.kind === "mark").map(row) }
+      ];
+      context.ribbonCount = ribbons.length;
+      const shown = actor.items.get(system.shownTitle);
+      context.shownTitle = shown?.system.title ? shown.system.title.replace("[Trainer]'s", `${system.originalTrainer || "Trainer"}'s`) : "";
+    }
 
     const moveRow = m => ({
       item: m,
@@ -194,6 +210,9 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
         percent: Math.min(100, Math.round(100 * (s.gameStats[key] ?? 0) / 255))
       }));
       context.statTotal = s.statTotal;
+      const fx = this._natureInfo();
+      for (const row of context.statRows) row.nature = row.key === fx.up ? "up" : row.key === fx.down ? "down" : "";
+      context.natureInfo = fx;
       const ability = this.actor.items.get(s.activeAbility) ?? this.actor.items.find(i => i.type === "ability");
       context.matchups = getTypeMatchups(s.types, ability?.name);
     }
@@ -291,6 +310,20 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   changeTab(tab, group, options) {
     super.changeTab(tab, group, options);
     if (tab === "pokedex") this._limitDexLists();
+  }
+
+  /** The nature's stat changes (from the mint, if it has one) and its tastes, for display. */
+  _natureInfo() {
+    const s = this.actor.system;
+    const nature = CONFIG_PL.natureEffects[s.nature] ?? {};
+    const stats = s.mint ? (CONFIG_PL.natureEffects[s.mint] ?? {}) : nature;
+    const L = CONFIG_PL.statLabels;
+    return {
+      name: CONFIG_PL.natures[s.nature] ?? "", mint: s.mint ? CONFIG_PL.mints[s.mint] : "",
+      up: stats.up, down: stats.down,
+      effect: stats.up ? `+${L[stats.up]}, −${L[stats.down]}` : "No stat changes",
+      tastes: nature.likes ? `Likes ${nature.likes.toLowerCase()} food, dislikes ${nature.dislikes.toLowerCase()} food` : "Likes all food"
+    };
   }
 
   /** Contacts and Apps show 6 entries at a time (measured closed), then scroll. */
@@ -415,8 +448,12 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       else system.learned = true;
     }
     if (type === "item" && target.dataset.pocket) system.pocket = target.dataset.pocket;
-    const name = { move: "New Move", ability: "New Ability", item: "New Item" }[type];
-    const [item] = await this.actor.createEmbeddedDocuments("Item", [{ name, type, system }]);
+    const mark = type === "ribbon" && target.dataset.kind === "mark";
+    if (type === "ribbon") Object.assign(system, { kind: mark ? "mark" : "ribbon", category: mark ? "Mark" : "Custom" });
+    const name = { move: "New Move", ability: "New Ability", item: "New Item", ribbon: mark ? "New Mark" : "New Ribbon" }[type];
+    const data = { name, type, system };
+    if (type === "ribbon") data.img = `${PATH}/images/ribbons/${mark ? "rare-mark" : "classic-ribbon"}.webp`;
+    const [item] = await this.actor.createEmbeddedDocuments("Item", [data]);
     item?.sheet.render(true);
   }
 
@@ -458,7 +495,32 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   static async #onEvolve(event, target) {
     if (!this.isEditable) return;
-    return evolvePokemon(this.actor, target.dataset.species, target.dataset.kind);
+    const { species, kind } = target.dataset;
+    if (kind === "mega") {
+      const problem = this._megaRequirement(species);
+      if (problem) return ui.notifications.warn(problem);
+    }
+    return evolvePokemon(this.actor, species, kind);
+  }
+
+  /** Mega Evolving needs the right Mega Stone held (or, for Rayquaza, knowing Dragon Ascent). Returns why not, or null. */
+  _megaRequirement(species) {
+    const s = this.actor.system;
+    const extra = CONFIG_PL.extraEvolutions?.[s.species] ?? [];
+    const link = [...(s.evolutions ?? []), ...extra].find(e => e.direction === "to" && e.kind === "mega" && e.species === species);
+    if (!link) return null;
+    const norm = n => (n ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const needsMove = /^knows (.+)$/i.exec(link.item ?? "")?.[1] ?? link.move;
+    if (needsMove) {
+      const knows = this.actor.items.some(i => i.type === "move" && i.system.learned && norm(i.name) === norm(needsMove));
+      return knows ? null : `${this.actor.name} needs to know ${needsMove} to Mega Evolve into ${species}.`;
+    }
+    const stone = link.item || link.method;
+    if (!stone) return null;
+    const held = this.actor.items.get(s.activeItem);
+    if (held && norm(held.name) === norm(stone)) return null;
+    return `${this.actor.name} needs to be holding ${stone} to Mega Evolve into ${species}.`
+      + (held ? ` It's holding ${held.name}.` : " It isn't holding anything.");
   }
 
   static async #onToggleBadge(event, target) {
@@ -493,6 +555,13 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   /** Status icons in a Pokémon's header: toggle the same condition the token uses. */
   static async #onToggleStatus(event, target) {
     await this.actor.toggleStatusEffect(target.dataset.status);
+  }
+
+  /** Ribbons tab: show this Ribbon's or mark's title with the Pokémon's name (click again to hide it). */
+  static async #onShowTitle(event, target) {
+    const item = this._itemFrom(target);
+    if (!item) return;
+    await this.actor.update({ "system.shownTitle": this.actor.system.shownTitle === item.id ? "" : item.id });
   }
 
   /** Team tab: heal every team member to full HP and EN and clear their status conditions. */

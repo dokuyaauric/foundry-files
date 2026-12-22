@@ -5,7 +5,7 @@
       <legend>Base Stats</legend>
       {{#each statRows as |stat|}}
       <div class="rl-stat-row">
-        <label for="{{@root.id}}-stat-{{stat.key}}">{{stat.label}}</label>
+        <label for="{{@root.id}}-stat-{{stat.key}}" class="{{#if stat.nature}}prp-nature-{{stat.nature}}{{/if}}"{{#if stat.nature}} title="{{#if (eq stat.nature "up")}}Raised{{else}}Lowered{{/if}} by {{#if @root.natureInfo.mint}}{{@root.natureInfo.mint}}{{else}}{{@root.natureInfo.name}} nature{{/if}}"{{/if}}>{{stat.label}}{{#if (eq stat.nature "up")}} <i class="fas fa-caret-up"></i>{{/if}}{{#if (eq stat.nature "down")}} <i class="fas fa-caret-down"></i>{{/if}}</label>
         <input id="{{@root.id}}-stat-{{stat.key}}" type="number" min="0" name="system.gameStats.{{stat.key}}" value="{{stat.value}}">
         <div class="rl-stat-track"><div class="rl-stat-fill" style="width: {{stat.percent}}%; background: {{stat.color}};"></div></div>
       </div>

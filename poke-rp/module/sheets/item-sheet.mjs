@@ -38,7 +38,8 @@ export class PokeRPItemSheet extends HandlebarsApplicationMixin(foundry.applicat
     const s = item.system;
     Object.assign(context, {
       item, system: s, editable: this.isEditable,
-      isMove: item.type === "move", isAbility: item.type === "ability", isItem: item.type === "item",
+      isMove: item.type === "move", isAbility: item.type === "ability", isItem: item.type === "item", isRibbon: item.type === "ribbon",
+      ribbonKinds: CONFIG_PL.ribbonKinds, ribbonCategories: CONFIG_PL.ribbonCategories,
       owned: !!item.actor,
       types: CONFIG_PL.typeLabels, categories: CONFIG_PL.moveCategories, targets: CONFIG_PL.moveTargets,
       pockets: CONFIG_PL.pockets,

@@ -31,3 +31,6 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 
 ### 1.0.6
 - Cleansing Cloth also cures freezing, so it now clears every non-volatile status condition when an encounter ends.
+
+### 1.0.7
+- Mahon Pokémon carry the new Mint and Ribbon-title fields from Poké-RP 1.0.14.

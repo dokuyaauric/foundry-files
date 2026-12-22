@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="200" height="200">
+  <!-- Dynamax: a swirling cloud above a rising arrow, in white like the other condition icons -->
+  <path fill="white" d="M11 20c-4 0-7-3-7-6.5S7 7 11 7c1-3.5 4.5-6 8.5-6 4.6 0 8.4 3.3 9 7.6C29.6 8.2 30.8 8 32 8c4.4 0 8 3.1 8 6.5S36.4 21 32 21z"/>
+  <path fill="white" d="M22 23l9 9h-5.5v11h-7V32H13z"/>
+</svg>

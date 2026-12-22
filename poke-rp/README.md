@@ -118,3 +118,10 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.13
 - Every Pokémon brought in from a compendium becomes a new actor with its own ID, so adding a second Charmander (or Raichu, or anything) no longer asks to replace the first one.
+
+### 1.0.14
+- **Nature effects and mints:** the Biography tab shows what a Pokémon's nature does (e.g. "+Attack, −Sp. Atk") and the flavours it likes and dislikes. A new Mint dropdown changes which stats the nature affects (the nature and its tastes stay). On the Stats tab the raised stat is marked in red with ▲ and the lowered one in blue with ▼.
+- **Gigantamax forms** for all 34 Gigantamax Pokémon (HOME art, normal and shiny), in a new "Gigantamax Forms" folder. Each base Pokémon gets a "Changes into" link and the Gigantamax form a "Reverts to" link, like other temporary forms.
+- **Dynamax:** a new Dynamaxed condition. Turning it on makes the Pokémon's tokens twice as big; turning it off shrinks them back.
+- **Ribbons & Marks:** a new compendium with Scarlet/Violet's 60 Ribbons and 53 marks (in-game descriptions and titles), and a Ribbons tab on Pokémon. Drag them in; the ☆ on one shows its title under the Pokémon's name (e.g. "the Sleepy"). You can also make custom Ribbons and marks.
+- **Mega Evolution needs the Mega Stone:** a Pokémon can only Mega Evolve while holding the right Mega Stone (Rayquaza needs to know Dragon Ascent).

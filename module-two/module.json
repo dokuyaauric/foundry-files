@@ -1,8 +1,8 @@
 {
-  "id": "mahon-region",
-  "title": "Mahon Region",
-  "description": "Mahon Region content for the Poké-RP system: Mahon's Pokémon and Mahon Forms, the Mahon TM list, and Mahon's new moves and abilities.",
-  "version": "1.0.8",
+  "id": "talynia-region",
+  "title": "Talynia Region",
+  "description": "Talynia Region content for the Poké-RP system: Talynia's Pokémon and regional forms, items, moves and abilities.",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "Ryrin"
@@ -18,18 +18,18 @@
         "id": "poke-rp",
         "type": "system",
         "compatibility": {
-          "minimum": "1.0.4"
+          "minimum": "1.0.17"
         }
       }
     ]
   },
   "esmodules": [
-    "scripts/mahon-region.mjs"
+    "scripts/talynia-region.mjs"
   ],
   "packs": [
     {
       "name": "pokemon",
-      "label": "Mahon Pokémon",
+      "label": "Talynia Pokémon",
       "path": "packs/pokemon",
       "type": "Actor",
       "system": "poke-rp",
@@ -40,7 +40,7 @@
     },
     {
       "name": "moves",
-      "label": "Mahon Moves",
+      "label": "Talynia Moves",
       "path": "packs/moves",
       "type": "Item",
       "system": "poke-rp",
@@ -51,7 +51,7 @@
     },
     {
       "name": "abilities",
-      "label": "Mahon Abilities",
+      "label": "Talynia Abilities",
       "path": "packs/abilities",
       "type": "Item",
       "system": "poke-rp",
@@ -62,7 +62,7 @@
     },
     {
       "name": "items",
-      "label": "Mahon Items",
+      "label": "Talynia Items",
       "path": "packs/items",
       "type": "Item",
       "system": "poke-rp",
@@ -74,9 +74,9 @@
   ],
   "packFolders": [
     {
-      "name": "Mahon Region",
+      "name": "Talynia Region",
       "sorting": "m",
-      "color": "#2f5d50",
+      "color": "#5b3f8c",
       "packs": [
         "pokemon",
         "moves",
@@ -86,6 +86,6 @@
     }
   ],
   "url": "https://github.com/dokuyaauric/foundry-files",
-  "manifest": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/module.json",
-  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/mahon-region.zip"
+  "manifest": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/module-two.json",
+  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/module-two.zip"
 }

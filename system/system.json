@@ -2,7 +2,7 @@
   "id": "poke-rp",
   "title": "Poké-RP",
   "description": "A rules-light Pokémon roleplaying system: game-accurate Pokémon, moves, abilities and items with percentage HP/Energy, levels, drag-and-drop moves and move training. Forked from foundry-pokerole 0.8.0.",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "compatibility": {
     "minimum": 13,
     "verified": "14.364",
@@ -157,5 +157,5 @@
   "license": "LICENSE",
   "url": "https://github.com/dokuyaauric/foundry-files",
   "manifest": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/system.json",
-  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/poke-rp.zip"
+  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/system.zip"
 }

@@ -13,10 +13,13 @@ The module's structure is in place and its compendiums are empty, ready for cont
 `scripts/talynia-region.mjs` has the Poké-RP hooks ready to fill in: ability type-matchup changes, evolution links from existing Pokémon, and level-up learnsets (`data/learnsets.json`).
 
 ## Install
-Manifest URL: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/talynia-module.json`
+Manifest URL: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/module-two.json`
 
 Requires Poké-RP 1.0.17 or later.
 
 ## Changes
 ### 1.0.0
 - Module skeleton: empty Pokémon, Moves, Abilities and Items compendiums with their folders, and the Poké-RP hooks.
+
+### 1.0.1
+- Update links use the release files module-two.json / module-two.zip.

@@ -1,9 +1,8 @@
 # Foundry files
 
-Releases of the **Poké-RP** system and the **Mahon Region** and **Talynia Region** modules for Foundry VTT.
+Releases of a Foundry VTT system and two modules. Install from these manifest links
+(Foundry setup screen → Install System / Install Module → Manifest URL):
 
-Install from these manifest links (Foundry setup screen → Install System / Install Module → Manifest URL):
-
-- Poké-RP: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/system.json`
-- Mahon Region: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/module.json`
-- Talynia Region: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/talynia-module.json`
+- System: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/system.json`
+- Module One: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/module-one.json`
+- Module Two: `https://github.com/dokuyaauric/foundry-files/releases/latest/download/module-two.json`

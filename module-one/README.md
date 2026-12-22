@@ -38,3 +38,6 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 ### 1.0.8
 - Updated art: new art for Posformer, refreshed Chardinal, Chirpice and Impossum (36 of 101 Pokémon now have art).
 - Female Chardinal art: setting a Chardinal's gender to Female switches its portrait and tokens to the female art (and back), unless it uses custom art.
+
+### 1.0.9
+- Update links use the release files module-one.json / module-one.zip.

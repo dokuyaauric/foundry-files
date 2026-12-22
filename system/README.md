@@ -137,3 +137,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 - PC boxes were hard to see in light mode (white slots and level numbers on a white background); the box now has a dark "PC screen" background in both modes.
 - Ribbons and marks dropped on a Trainer were added but never shown anywhere; Trainers now refuse them. A Pokémon can't get the same Ribbon or mark twice.
 - The Partner Ribbon's title uses the Pokémon's Original Trainer on the Ribbons tab, header and chat card alike.
+
+### 1.0.18
+- Update links use the release files system.json / system.zip.

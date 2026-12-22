@@ -21,9 +21,9 @@ async function artFor(img, variation) {
   if (!img) return null;
   if (variation === "shiny" && img.startsWith(NORMAL)) {
     const file = img.slice(NORMAL.length);
-    return (await loadAvailable()).has(file) ? SHINY + file.replace(/\.png$/, ".webp") : null;
+    return (await loadAvailable()).has(file) ? SHINY + file : null;
   }
-  if (variation !== "shiny" && img.startsWith(SHINY)) return NORMAL + img.slice(SHINY.length).replace(/\.webp$/, ".png");
+  if (variation !== "shiny" && img.startsWith(SHINY)) return NORMAL + img.slice(SHINY.length);
   return null;
 }
 

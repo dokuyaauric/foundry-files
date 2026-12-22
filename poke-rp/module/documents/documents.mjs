@@ -4,8 +4,15 @@
 import { CONFIG_PL, PATH, typeIcon, isTypeIcon } from "../helpers/config.mjs";
 import { learnLevelUpMoves } from "../helpers/learnsets.mjs";
 import { applyVariationArt } from "../helpers/shiny-art.mjs";
+import { migrateArtSource } from "../helpers/art-migration.mjs";
 
 export class PokeRPActor extends Actor {
+  /** Old PNG species art paths → WebP (Poké-RP 1.0.8). */
+  static migrateData(source) {
+    migrateArtSource(source);
+    return super.migrateData(source);
+  }
+
   /** Lets roll formulas use @level, @stats.spe, @hp, @en, etc. */
   getRollData() {
     const data = { ...super.getRollData() };
@@ -52,6 +59,12 @@ export class PokeRPActor extends Actor {
 }
 
 export class PokeRPItem extends Item {
+  /** Items that use a Pokémon's picture follow the WebP species art (Poké-RP 1.0.8). */
+  static migrateData(source) {
+    migrateArtSource(source);
+    return super.migrateData(source);
+  }
+
   /** New moves start with their type's icon; new abilities get a book icon. */
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;

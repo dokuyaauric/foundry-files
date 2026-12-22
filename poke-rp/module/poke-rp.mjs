@@ -9,6 +9,7 @@ import { PokeRPActorSheet } from "./sheets/actor-sheet.mjs";
 import { PokeRPItemSheet } from "./sheets/item-sheet.mjs";
 import { syncGameData } from "./helpers/game-data-sync.mjs";
 import { learnLevelUpMoves } from "./helpers/learnsets.mjs";
+import { migratePlacedTokens } from "./helpers/art-migration.mjs";
 
 Hooks.once("init", async () => {
   CONFIG.POKE_RP = CONFIG_PL;
@@ -82,6 +83,7 @@ function registerSettings() {
     scope: "world", config: true, type: Boolean, default: true,
     onChange: rerenderSheets
   });
+  game.settings.register(SYSTEM_ID, "artMigration", { scope: "world", config: false, type: Number, default: 0 });
   game.settings.register(SYSTEM_ID, "defaultTrainerTheme", {
     name: "Default Trainer theme",
     hint: "The type colour new Trainers start with. Existing Trainers keep theirs.",
@@ -108,3 +110,6 @@ function pokeballPause(app, html) {
 }
 Hooks.on("renderGamePause", pokeballPause);   // Foundry 13+
 Hooks.on("renderPause", pokeballPause);       // older name, just in case
+
+// One-time: placed tokens pick up the WebP species art (Poké-RP 1.0.8).
+Hooks.once("ready", () => migratePlacedTokens().catch(err => console.error("Poké-RP | Token art update failed", err)));

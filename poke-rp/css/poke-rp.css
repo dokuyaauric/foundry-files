@@ -4568,6 +4568,7 @@ body.theme-light .pokerole.item.sheet:not(.theme-dark),
 .pokerole .prp-pokedex { display: flex; gap: 10px; padding: 6px; align-items: flex-start; }
 .pokerole .prp-dex-list { flex: 1; min-width: 0; border-radius: 8px; }
 .pokerole .prp-dex-list legend a { margin-left: 6px; }
+.pokerole .prp-dex-scroll { overflow-y: auto; padding-right: 2px; }
 .pokerole .prp-dex-entry { margin: 4px 0; border: 1px solid #999; border-radius: 6px; background: rgba(255,255,255,0.6); }
 .pokerole .prp-dex-entry summary { display: flex; align-items: center; gap: 6px; padding: 3px 6px; cursor: pointer; }
 .pokerole .prp-dex-entry summary input { flex: 1; font-weight: bold; }

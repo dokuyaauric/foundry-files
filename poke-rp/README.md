@@ -105,3 +105,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.9
 - Friendship hearts are centred in their box.
+
+### 1.0.10
+- Contacts and Apps & Add-ons show 6 entries at a time and scroll for the rest.

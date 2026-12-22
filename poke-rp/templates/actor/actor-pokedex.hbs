@@ -11,6 +11,7 @@
   <legend><i class="{{icon}}"></i> {{title}}
     {{#if editable}}<a data-action="addEntry" data-array="{{array}}" title="Add"><i class="fas fa-plus"></i></a>{{/if}}
   </legend>
+  <div class="prp-dex-scroll" data-array="{{array}}">
   {{#each entries as |e|}}
   <details class="prp-dex-entry" data-key="{{../array}}-{{@index}}">
     <summary>
@@ -24,5 +25,6 @@
     {{else}}<p class="prp-dex-text">{{e.text}}</p>{{/if}}
   </details>
   {{else}}<p class="hint">{{empty}}</p>{{/each}}
+  </div>
 </fieldset>
 {{/inline}}

@@ -54,7 +54,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     moves: { template: `${PATH}/templates/actor/actor-moves.hbs`, scrollable: [""] },
     items: { template: `${PATH}/templates/actor/actor-items.hbs`, scrollable: [""] },
     biography: { template: `${PATH}/templates/actor/actor-biography.hbs`, scrollable: [""] },
-    pokedex: { template: `${PATH}/templates/actor/actor-pokedex.hbs`, scrollable: [""] },
+    pokedex: { template: `${PATH}/templates/actor/actor-pokedex.hbs`, scrollable: ["", ".prp-dex-scroll"] },
     training: { template: `${PATH}/templates/actor/actor-training.hbs`, scrollable: [""] },
     team: { template: `${PATH}/templates/actor/actor-team.hbs`, scrollable: [""] }
   };
@@ -250,6 +250,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   async _onRender(context, options) {
     await super._onRender(context, options);
     this._applyTheme();
+    this._limitDexLists();
     // Training % inputs write straight to the move item.
     for (const input of this.element.querySelectorAll("[data-move-progress]")) {
       input.addEventListener("change", async event => {
@@ -282,6 +283,28 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
         list[index][field] = input.value;
         await this.actor.update({ [`system.${array}`]: list });
       });
+    }
+  }
+
+  /** @override - lists on a tab that was hidden at render time get measured once it's shown. */
+  changeTab(tab, group, options) {
+    super.changeTab(tab, group, options);
+    if (tab === "pokedex") this._limitDexLists();
+  }
+
+  /** Contacts and Apps show 6 entries at a time (measured closed), then scroll. */
+  _limitDexLists() {
+    for (const list of this.element.querySelectorAll(".prp-dex-scroll")) {
+      const entries = list.querySelectorAll(":scope > .prp-dex-entry");
+      list.style.maxHeight = "";
+      if (entries.length <= 6) continue;
+      const first = entries[0], summary = first.querySelector("summary");
+      if (!summary?.offsetHeight) continue;   // tab not visible yet; measured again on the next render
+      const cs = getComputedStyle(first);
+      const border = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      const gap = Math.max(parseFloat(cs.marginTop), parseFloat(cs.marginBottom));
+      const row = summary.offsetHeight + border;
+      list.style.maxHeight = `${Math.ceil(6 * row + 7 * gap)}px`;
     }
   }
 

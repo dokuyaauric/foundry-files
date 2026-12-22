@@ -4706,7 +4706,10 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list
 .pokerole.actor.sheet .character-header .pokedex-info img.prp-ball-icon { width: 18px; height: 18px; border: none; image-rendering: pixelated; }
 .pokerole .prp-ball-pick { display: flex; align-items: center; gap: 4px; }
 .pokerole .prp-ball-pick img { width: 24px; height: 24px; border: none; image-rendering: pixelated; }
-.pokerole .prp-hearts { display: flex; gap: 3px; font-size: 18px; justify-content: center; }
+.pokerole fieldset.prp-friendship { display: flex; align-items: center; justify-content: center; }
+.pokerole .prp-hearts { display: flex; flex: 1 1 100%; width: 100%; gap: 6px; font-size: 18px; line-height: 1;
+  justify-content: center; align-items: center; padding: 4px 0; }
+.pokerole .prp-heart { display: inline-flex; align-items: center; justify-content: center; }
 .pokerole .prp-heart { color: #e0607e; cursor: pointer; text-shadow: 0 0 1px rgba(0,0,0,0.6); }
 .pokerole .prp-heart:not(.filled) { opacity: 0.55; }
 .pokerole .prp-heart:hover { filter: brightness(1.2); transform: scale(1.1); }

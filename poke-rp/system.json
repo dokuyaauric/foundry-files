@@ -2,7 +2,7 @@
   "id": "poke-rp",
   "title": "Poké-RP",
   "description": "A rules-light Pokémon roleplaying system: game-accurate Pokémon, moves, abilities and items with percentage HP/Energy, levels, drag-and-drop moves and move training. Forked from foundry-pokerole 0.8.0.",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "compatibility": {
     "minimum": 13,
     "verified": "14.364",

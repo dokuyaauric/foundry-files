@@ -102,3 +102,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.8
 - **Pokémon HOME art** for every canon Pokémon, normal and shiny, so all the art matches. Pictures are now WebP; Pokémon, items and tokens already in your worlds switch to the new pictures automatically (unless they use custom art).
+
+### 1.0.9
+- Friendship hearts are centred in their box.

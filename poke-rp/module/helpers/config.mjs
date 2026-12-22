@@ -68,8 +68,11 @@ CONFIG_PL.genders = { neutral: "None", male: "Male", female: "Female", genderles
 CONFIG_PL.genderImages = {
   male: `${PATH}/images/icons/msymbol2.png`,
   female: `${PATH}/images/icons/fsymbol2.png`,
-  genderless: `${PATH}/images/icons/osymbol2.png`
+  genderless: `${PATH}/images/icons/osymbol2.png`,
+  nonbinary: `${PATH}/images/icons/osymbol2.png`
 };
+// Trainers: gender (shown with the ♂ / ♀ / genderless icons) plus free-text pronouns.
+CONFIG_PL.trainerGenders = { "": "—", male: "Male", female: "Female", nonbinary: "Non-Binary" };
 
 CONFIG_PL.variations = { none: "None", shiny: "Shiny", chromatic: "Chromatic" };
 CONFIG_PL.variationImages = {

@@ -124,6 +124,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       // Second type: "none" shows as an empty slot (no icon, no text).
       types2: { ...CONFIG_PL.typeLabels, none: "" },
       genders: CONFIG_PL.genders,
+      trainerGenders: CONFIG_PL.trainerGenders,
       natures: CONFIG_PL.natures,
       variations: CONFIG_PL.variations,
       variationImage: CONFIG_PL.variationImages[system.variation] ?? null,
@@ -496,6 +497,12 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   /** Team tab: heal every team member to full HP and EN and clear their status conditions. */
   static async #onPokemonCenter() {
+    if (!this.actor.system.team.length) return ui.notifications.warn("There are no Pokémon on this team to heal.");
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Pokémon Center" },
+      content: `<p>Heal ${this.actor.name}'s team? Every team member goes back to full HP and EN, and their status conditions are cleared.</p>`
+    });
+    if (!ok) return;
     const healed = [], skipped = [];
     for (const uuid of this.actor.system.team) {
       const p = await fromUuid(uuid);

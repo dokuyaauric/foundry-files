@@ -108,3 +108,7 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.10
 - Contacts and Apps & Add-ons show 6 entries at a time and scroll for the rest.
+
+### 1.0.11
+- **Pokémon Center** asks "Heal this team?" before healing.
+- **Trainer Gender and Pronouns:** Gender is a choice (Male, Female, Non-Binary) shown with the ♂ / ♀ / genderless icon on the Biography tab and in the header; Pronouns is free text. Old free-text genders are sorted automatically: words like "Female" become the choice, anything else (like "she/her") moves to Pronouns.

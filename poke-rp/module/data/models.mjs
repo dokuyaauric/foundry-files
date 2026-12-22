@@ -83,9 +83,19 @@ export class TrainerData extends foundry.abstract.TypeDataModel {
   /** A badge list shorter than 8 is padded. A missing list is left alone: the field's default fills it on load,
    * and this also runs on partial updates, where a missing list just means "not changing badges". */
   static migrateData(source) {
-    // Gender used to be a fixed choice; the old values become plain words ("neutral" becomes blank).
-    const OLD_GENDERS = { neutral: "", male: "Male", female: "Female", genderless: "Genderless" };
-    if (typeof source.gender === "string" && source.gender in OLD_GENDERS) source.gender = OLD_GENDERS[source.gender];
+    // Gender is a choice again (1.0.11), with pronouns as free text. Older free-text genders: recognised words become
+    // the choice; anything else (e.g. "she/her") moves to Pronouns.
+    if (typeof source.gender === "string" && !(source.gender in CONFIG_PL.trainerGenders)) {
+      const word = source.gender.trim().toLowerCase().replace(/[^a-z]/g, "");
+      const KNOWN = { neutral: "", male: "male", man: "male", boy: "male", female: "female", woman: "female", girl: "female",
+        nonbinary: "nonbinary", enby: "nonbinary", nb: "nonbinary", genderless: "nonbinary" };
+      if (word in KNOWN) source.gender = KNOWN[word];
+      else {
+        const old = source.gender.trim();
+        source.pronouns = !source.pronouns ? old : source.pronouns.includes(old) ? source.pronouns : `${old}, ${source.pronouns}`;
+        source.gender = "";
+      }
+    }
     if (Array.isArray(source.badges) && source.badges.length < 8) {
       source.badges = Array.from({ length: 8 }, (_, i) => source.badges[i] ?? { earned: false, type: "none" });
     }
@@ -99,8 +109,9 @@ export class TrainerData extends foundry.abstract.TypeDataModel {
       age: text(),
       height: text(),
       weight: text(),
-      // Free text, written however the player likes (e.g. "she/her", "Male").
-      gender: text(),
+      // Gender (blank, male, female or nonbinary) and free-text pronouns.
+      gender: new StringField({ required: true, blank: true, initial: "", choices: Object.keys(CONFIG_PL.trainerGenders) }),
+      pronouns: text(),
       // Header title in place of "Trainer" (blank shows "Trainer"), and where they're from.
       trainerClass: text(),
       hometown: text(),

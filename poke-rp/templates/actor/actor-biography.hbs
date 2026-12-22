@@ -3,8 +3,14 @@
   {{#if isTrainer}}
   <div class="rl-trainer-bio">
     <div class="prp-trainer-fields">
-      <label class="prp-trainer-field">Gender
-        <input type="text" name="system.gender" value="{{system.gender}}" placeholder="e.g. she/her, he/him, they/them" {{#unless editable}}readonly{{/unless}}>
+      <label class="prp-trainer-field prp-trainer-gender">Gender
+        <span class="prp-gender-pick">
+          <select name="system.gender" {{#unless editable}}disabled{{/unless}}>{{selectOptions trainerGenders selected=system.gender}}</select>
+          {{#if (genderImage system.gender)}}<img class="prp-gender-icon" src="{{genderImage system.gender}}" alt="{{lookup trainerGenders system.gender}}">{{/if}}
+        </span>
+      </label>
+      <label class="prp-trainer-field">Pronouns
+        <input type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="e.g. she/her, he/him, they/them" {{#unless editable}}readonly{{/unless}}>
       </label>
       <label class="prp-trainer-field">Hometown
         <input type="text" name="system.hometown" value="{{system.hometown}}" placeholder="e.g. Pallet Town" {{#unless editable}}readonly{{/unless}}>

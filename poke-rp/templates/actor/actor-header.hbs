@@ -19,7 +19,8 @@
               {{#if pokeBallImg}}<img class="icon prp-ball-icon" title="Caught in a {{pokeBallLabel}}" src="{{pokeBallImg}}">{{/if}}
               {{#if variationImage}}<img class="icon" title="{{variationLabel}}" src="{{variationImage}}">{{/if}}
               {{/if}}
-              {{#unless isTrainer}}{{#if (genderImage system.gender)}}<img class="icon" src="{{genderImage system.gender}}" title="{{lookup genders system.gender}}">{{/if}}{{/unless}}
+              {{#if isTrainer}}{{#if (genderImage system.gender)}}<img class="icon" src="{{genderImage system.gender}}" title="{{lookup trainerGenders system.gender}}{{#if system.pronouns}} ({{system.pronouns}}){{/if}}">{{/if}}
+              {{else}}{{#if (genderImage system.gender)}}<img class="icon" src="{{genderImage system.gender}}" title="{{lookup genders system.gender}}">{{/if}}{{/if}}
             </div>
           </div>
           {{#unless isTrainer}}

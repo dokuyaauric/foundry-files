@@ -4692,6 +4692,10 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list
 .pokerole.actor.sheet .character-header .pokedex-info input.prp-trainer-class:focus { background: rgba(255,255,255,0.12); }
 .pokerole .rl-trainer-bio .prp-trainer-fields { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
 .pokerole .rl-trainer-bio .prp-trainer-fields .prp-trainer-field { margin: 0; flex: 1 1 240px; }
+.pokerole .rl-trainer-bio .prp-trainer-fields .prp-trainer-gender { flex: 0 1 170px; }
+.pokerole .prp-gender-pick { display: flex; align-items: center; gap: 6px; }
+.pokerole .prp-gender-pick select { flex: 1; }
+.pokerole .prp-gender-icon { width: 20px; height: 20px; border: none; object-fit: contain; }
 
 /* ---- Pokémon: status icons under HP/EN ---- */
 .pokerole.actor.sheet .character-header .sub-header.prp-pokemon-sub { flex-direction: column; gap: 3px; }

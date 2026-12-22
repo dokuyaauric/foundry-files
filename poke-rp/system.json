@@ -138,7 +138,7 @@
   "primaryTokenAttribute": "hp",
   "secondaryTokenAttribute": "will",
   "license": "LICENSE",
-  "url": "https://github.com/RyrinA/foundry-files",
-  "manifest": "https://github.com/RyrinA/foundry-files/releases/latest/download/system.json",
-  "download": "https://github.com/RyrinA/foundry-files/releases/latest/download/poke-rp.zip"
+  "url": "https://github.com/dokuyaauric/foundry-files",
+  "manifest": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/system.json",
+  "download": "https://github.com/dokuyaauric/foundry-files/releases/latest/download/poke-rp.zip"
 }

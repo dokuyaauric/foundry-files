@@ -94,4 +94,4 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 - **Settings** (Game Settings → Configure Settings → Poké-RP): turn the spinning Poké Ball pause screen on or off, turn type-coloured sheets on or off, and choose the theme new Trainers start with.
 
 ### 1.0.6
-- Installs and updates from GitHub (RyrinA/foundry-files), so Foundry can show an Update button for new versions.
+- Installs and updates from GitHub (dokuyaauric/foundry-files), so Foundry can show an Update button for new versions.

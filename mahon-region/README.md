@@ -21,4 +21,4 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 - New **Mahon Items** folder in the Items compendium, starting with a placeholder **Cleansing Cloth** (Ducklett (Mahonian Form) levels up holding it to evolve into Scrubbaduck). Its description is still to be written.
 
 ### 1.0.3
-- Installs and updates from GitHub (RyrinA/foundry-files), so Foundry can show an Update button for new versions.
+- Installs and updates from GitHub (dokuyaauric/foundry-files), so Foundry can show an Update button for new versions.

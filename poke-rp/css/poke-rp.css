@@ -4791,7 +4791,7 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entr
 .pokerole .prp-pc-name { flex: 1; text-align: center; font-weight: bold; font-size: 16px; }
 .pokerole .prp-pc-jump { flex: 0 0 120px; }
 .pokerole .prp-pc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 76px)); justify-content: center; gap: 5px; padding: 8px; border-radius: 8px;
-  background: var(--color-pkmn-field-back, rgba(0,0,0,0.25)); border: 2px solid var(--color-pkmn-outline, #888); }
+  background: var(--prp-t-d3, #26384a); border: 2px solid var(--color-pkmn-outline, #888); }
 .pokerole .prp-pc-slot { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(255,255,255,0.08);
   border: 1px dashed rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
 .pokerole .prp-pc-slot.filled { border-style: solid; background: rgba(255,255,255,0.14); }
@@ -4803,6 +4803,7 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entr
 .pokerole .prp-pc-controls a, .pokerole .prp-pc-remove { color: #fff; text-shadow: 0 1px 2px #000; }
 .pokerole .prp-pc-remove { position: absolute; top: 2px; right: 3px; font-size: 11px; }
 .pokerole .prp-pc-missing { font-size: 22px; opacity: 0.6; }
+.pokerole .prp-pc-footer .hint { font-size: 12px; }
 .pokerole .prp-pc-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .pokerole .prp-pc-footer a { white-space: nowrap; }
 /* Team: send-to-PC and remove buttons */

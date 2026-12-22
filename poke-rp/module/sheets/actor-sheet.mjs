@@ -170,14 +170,15 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     context.gear = items.filter(i => i.type === "item");
     if (actor.type === "pokemon") {
       const ribbons = items.filter(i => i.type === "ribbon");
-      const row = r => ({ item: r, title: r.system.title ? r.system.title.replace("[Trainer]", "Trainer") : "", shown: r.id === system.shownTitle });
+      const titleOf = r => r?.system.title ? r.system.title.replace("[Trainer]", system.originalTrainer || "Trainer") : "";
+      const row = r => ({ item: r, title: titleOf(r), shown: r.id === system.shownTitle });
       context.ribbonGroups = [
         { label: "Ribbons", kind: "ribbon", empty: "No Ribbons yet.", items: ribbons.filter(r => r.system.kind === "ribbon").map(row) },
         { label: "Marks", kind: "mark", empty: "No marks yet.", items: ribbons.filter(r => r.system.kind === "mark").map(row) }
       ];
       context.ribbonCount = ribbons.length;
       const shown = actor.items.get(system.shownTitle);
-      context.shownTitle = shown?.system.title ? shown.system.title.replace("[Trainer]'s", `${system.originalTrainer || "Trainer"}'s`) : "";
+      context.shownTitle = titleOf(shown);
     }
 
     const moveRow = m => ({
@@ -396,6 +397,11 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   /** @override - moves dropped on the Training tab start in training at 0%; anywhere else they're known.
    * A TM dropped on a Pokémon teaches its move the same way (the TM itself is kept). */
   async _onDropItem(event, item) {
+    // Ribbons and marks belong to Pokémon, once each.
+    if (item?.type === "ribbon" && this.actor.uuid !== item.parent?.uuid) {
+      if (this.actor.type !== "pokemon") return ui.notifications.warn("Ribbons and marks go on Pokémon, not Trainers.");
+      if (this.actor.items.some(i => i.type === "ribbon" && i.name === item.name)) return ui.notifications.warn(`${this.actor.name} already has the ${item.name}.`);
+    }
     if (this.actor.type !== "pokemon") return super._onDropItem(event, item);
     if (item?.type === "item") {
       const move = await this._moveTaughtBy(item);

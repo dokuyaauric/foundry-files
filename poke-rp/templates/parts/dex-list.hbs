@@ -1,0 +1,22 @@
+{{!-- A list of named entries, each opening to free-text notes (Contacts, Apps, Goals, Rumors, Log).
+     Params: title, icon, array (system field), entries, empty, editable, addLabel --}}
+<fieldset class="prp-dex-list">
+  <legend><i class="{{icon}}"></i> {{title}}
+    {{#if editable}}<a data-action="addEntry" data-array="{{array}}" title="Add"><i class="fas fa-plus"></i></a>{{/if}}
+  </legend>
+  <div class="prp-dex-scroll" data-array="{{array}}">
+  {{#each entries as |e|}}
+  <details class="prp-dex-entry" data-key="{{../array}}-{{@index}}">
+    <summary>
+      {{#if ../editable}}
+      <input type="text" value="{{e.name}}" placeholder="Name" data-array="{{../array}}" data-index="{{@index}}" data-field="name">
+      <a data-action="deleteEntry" data-array="{{../array}}" data-index="{{@index}}" title="Delete"><i class="fas fa-trash"></i></a>
+      {{else}}<span>{{e.name}}</span>{{/if}}
+    </summary>
+    {{#if ../editable}}
+    <textarea rows="5" placeholder="Notes…" data-array="{{../array}}" data-index="{{@index}}" data-field="text">{{e.text}}</textarea>
+    {{else}}<p class="prp-dex-text">{{e.text}}</p>{{/if}}
+  </details>
+  {{else}}<p class="hint">{{empty}}</p>{{/each}}
+  </div>
+</fieldset>

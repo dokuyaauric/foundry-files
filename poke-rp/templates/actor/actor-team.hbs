@@ -24,7 +24,7 @@
           <div class="team-bar wp"><span class="team-bar-label">EN</span><span class="team-bar-value">{{member.en}}%</span><div class="team-bar-track"><div class="team-bar-fill" style="width: {{member.en}}%;"></div></div></div>
           {{/unless}}
         </div>
-        {{#if @root.editable}}<a class="team-member-clear" data-action="clearTeamMember" data-uuid="{{member.uuid}}" title="Remove from team"><i class="fas fa-times"></i></a>{{/if}}
+        {{#if @root.editable}}<span class="team-member-actions">{{#unless member.missing}}<a class="team-member-topc" data-action="teamToPC" data-uuid="{{member.uuid}}" title="Send to the PC"><i class="fas fa-box-archive"></i></a>{{/unless}}<a class="team-member-clear" data-action="clearTeamMember" data-uuid="{{member.uuid}}" title="Remove from team"><i class="fas fa-times"></i></a></span>{{/if}}
         {{/if}}
       </li>
       {{/each}}

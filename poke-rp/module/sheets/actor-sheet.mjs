@@ -4,6 +4,7 @@
  */
 import { CONFIG_PL, PATH, SYSTEM_ID, getTypeMatchups } from "../helpers/config.mjs";
 import { evolvePokemon } from "../helpers/evolve.mjs";
+import { PC_BOX_SIZE } from "../data/models.mjs";
 import { themeVariables, THEME_TYPES } from "../helpers/theme.mjs";
 
 import { cleanNumbers } from "../helpers/form-numbers.mjs";
@@ -35,6 +36,11 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       trainMove: PokeRPActorSheet.#onTrainMove,
       learnTrainedMove: PokeRPActorSheet.#onLearnTrainedMove,
       clearTeamMember: PokeRPActorSheet.#onClearTeamMember,
+      teamToPC: PokeRPActorSheet.#onTeamToPC,
+      pcPage: PokeRPActorSheet.#onPcPage,
+      pcAddBox: PokeRPActorSheet.#onPcAddBox,
+      pcRemove: PokeRPActorSheet.#onPcRemove,
+      pcToTeam: PokeRPActorSheet.#onPcToTeam,
       showTitle: PokeRPActorSheet.#onShowTitle,
       pokemonCenter: PokeRPActorSheet.#onPokemonCenter,
       openTeamMember: PokeRPActorSheet.#onOpenTeamMember,
@@ -58,7 +64,9 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     pokedex: { template: `${PATH}/templates/actor/actor-pokedex.hbs`, scrollable: ["", ".prp-dex-scroll"] },
     training: { template: `${PATH}/templates/actor/actor-training.hbs`, scrollable: [""] },
     ribbons: { template: `${PATH}/templates/actor/actor-ribbons.hbs`, scrollable: [""] },
-    team: { template: `${PATH}/templates/actor/actor-team.hbs`, scrollable: [""] }
+    team: { template: `${PATH}/templates/actor/actor-team.hbs`, scrollable: [""] },
+    pc: { template: `${PATH}/templates/actor/actor-pc.hbs`, scrollable: [""] },
+    journal: { template: `${PATH}/templates/actor/actor-journal.hbs`, scrollable: ["", ".prp-dex-scroll"] }
   };
 
   static TABS = {
@@ -74,7 +82,9 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       { id: "biography", icon: "fa-solid fa-book", label: "Biography" },
       { id: "pokedex", icon: "fa-solid fa-mobile-screen", label: "Pokédex" },
       { id: "items", icon: "fa-solid fa-suitcase", label: "Items" },
-      { id: "team", icon: "fa-solid fa-people-group", label: "Team" }
+      { id: "team", icon: "fa-solid fa-people-group", label: "Team" },
+      { id: "pc", icon: "fa-solid fa-box-archive", label: "PC" },
+      { id: "journal", icon: "fa-solid fa-book-bookmark", label: "Journal" }
     ]
   };
 
@@ -237,6 +247,8 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       }
     }
 
+    if (partId === "pc") context.pc = this._preparePC();
+
     if (partId === "team") {
       context.team = await this._prepareTeam();
       context.teamSizeLimit = this.actor.system.teamSizeLimit;
@@ -292,6 +304,22 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
       if (this._openDexEntries.has(d.dataset.key)) d.open = true;
       d.addEventListener("toggle", () => d.open ? this._openDexEntries.add(d.dataset.key) : this._openDexEntries.delete(d.dataset.key));
     }
+    // PC: rename the box, or jump to another one.
+    for (const input of this.element.querySelectorAll("[data-box-name]")) {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        const boxes = foundry.utils.deepClone(this.actor.system.boxes ?? []);
+        const b = boxes[Number(input.dataset.boxName)];
+        if (!b) return;
+        b.name = input.value.trim() || `Box ${Number(input.dataset.boxName) + 1}`;
+        await this.actor.update({ "system.boxes": boxes });
+      });
+    }
+    this.element.querySelector(".prp-pc-jump")?.addEventListener("change", event => {
+      event.stopPropagation();
+      this._pcPage = Number(event.target.value);
+      this.render({ parts: ["pc"] });
+    });
     // Badge types, Contacts and Apps: these live in arrays, so each change rewrites the whole array
     // (a plain form field would drop the other entries' values).
     for (const input of this.element.querySelectorAll("[data-array]")) {
@@ -309,7 +337,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   /** @override - lists on a tab that was hidden at render time get measured once it's shown. */
   changeTab(tab, group, options) {
     super.changeTab(tab, group, options);
-    if (tab === "pokedex") this._limitDexLists();
+    if (tab === "pokedex" || tab === "journal") this._limitDexLists();
   }
 
   /** The nature's stat changes (from the mint, if it has one) and its tastes, for display. */
@@ -358,7 +386,7 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   /** @override - lets a Team portrait be dragged onto the canvas. */
   async _onDragStart(event) {
     const target = event.currentTarget;
-    if (target.classList?.contains("team-member-portrait")) {
+    if (target.classList?.contains("team-member-portrait") || target.classList?.contains("prp-pc-mon")) {
       const actor = await fromUuid(target.dataset.uuid);
       if (actor) return event.dataTransfer.setData("text/plain", JSON.stringify(actor.toDragData()));
     }
@@ -412,14 +440,15 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
 
   /** @override - drop an owned Pokémon onto a Trainer's Team tab. */
   async _onDropActor(event, actor) {
-    if (this.actor.type !== "trainer" || !event.target.closest(".team-list") || !this.isEditable) return null;
-    if (actor.type !== "pokemon") return ui.notifications.warn("Only Pokémon can join a Trainer's team.");
+    if (this.actor.type !== "trainer" || !this.isEditable) return null;
+    const toTeam = event.target.closest(".team-list"), slotEl = event.target.closest(".prp-pc [data-slot]") ?? event.target.closest(".prp-pc");
+    if (!toTeam && !slotEl) return null;
+    if (actor.type !== "pokemon") return ui.notifications.warn(`Only Pokémon can go on a Trainer's ${toTeam ? "team" : "PC"}.`);
     if (actor.pack) return ui.notifications.warn(`Import ${actor.name} into the world first, then drag it from the Actors directory.`);
-    const team = this.actor.system.team;
-    if (team.includes(actor.uuid)) return ui.notifications.warn(`${actor.name} is already on this team.`);
-    if (team.length >= this.actor.system.teamSizeLimit) return ui.notifications.warn("This team is full.");
-    await this.actor.update({ "system.team": [...team, actor.uuid] });
-    return actor;
+    if (toTeam) return this._moveToTeam(actor.uuid, actor.name);
+    const box = this._pcBox();
+    const slot = slotEl.dataset.slot !== undefined ? Number(slotEl.dataset.slot) : null;
+    return this._moveToPC(actor.uuid, actor.name, box, slot);
   }
 
   /* -------------------------------------------- */
@@ -488,6 +517,107 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
     ui.notifications.info(`${this.actor.name} learned ${item.name}!`);
   }
 
+  /* ---- PC boxes ---- */
+
+  /** The box shown on the PC tab (kept per open sheet). */
+  _pcBox() {
+    const n = this.actor.system.boxes?.length ?? 0;
+    this._pcPage = Math.clamp(this._pcPage ?? 0, 0, Math.max(0, n - 1));
+    return this._pcPage;
+  }
+
+  _preparePC() {
+    const boxes = this.actor.system.boxes ?? [];
+    const index = this._pcBox();
+    const box = boxes[index] ?? { name: "", slots: [] };
+    const slots = Array.from({ length: PC_BOX_SIZE }, (_, i) => {
+      const uuid = box.slots[i] || "";
+      if (!uuid) return { index: i, uuid: "" };
+      const a = fromUuidSync(uuid);
+      return a ? { index: i, uuid, name: a.name, img: a.img, level: a.system?.level ?? 1 } : { index: i, uuid, missing: true };
+    });
+    return {
+      index, number: index + 1, name: box.name, slots,
+      count: slots.filter(s => s.uuid).length, capacity: PC_BOX_SIZE,
+      total: boxes.reduce((n, b) => n + b.slots.filter(Boolean).length, 0),
+      list: boxes.map((b, i) => ({ index: i, label: b.name || `Box ${i + 1}`, current: i === index }))
+    };
+  }
+
+  /** Where a Pokémon is now: removes it from the team and every box, returning the trainer data to save. */
+  _detach(uuid) {
+    const s = this.actor.system;
+    const team = s.team.filter(u => u !== uuid);
+    const boxes = foundry.utils.deepClone(s.boxes ?? []);
+    let from = s.team.includes(uuid) ? { team: s.team.indexOf(uuid) } : null;
+    boxes.forEach((b, bi) => b.slots.forEach((u, si) => { if (u === uuid) { b.slots[si] = ""; from = { box: bi, slot: si }; } }));
+    return { team, boxes, from };
+  }
+
+  /** Put a Pokémon into a box (a given slot, or the first empty one). A Pokémon already in that slot swaps places. */
+  async _moveToPC(uuid, name, box, slot = null) {
+    const { team, boxes, from } = this._detach(uuid);
+    const b = boxes[box];
+    if (!b) return null;
+    if (slot === null || slot >= PC_BOX_SIZE) slot = b.slots.findIndex(u => !u);
+    if (slot < 0) {
+      const other = boxes.findIndex(x => x.slots.some(u => !u));
+      if (other < 0) return ui.notifications.warn("The PC is full. Add another box first.");
+      ui.notifications.info(`${b.name || `Box ${box + 1}`} is full, so ${name} went to ${boxes[other].name || `Box ${other + 1}`}.`);
+      return this._moveToPC(uuid, name, other);
+    }
+    const displaced = b.slots[slot];
+    b.slots[slot] = uuid;
+    if (displaced && displaced !== uuid) {
+      if (from?.box !== undefined) boxes[from.box].slots[from.slot] = displaced;      // swap within the PC
+      else if (from?.team !== undefined) team.splice(from.team, 0, displaced);        // swap with a team member
+      else { const free = b.slots.findIndex(u => !u); if (free >= 0) b.slots[free] = displaced; else { b.slots[slot] = displaced; return ui.notifications.warn("That slot is taken and this box is full."); } }
+    }
+    await this.actor.update({ "system.team": team, "system.boxes": boxes });
+    return true;
+  }
+
+  /** Put a Pokémon on the team (from the PC or the Actors directory). */
+  async _moveToTeam(uuid, name) {
+    const s = this.actor.system;
+    if (s.team.includes(uuid)) return ui.notifications.warn(`${name} is already on this team.`);
+    if (s.team.length >= s.teamSizeLimit) return ui.notifications.warn("This team is full. Send someone to the PC first.");
+    const { team, boxes } = this._detach(uuid);
+    await this.actor.update({ "system.team": [...team, uuid], "system.boxes": boxes });
+    return true;
+  }
+
+  static #onPcPage(event, target) {
+    const n = this.actor.system.boxes?.length ?? 1;
+    this._pcPage = (this._pcBox() + Number(target.dataset.step) + n) % n;
+    this.render({ parts: ["pc"] });
+  }
+
+  static async #onPcAddBox() {
+    const boxes = foundry.utils.deepClone(this.actor.system.boxes ?? []);
+    boxes.push({ name: `Box ${boxes.length + 1}`, slots: Array(PC_BOX_SIZE).fill("") });
+    this._pcPage = boxes.length - 1;
+    await this.actor.update({ "system.boxes": boxes });
+  }
+
+  static async #onPcRemove(event, target) {
+    const boxes = foundry.utils.deepClone(this.actor.system.boxes ?? []);
+    const b = boxes[this._pcBox()];
+    if (!b) return;
+    b.slots[Number(target.dataset.slot)] = "";
+    await this.actor.update({ "system.boxes": boxes });
+  }
+
+  static async #onPcToTeam(event, target) {
+    const uuid = this.actor.system.boxes?.[this._pcBox()]?.slots[Number(target.dataset.slot)];
+    if (uuid) await this._moveToTeam(uuid, fromUuidSync(uuid)?.name ?? "That Pokémon");
+  }
+
+  static async #onTeamToPC(event, target) {
+    const uuid = target.dataset.uuid;
+    await this._moveToPC(uuid, fromUuidSync(uuid)?.name ?? "That Pokémon", this._pcBox());
+  }
+
   static async #onClearTeamMember(event, target) {
     const uuid = target.dataset.uuid;
     await this.actor.update({ "system.team": this.actor.system.team.filter(u => u !== uuid) });
@@ -534,7 +664,8 @@ export class PokeRPActorSheet extends HandlebarsApplicationMixin(foundry.applica
   static async #onAddEntry(event, target) {
     const array = target.dataset.array;
     const list = foundry.utils.deepClone(this.actor.system[array] ?? []);
-    list.push({ name: array === "contacts" ? "New Contact" : "New App", text: "" });
+    const NEW = { contacts: "New Contact", apps: "New App", goals: "New Goal", rumors: "New Rumor", log: `Session ${list.length + 1}` };
+    list.push({ name: NEW[array] ?? "New Entry", text: "" });
     await this.actor.update({ [`system.${array}`]: list });
   }
 

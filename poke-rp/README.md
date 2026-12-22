@@ -125,3 +125,7 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 - **Dynamax:** a new Dynamaxed condition. Turning it on makes the Pokémon's tokens twice as big; turning it off shrinks them back.
 - **Ribbons & Marks:** a new compendium with Scarlet/Violet's 60 Ribbons and 53 marks (in-game descriptions and titles), and a Ribbons tab on Pokémon. Drag them in; the ☆ on one shows its title under the Pokémon's name (e.g. "the Sleepy"). You can also make custom Ribbons and marks.
 - **Mega Evolution needs the Mega Stone:** a Pokémon can only Mega Evolve while holding the right Mega Stone (Rayquaza needs to know Dragon Ascent).
+
+### 1.0.15
+- **Journal tab** on Trainers: Goals, Rumors and a Log (each entry has a name and notes, like Contacts; Log entries start as "Session 1", "Session 2"…).
+- **PC tab** on Trainers: 10 boxes of 30 slots to start, one box per page (◀ ▶ or pick from the list), renamable, with a + Box button for more. Drag an owned Pokémon onto a slot; drag between slots, or between the PC and the Team tab, to move or swap. Hover a Pokémon for "to team" and "take out" buttons; team members get a "send to PC" button. Taking a Pokémon out of the PC doesn't delete it.

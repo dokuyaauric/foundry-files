@@ -1,0 +1,38 @@
+{{!-- Trainer PC tab: Pokémon storage boxes, one box per page --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="prp-pc" data-pc-box="{{pc.index}}">
+    <div class="prp-pc-nav">
+      <a class="prp-pc-arrow" data-action="pcPage" data-step="-1" title="Previous box"><i class="fas fa-caret-left"></i></a>
+      <div class="prp-pc-title">
+        <input type="text" class="prp-pc-name" data-box-name="{{pc.index}}" value="{{pc.name}}" placeholder="Box {{pc.number}}" {{#unless editable}}readonly{{/unless}}>
+        <select class="prp-pc-jump" title="Go to box">{{#each pc.list as |b|}}<option value="{{b.index}}" {{#if b.current}}selected{{/if}}>{{b.label}}</option>{{/each}}</select>
+      </div>
+      <a class="prp-pc-arrow" data-action="pcPage" data-step="1" title="Next box"><i class="fas fa-caret-right"></i></a>
+    </div>
+    <div class="prp-pc-grid">
+      {{#each pc.slots as |slot|}}
+      <div class="prp-pc-slot{{#if slot.uuid}} filled{{/if}}" data-slot="{{slot.index}}">
+        {{#if slot.uuid}}
+        {{#if slot.missing}}
+        <span class="prp-pc-missing" title="This Pokémon no longer exists">?</span>
+        {{#if @root.editable}}<a class="prp-pc-remove" data-action="pcRemove" data-slot="{{slot.index}}" title="Clear this slot"><i class="fas fa-times"></i></a>{{/if}}
+        {{else}}
+        <img class="prp-pc-mon draggable" draggable="true" src="{{slot.img}}" data-uuid="{{slot.uuid}}" data-action="openTeamMember" data-tooltip="{{slot.name}} · Lv {{slot.level}}">
+        <span class="prp-pc-level">{{slot.level}}</span>
+        {{#if @root.editable}}
+        <span class="prp-pc-controls">
+          <a data-action="pcToTeam" data-slot="{{slot.index}}" title="Move {{slot.name}} to the team"><i class="fas fa-arrow-up"></i></a>
+          <a data-action="pcRemove" data-slot="{{slot.index}}" title="Take {{slot.name}} out of the PC (the actor isn't deleted)"><i class="fas fa-times"></i></a>
+        </span>
+        {{/if}}
+        {{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+    <div class="prp-pc-footer">
+      <span class="hint">{{pc.count}} / {{pc.capacity}} in this box · {{pc.total}} in the PC. Drag an owned Pokémon onto a slot; drag between slots to move or swap.</span>
+      {{#if editable}}<a data-action="pcAddBox" title="Add another box"><i class="fas fa-plus"></i> Box</a>{{/if}}
+    </div>
+  </div>
+</section>

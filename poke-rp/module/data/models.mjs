@@ -83,6 +83,8 @@ export class PokemonData extends foundry.abstract.TypeDataModel {
   }
 }
 
+export const PC_BOX_SIZE = 30;
+
 export class TrainerData extends foundry.abstract.TypeDataModel {
   /** A badge list shorter than 8 is padded. A missing list is left alone: the field's default fills it on load,
    * and this also runs on partial updates, where a missing list just means "not changing badges". */
@@ -99,6 +101,10 @@ export class TrainerData extends foundry.abstract.TypeDataModel {
         source.pronouns = !source.pronouns ? old : source.pronouns.includes(old) ? source.pronouns : `${old}, ${source.pronouns}`;
         source.gender = "";
       }
+    }
+    // PC boxes always hold PC_BOX_SIZE slots (only when boxes are part of this data; see the note above).
+    if (Array.isArray(source.boxes)) for (const box of source.boxes) {
+      if (box && Array.isArray(box.slots) && box.slots.length < PC_BOX_SIZE) box.slots = [...box.slots, ...Array(PC_BOX_SIZE - box.slots.length).fill("")];
     }
     if (Array.isArray(source.badges) && source.badges.length < 8) {
       source.badges = Array.from({ length: 8 }, (_, i) => source.badges[i] ?? { earned: false, type: "none" });
@@ -132,7 +138,16 @@ export class TrainerData extends foundry.abstract.TypeDataModel {
       }), { initial: () => Array.from({ length: 8 }, () => ({ earned: false, type: "none" })) }),
       // Pokédex tab: free-text Contacts and Apps / add-ons.
       contacts: new ArrayField(new SchemaField({ name: text(), text: text() })),
-      apps: new ArrayField(new SchemaField({ name: text(), text: text() }))
+      apps: new ArrayField(new SchemaField({ name: text(), text: text() })),
+      // Journal tab: goals, rumors and a session log (same name + notes entries as Contacts).
+      goals: new ArrayField(new SchemaField({ name: text(), text: text() })),
+      rumors: new ArrayField(new SchemaField({ name: text(), text: text() })),
+      log: new ArrayField(new SchemaField({ name: text(), text: text() })),
+      // PC: storage boxes of PC_BOX_SIZE slots, each a Pokémon actor UUID or "" (empty). Starts with 10 boxes.
+      boxes: new ArrayField(new SchemaField({
+        name: text(),
+        slots: new ArrayField(new StringField({ required: true, blank: true, initial: "" }))
+      }), { initial: () => Array.from({ length: 10 }, (_, i) => ({ name: `Box ${i + 1}`, slots: Array(PC_BOX_SIZE).fill("") })) })
     };
   }
 }

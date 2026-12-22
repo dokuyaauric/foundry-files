@@ -1,0 +1,10 @@
+{{!-- Trainer Journal tab: goals, rumors and a session log, each a list of entries with notes --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="prp-pokedex prp-journal">
+    {{> "poke-rp.dex-list" title="Goals" icon="fa-solid fa-flag-checkered" array="goals" entries=system.goals empty="No goals yet." editable=editable}}
+    {{> "poke-rp.dex-list" title="Rumors" icon="fa-solid fa-comments" array="rumors" entries=system.rumors empty="No rumors heard yet." editable=editable}}
+  </div>
+  <div class="prp-pokedex prp-journal">
+    {{> "poke-rp.dex-list" title="Log" icon="fa-solid fa-book-open" array="log" entries=system.log empty="Nothing logged yet." editable=editable}}
+  </div>
+</section>

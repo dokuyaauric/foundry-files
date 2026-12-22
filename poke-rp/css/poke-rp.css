@@ -4776,3 +4776,36 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entr
 .pokerole.actor.sheet .side-slot.up-left .internal { position: relative; }
 .pokerole .prp-shown-title { position: absolute; right: 14px; bottom: 1px; font-size: 11px; font-style: italic; color: #f5d97a;
   pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,0.8); white-space: nowrap; }
+
+/* ---- Trainer Journal tab: two lists side by side, the Log full width below ---- */
+.pokerole .prp-journal + .prp-journal { margin-top: 8px; }
+
+/* ---- Trainer PC tab ---- */
+.pokerole .prp-pc { display: flex; flex-direction: column; gap: 6px; }
+.pokerole .prp-pc-nav { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px;
+  background: var(--color-pkmn-outline, #555); }
+.pokerole .prp-pc-arrow { font-size: 26px; line-height: 1; padding: 0 6px; color: #fff; }
+.pokerole .prp-pc-arrow:hover { text-shadow: 0 0 6px #fff; }
+.pokerole .prp-pc-title { flex: 1; display: flex; gap: 6px; align-items: center; }
+.pokerole .prp-pc-name { flex: 1; text-align: center; font-weight: bold; font-size: 16px; }
+.pokerole .prp-pc-jump { flex: 0 0 120px; }
+.pokerole .prp-pc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 76px)); justify-content: center; gap: 5px; padding: 8px; border-radius: 8px;
+  background: var(--color-pkmn-field-back, rgba(0,0,0,0.25)); border: 2px solid var(--color-pkmn-outline, #888); }
+.pokerole .prp-pc-slot { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(255,255,255,0.08);
+  border: 1px dashed rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
+.pokerole .prp-pc-slot.filled { border-style: solid; background: rgba(255,255,255,0.14); }
+.pokerole .prp-pc-mon { width: 88%; height: 88%; object-fit: contain; border: none; cursor: pointer; }
+.pokerole .prp-pc-level { position: absolute; left: 3px; bottom: 1px; font-size: 10px; font-weight: bold; color: #fff;
+  text-shadow: 0 1px 2px #000; pointer-events: none; }
+.pokerole .prp-pc-controls { position: absolute; top: 2px; right: 3px; display: none; gap: 5px; font-size: 11px; }
+.pokerole .prp-pc-slot:hover .prp-pc-controls { display: flex; }
+.pokerole .prp-pc-controls a, .pokerole .prp-pc-remove { color: #fff; text-shadow: 0 1px 2px #000; }
+.pokerole .prp-pc-remove { position: absolute; top: 2px; right: 3px; font-size: 11px; }
+.pokerole .prp-pc-missing { font-size: 22px; opacity: 0.6; }
+.pokerole .prp-pc-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pokerole .prp-pc-footer a { white-space: nowrap; }
+/* Team: send-to-PC and remove buttons */
+.pokerole .team-member-actions { margin-left: auto; flex: 0 0 auto; align-self: flex-start; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.pokerole .team-member-actions .team-member-clear { margin-left: 0; }
+.pokerole .team-member-topc { color: inherit; opacity: 0.6; }
+.pokerole .team-member-topc:hover { opacity: 1; }

@@ -40,7 +40,8 @@ Hooks.once("init", async () => {
   registerSettings();
   registerHandlebarsHelpers();
   await foundry.applications.handlebars.loadTemplates({
-    "poke-rp.multi-editor": `${PATH}/templates/actor/multi-editor.hbs`
+    "poke-rp.multi-editor": `${PATH}/templates/actor/multi-editor.hbs`,
+    "poke-rp.dex-list": `${PATH}/templates/parts/dex-list.hbs`
   });
 });
 
@@ -61,7 +62,9 @@ Hooks.on("updateActor", (actor, changes) => {
   if (!foundry.utils.hasProperty(changes, "system") && !("name" in changes) && !("img" in changes)) return;
   for (const app of foundry.applications.instances.values()) {
     const doc = app.document;
-    if (doc?.type === "trainer" && app.rendered && doc.system.team?.includes(actor.uuid)) app.render({ parts: ["team"] });
+    if (doc?.type !== "trainer" || !app.rendered) continue;
+    if (doc.system.team?.includes(actor.uuid)) app.render({ parts: ["team"] });
+    else if (doc.system.boxes?.some(b => b.slots.includes(actor.uuid))) app.render({ parts: ["pc"] });
   }
 });
 

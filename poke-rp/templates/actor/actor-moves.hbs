@@ -1,0 +1,40 @@
+{{!-- Moves tab: known moves, filled by drag and drop --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="rl-move-drop" data-move-drop="known">
+    <ul class="items-list rl-move-list">
+      <li class="item flexrow items-header">
+        <div class="item-name">Move</div>
+        <div class="rl-col">Type</div>
+        <div class="rl-col">Category</div>
+        <div class="rl-col rl-col-narrow">Power</div>
+        <div class="rl-col rl-col-narrow">Acc.</div>
+        <div class="rl-col rl-col-narrow">PP</div>
+        <div class="item-controls centered">
+          {{#if editable}}<a data-action="createItem" data-type="move" title="Create move"><i class="fas fa-plus"></i>Add</a>{{/if}}
+        </div>
+      </li>
+      {{#each knownMoves as |row|}}
+      <li class="item flexrow draggable" draggable="true" data-item-id="{{row.item.id}}">
+        <div class="item-name-container flexrow">
+          <a class="move-image" data-action="useItem" title="Post {{row.item.name}} to chat"><img src="{{row.item.img}}" width="30" height="30"/></a>
+          <h4 class="item-name" {{#if row.item.system.effect}}data-tooltip="{{row.item.system.effect}}"{{/if}}>{{row.item.name}}</h4>
+        </div>
+        <div class="rl-col"><span class="rl-type-chip" style="--type-color: {{typeColor row.item.system.type}};">{{row.typeLabel}}</span></div>
+        <div class="rl-col">{{row.categoryLabel}}</div>
+        <div class="rl-col rl-col-narrow">{{row.powerLabel}}</div>
+        <div class="rl-col rl-col-narrow">{{row.accuracyLabel}}</div>
+        <div class="rl-col rl-col-narrow">{{row.ppLabel}}</div>
+        <div class="item-controls centered">
+          {{#if ../editable}}
+          <a data-action="trainMove" title="Move back to Training"><i class="fas fa-dumbbell"></i></a>
+          <a data-action="editItem" title="Edit move"><i class="fas fa-edit"></i></a>
+          <a data-action="deleteItem" title="Delete move"><i class="fas fa-trash"></i></a>
+          {{/if}}
+        </div>
+      </li>
+      {{else}}
+      <li class="rl-empty-hint">Drag moves here from the Moves compendium or the Items directory.</li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

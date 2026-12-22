@@ -1,0 +1,59 @@
+{{!-- Type-specific fields --}}
+<section class="prp-item-details" {{#if typeColor}}style="--type-color: {{typeColor}};"{{/if}}>
+  {{#if isMove}}
+  <div class="prp-row">
+    <label class="prp-field">Type
+      <span class="prp-select-icon"><img src="{{typeIconPath}}"/><select name="system.type">{{selectOptions types selected=system.type}}</select></span>
+    </label>
+    <label class="prp-field">Category
+      <span class="prp-select-icon">{{#if categoryIcon}}<img src="{{categoryIcon}}"/>{{/if}}<select name="system.category">{{selectOptions categories selected=system.category}}</select></span>
+    </label>
+  </div>
+  <div class="prp-statboxes">
+    <label class="prp-statbox"><span>Power</span><input type="number" min="0" name="system.power" value="{{system.power}}" placeholder="—" /></label>
+    <label class="prp-statbox"><span>Accuracy</span><input type="number" min="0" max="100" name="system.accuracy" value="{{system.accuracy}}" placeholder="—" /></label>
+    <label class="prp-statbox"><span>PP</span><input type="number" min="0" name="system.pp" value="{{system.pp}}" placeholder="—" /></label>
+    <label class="prp-statbox"><span>Priority</span><input type="number" name="system.priority" value="{{system.priority}}" /></label>
+  </div>
+  <div class="prp-row prp-hints">
+    <label class="prp-check"><input type="checkbox" name="system.variablePower" {{checked system.variablePower}} /> Power varies</label>
+    <span class="hint">Leave Accuracy blank for a move that never misses.</span>
+  </div>
+  <div class="prp-row">
+    <label class="prp-field">Target <select name="system.target">{{selectOptions targets selected=system.target}}</select></label>
+    <label class="prp-field">Target (as written in-game) <input type="text" name="system.gameTarget" value="{{system.gameTarget}}" placeholder="e.g. All adjacent opponents" /></label>
+  </div>
+  <label class="prp-field">Effect (one line) <input type="text" name="system.effect" value="{{system.effect}}" placeholder="e.g. 10% chance to burn the target." /></label>
+  <fieldset class="prp-tags">
+    <legend>Tags</legend>
+    <multi-checkbox name="system.tags">
+      {{#each tagOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </multi-checkbox>
+  </fieldset>
+  {{#if owned}}
+  <div class="prp-row">
+    <label class="prp-check"><input type="checkbox" name="system.learned" {{checked system.learned}} /> Learned</label>
+    <label class="prp-check"><input type="checkbox" name="system.inTraining" {{checked system.inTraining}} /> In training</label>
+    <label class="prp-field">% learned <input type="number" min="0" max="100" name="system.trainingProgress" value="{{system.trainingProgress}}" /></label>
+  </div>
+  {{/if}}
+  {{/if}}
+
+  {{#if isAbility}}
+  <label class="prp-field">In-game text
+    <textarea name="system.flavor" rows="2" placeholder="The short line the games show, e.g. &quot;Powers up Fire-type moves when the Pokémon's HP is low.&quot;">{{system.flavor}}</textarea>
+  </label>
+  <div class="prp-row">
+    <label class="prp-check"><input type="checkbox" name="system.hidden" {{checked system.hidden}} /> Hidden Ability</label>
+  </div>
+  {{/if}}
+
+  {{#if isItem}}
+  <div class="prp-row">
+    <label class="prp-field">Pocket <select name="system.pocket">{{selectOptions pockets selected=system.pocket}}</select></label>
+    <label class="prp-field">Price <input type="number" min="0" name="system.price" value="{{system.price}}" placeholder="Not sold" /></label>
+    <label class="prp-field">Quantity <input type="number" min="0" name="system.quantity" value="{{system.quantity}}" /></label>
+  </div>
+  <label class="prp-check"><input type="checkbox" name="system.consumable" {{checked system.consumable}} /> Single use</label>
+  {{/if}}
+</section>

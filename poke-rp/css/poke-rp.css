@@ -1,0 +1,4719 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+/* Global styles */
+.pokerole.chat-card {
+  font-style: normal;
+  font-size: 12px;
+}
+.pokerole.chat-card .card-header {
+  padding: 3px 0;
+  border-top: 2px groove #FFF;
+  border-bottom: 2px groove #FFF;
+}
+.pokerole.chat-card .card-header img {
+  border: none;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 36px;
+  flex: 0 0 36px;
+  margin-right: 5px;
+}
+.pokerole.chat-card .card-header h3 {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  margin: 0;
+  line-height: 36px;
+  color: black;
+  border-bottom: none;
+}
+.pokerole.chat-card .card-header h3:hover {
+  color: #111;
+  text-shadow: 0 0 10px red;
+}
+.pokerole.chat-card .card-content {
+  margin: 5px 0;
+}
+.pokerole.chat-card .card-content h3 {
+  font-size: 12px;
+  margin: 0;
+  font-weight: bold;
+}
+.pokerole.chat-card .card-content > * {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+.pokerole.chat-card .card-footer {
+  padding: 3px 0 0;
+  border-top: 2px groove #FFF;
+}
+.pokerole.chat-card .card-footer span {
+  border-right: 2px groove #FFF;
+  padding: 0 3px 0 0;
+  font-size: 10px;
+}
+.pokerole.chat-card .card-footer span:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.dice-rolls .maxcd {
+  color: #18520b;
+  -webkit-filter: sepia(0.5) hue-rotate(60deg);
+  filter: sepia(0.5) hue-rotate(60deg);
+}
+
+.dice-rolls .rerolled {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.pain-penalty-note {
+  color: #6e0000;
+}
+
+.modifier-extra-note.negative {
+  color: #6e0000;
+}
+.modifier-extra-note.positive {
+  color: #006c00;
+}
+
+.dice-roll .dice-total.success {
+  color: inherit;
+  background: #c7d0c0;
+  border: 1px solid #006c00;
+}
+.dice-roll .dice-total.failure {
+  color: inherit;
+  background: #ffdddd;
+  border: 1px solid #6e0000;
+}
+.dice-roll .dice-total.critical {
+  color: green;
+}
+.dice-roll .dice-total.fumble {
+  color: red;
+}
+
+.pokerole .card-buttons, .pokerole .action-buttons {
+  margin: 5px 0;
+}
+.pokerole .card-buttons span, .pokerole .action-buttons span {
+  display: block;
+  line-height: 28px;
+  text-align: center;
+  border: 1px solid #aaa;
+}
+.pokerole .card-buttons button, .pokerole .action-buttons button {
+  font-size: 12px;
+  height: 24px;
+  line-height: 20px;
+  margin: 2px 0;
+  white-space: normal;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  min-width: 100%;
+  height: auto;
+}
+
+.pokerole.roll-highlight {
+  font-size: 1.1em;
+}
+
+.pokerole.actor-settings {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.pokerole.actor-settings .window-content {
+  overflow-y: auto;
+}
+.pokerole.actor-settings .setting-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.pokerole.actor-settings .setting-row > label:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+.pokerole.actor-settings .setting-row input[type=text],
+.pokerole.actor-settings .setting-row select {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 26px;
+}
+.pokerole.actor-settings .setting-row input[type=number] {
+  flex: 0 0 auto;
+  width: 70px;
+  height: 26px;
+}
+.pokerole.actor-settings .setting-row input[type=checkbox] {
+  flex: 0 0 auto;
+}
+.pokerole.actor-settings h2 {
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+
+.actor .window-app {
+  font-family: "Roboto", sans-serif;
+}
+
+.actor .window-content, .item .window-content {
+  padding: 0;
+}
+
+.rollable:hover, .rollable:focus {
+  text-shadow: 0px 0px 10px #5ac0ce;
+  cursor: pointer;
+}
+
+/* Mode Toggle */
+.window-header .mode-slider {
+  margin-right: 0.5rem;
+}
+
+/* Slide Toggle Component */
+slide-toggle {
+  --slide-toggle-height: 20px;
+  --slide-toggle-width: 36px;
+  --slide-toggle-padding: 3px;
+  --slide-toggle-track-color-unchecked: black;
+  --slide-toggle-track-color-checked: #3ba55d;
+  --slide-toggle-thumb-color: white;
+  --slide-toggle-thumb-width: calc(var(--slide-toggle-height) - var(--slide-toggle-padding) * 2);
+  --slide-toggle-thumb-height: var(--slide-toggle-thumb-width);
+  --slide-toggle-transition-time: 250ms;
+  display: inline-block;
+  width: var(--slide-toggle-width);
+  height: var(--slide-toggle-height);
+  cursor: var(--cursor-pointer);
+}
+
+slide-toggle .slide-toggle-track {
+  width: 100%;
+  height: 100%;
+  background: var(--slide-toggle-track-color-unchecked);
+  border-radius: calc(var(--slide-toggle-height) * 2 / 3);
+  -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  padding: var(--slide-toggle-padding);
+}
+
+slide-toggle .slide-toggle-thumb {
+  width: var(--slide-toggle-thumb-width);
+  height: var(--slide-toggle-thumb-height);
+  border-radius: 100%;
+  background: var(--slide-toggle-thumb-color);
+  -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  -webkit-transition: margin-left var(--slide-toggle-transition-time) ease;
+  transition: margin-left var(--slide-toggle-transition-time) ease;
+}
+
+slide-toggle[checked] .slide-toggle-track {
+  background: var(--slide-toggle-track-color-checked);
+}
+
+slide-toggle[checked] .slide-toggle-thumb {
+  margin-left: calc(100% - var(--slide-toggle-thumb-width));
+}
+
+/* Sheet Mode States */
+.actor.editable,
+.item.editable {
+  /* Edit mode styling */
+}
+
+.actor.interactable,
+.item.interactable {
+  /* Play mode styling */
+}
+.actor.interactable input[type=text]:not(.always-interactive),
+.actor.interactable input[type=number]:not(.always-interactive),
+.actor.interactable input[type=checkbox]:not(.always-interactive),
+.actor.interactable select:not(.always-interactive),
+.item.interactable input[type=text]:not(.always-interactive),
+.item.interactable input[type=number]:not(.always-interactive),
+.item.interactable input[type=checkbox]:not(.always-interactive),
+.item.interactable select:not(.always-interactive) {
+  pointer-events: none;
+  border: none;
+  background: transparent;
+}
+.actor.interactable textarea:not(.always-interactive),
+.item.interactable textarea:not(.always-interactive) {
+  border: none;
+  background: transparent;
+}
+
+.actor.locked,
+.item.locked {
+  /* Locked/non-editable styling */
+}
+.actor.locked input[type=text],
+.actor.locked input[type=number],
+.actor.locked input[type=checkbox],
+.actor.locked select,
+.item.locked input[type=text],
+.item.locked input[type=number],
+.item.locked input[type=checkbox],
+.item.locked select {
+  pointer-events: none;
+  border: none;
+  background: transparent;
+}
+.actor.locked textarea,
+.item.locked textarea {
+  border: none;
+  background: transparent;
+}
+
+/* Size the status-effects panel to its content instead of stretching to fill core's fixed 8-row height. */
+#token-hud .status-effects {
+  height: auto;
+  max-height: calc(8 * (var(--effect-size) + var(--effect-gap)) + 2 * var(--effect-gap));
+  -ms-flex-line-pack: start;
+  align-content: start;
+}
+
+.grid,
+.grid-2col {
+  display: grid;
+  grid-column: span 2/span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.grid-2col.grid-compact {
+  gap: 0px 10px;
+  margin: 0px;
+}
+
+.grid-3col {
+  grid-column: span 3/span 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4col {
+  grid-column: span 4/span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-5col {
+  grid-column: span 5/span 5;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-6col {
+  grid-column: span 6/span 6;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-7col {
+  grid-column: span 7/span 7;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.grid-8col {
+  grid-column: span 8/span 8;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.grid-9col {
+  grid-column: span 9/span 9;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.grid-10col {
+  grid-column: span 10/span 10;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.grid-11col {
+  grid-column: span 11/span 11;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.grid-12col {
+  grid-column: span 12/span 12;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.grid-start-2 {
+  grid-column-start: 2;
+}
+
+.grid-start-3 {
+  grid-column-start: 3;
+}
+
+.grid-start-4 {
+  grid-column-start: 4;
+}
+
+.grid-start-5 {
+  grid-column-start: 5;
+}
+
+.grid-start-6 {
+  grid-column-start: 6;
+}
+
+.grid-start-7 {
+  grid-column-start: 7;
+}
+
+.grid-start-8 {
+  grid-column-start: 8;
+}
+
+.grid-start-9 {
+  grid-column-start: 9;
+}
+
+.grid-start-10 {
+  grid-column-start: 10;
+}
+
+.grid-start-11 {
+  grid-column-start: 11;
+}
+
+.grid-start-12 {
+  grid-column-start: 12;
+}
+
+.grid-span-2 {
+  grid-column-end: span 2;
+}
+
+.grid-span-3 {
+  grid-column-end: span 3;
+}
+
+.grid-span-4 {
+  grid-column-end: span 4;
+}
+
+.grid-span-5 {
+  grid-column-end: span 5;
+}
+
+.grid-span-6 {
+  grid-column-end: span 6;
+}
+
+.grid-span-7 {
+  grid-column-end: span 7;
+}
+
+.grid-span-8 {
+  grid-column-end: span 8;
+}
+
+.grid-span-9 {
+  grid-column-end: span 9;
+}
+
+.grid-span-10 {
+  grid-column-end: span 10;
+}
+
+.grid-span-11 {
+  grid-column-end: span 11;
+}
+
+.grid-span-12 {
+  grid-column-end: span 12;
+}
+
+.flex-group-center,
+.flex-group-left,
+.flex-group-right {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flex-group-left {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.flex-group-right {
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.flexshrink {
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: 0;
+}
+
+.flex-between {
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+.flexlarge {
+  -webkit-box-flex: 2;
+  -ms-flex: 2;
+  flex: 2;
+}
+
+.align-left {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.align-right {
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.align-center {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.combat-action-counter, .combat-clash, .combat-evade {
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: 0;
+}
+
+.combat-action-counter {
+  font-size: 0.75rem;
+  min-width: 25px;
+}
+
+.combat-clash, .combat-evade {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-right: 1px;
+  color: var(--color-text-subtle);
+}
+.combat-clash.active, .combat-evade.active {
+  color: var(--color-text-emphatic);
+}
+
+.combat-evade {
+  margin-right: 6px;
+}
+
+.dmgpool-formula-marker {
+  text-decoration: underline dotted;
+  cursor: help;
+  margin-left: 2px;
+}
+
+.formula-info {
+  color: var(--color-pkmn-dkorange);
+  font-size: 16px;
+  cursor: help;
+}
+
+body,
+.pkmn-type-typeless {
+  --pkmn-type-header-bg: #e7e7e8;
+  --pkmn-type-main-bg: #d1d2d4;
+  --pkmn-type-footer-bg: #bcbdc0;
+  --pkmn-type-text-color: #404041;
+}
+
+.pkmn-type-bug {
+  --pkmn-type-header-bg: #a7c03c;
+  --pkmn-type-main-bg: #89a031;
+  --pkmn-type-footer-bg: #6c8124;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-dark {
+  --pkmn-type-header-bg: #695448;
+  --pkmn-type-main-bg: #59473b;
+  --pkmn-type-footer-bg: #44352b;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-dragon {
+  --pkmn-type-header-bg: #6b479c;
+  --pkmn-type-main-bg: #624190;
+  --pkmn-type-footer-bg: #55367d;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-electric {
+  --pkmn-type-header-bg: #fec240;
+  --pkmn-type-main-bg: #ffd768;
+  --pkmn-type-footer-bg: #f4b535;
+  --pkmn-type-text-color: #404041;
+}
+
+.pkmn-type-fairy {
+  --pkmn-type-header-bg: #eaaacc;
+  --pkmn-type-main-bg: #e897c1;
+  --pkmn-type-footer-bg: #e181b1;
+  --pkmn-type-text-color: #404041;
+}
+
+.pkmn-type-fighting,
+.pkmn-type-fight {
+  --pkmn-type-header-bg: #a0543f;
+  --pkmn-type-main-bg: #7a4432;
+  --pkmn-type-footer-bg: #653625;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-fire {
+  --pkmn-type-header-bg: #f15f42;
+  --pkmn-type-main-bg: #d15239;
+  --pkmn-type-footer-bg: #d9392c;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-flying {
+  --pkmn-type-header-bg: #91a3d4;
+  --pkmn-type-main-bg: #8195c2;
+  --pkmn-type-footer-bg: #7082aa;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-ghost {
+  --pkmn-type-header-bg: #5e67b0;
+  --pkmn-type-main-bg: #525593;
+  --pkmn-type-footer-bg: #3c3d70;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-grass {
+  --pkmn-type-header-bg: #78c364;
+  --pkmn-type-main-bg: #71b254;
+  --pkmn-type-footer-bg: #609b48;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-ground {
+  --pkmn-type-header-bg: #d0b060;
+  --pkmn-type-main-bg: #bea25b;
+  --pkmn-type-footer-bg: #ab9352;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-ice {
+  --pkmn-type-header-bg: #53c7dd;
+  --pkmn-type-main-bg: #44aec5;
+  --pkmn-type-footer-bg: #3996ab;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-normal {
+  --pkmn-type-header-bg: #a39f8f;
+  --pkmn-type-main-bg: #939082;
+  --pkmn-type-footer-bg: #7d7b6f;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-poison {
+  --pkmn-type-header-bg: #ab5fa5;
+  --pkmn-type-main-bg: #9c5697;
+  --pkmn-type-footer-bg: #8f4e8a;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-psychic {
+  --pkmn-type-header-bg: #f176a6;
+  --pkmn-type-main-bg: #e26b9c;
+  --pkmn-type-footer-bg: #d56593;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-rock {
+  --pkmn-type-header-bg: #b49e5f;
+  --pkmn-type-main-bg: #a28f55;
+  --pkmn-type-footer-bg: #91814c;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-steel {
+  --pkmn-type-header-bg: #a2a5bd;
+  --pkmn-type-main-bg: #9598af;
+  --pkmn-type-footer-bg: #828599;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-water {
+  --pkmn-type-header-bg: #4f91cd;
+  --pkmn-type-main-bg: #467fb4;
+  --pkmn-type-footer-bg: #3c6e9c;
+  --pkmn-type-text-color: white;
+}
+
+.pkmn-type-unknown {
+  --pkmn-type-header-bg: unset;
+  --pkmn-type-main-bg: unset;
+  --pkmn-type-footer-bg: unset;
+  --pkmn-type-text-color: white;
+}
+
+/* Styles limited to sheets */
+.pokerole .item-form {
+  font-family: "Roboto", sans-serif;
+}
+.pokerole.item textarea {
+  font-family: inherit;
+  border: revert;
+}
+.pokerole [data-application-part=header] {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 auto;
+  flex: 0 auto;
+  overflow: visible;
+  display: block;
+}
+.pokerole .sheet-header {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 auto;
+  flex: 0 auto;
+  position: relative;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  background-color: #E54733;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole .sheet-header .horizontal-line {
+  display: block;
+  width: 100%;
+  height: 9px;
+  position: absolute;
+  top: 57px;
+  background-color: #AB3E2E;
+}
+.pokerole .sheet-header .profile-img {
+  margin-left: 8px;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 100px;
+  flex: 0 0 100px;
+  height: 100px;
+  margin-right: 10px;
+  border-radius: 50%;
+  border: 5px solid black;
+  background-color: white;
+  z-index: 10;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+.pokerole .sheet-header .profile-img[data-action=editImage] {
+  cursor: pointer;
+}
+.pokerole .sheet-header .header-fields {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  margin-right: 8px;
+  gap: 3px;
+  z-index: 10;
+}
+.pokerole .sheet-header .header-fields input {
+  border-radius: 20px;
+  padding: 0px 10px;
+  border: none;
+}
+.pokerole .sheet-header h1.charname {
+  height: 40px;
+  margin: 5px 0;
+  border-bottom: 0;
+}
+.pokerole .sheet-header h1.charname input {
+  height: 100%;
+  margin: 0;
+}
+.pokerole .sheet-header .header-top {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+.pokerole .sheet-header .sidedata {
+  width: 250px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 2px;
+}
+.pokerole .sheet-header .sidedata input, .pokerole .sheet-header .sidedata select {
+  height: 22px;
+}
+.pokerole .sheet-header .sidedata-thirdtype {
+  width: 300px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 2px;
+}
+.pokerole .sheet-header .sidedata-thirdtype input, .pokerole .sheet-header .sidedata-thirdtype select {
+  height: 22px;
+}
+.pokerole .sheet-header .active-ability, .pokerole .sheet-header .types {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 4px;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+.pokerole .sheet-header .active-ability select, .pokerole .sheet-header .types select {
+  border: none;
+  background-color: white;
+  border-radius: 20px;
+}
+.pokerole .sheet-header .active-ability label, .pokerole .sheet-header .types label {
+  width: 100px;
+  text-align: right;
+}
+.pokerole .sheet-header .active-ability select {
+  width: 157px;
+}
+.pokerole .biography, .pokerole .editor {
+  height: 100%;
+}
+.pokerole .sheet-tabs {
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: 0;
+  text-transform: uppercase;
+  font-weight: 600;
+  background-color: var(--color-pkmn-header-back);
+  margin: 0 0 4px 0 !important;
+  border-top: 2px solid var(--color-pkmn-outline);
+  border-bottom: 2px solid var(--color-pkmn-outline);
+}
+.pokerole .sheet-tabs.tabs [data-tab] {
+  color: white;
+}
+.pokerole .sheet-tabs.tabs [data-tab]:hover, .pokerole .sheet-tabs.tabs [data-tab].active {
+  text-shadow: 0px 0px 5px #5ac0ce;
+}
+.pokerole .tabs .item.active {
+  text-shadow: 0 0 10px white;
+}
+.pokerole.actor .sheet-header, .pokerole.actor .sheet-tabs, .pokerole.actor .sheet-body {
+  min-width: 600px;
+}
+.pokerole .sheet-header, .pokerole .sheet-tabs, .pokerole .sheet-body {
+  min-width: 400px;
+  z-index: 0;
+}
+.pokerole .sheet-body {
+  padding: 0 8px;
+}
+.pokerole .sheet-body,
+.pokerole .sheet-body .tab.description,
+.pokerole .sheet-body .tab .editor {
+  height: 100%;
+}
+.pokerole .tox .tox-edit-area {
+  padding: 0 8px;
+}
+.pokerole .items-header {
+  height: 28px;
+  margin: 2px 0;
+  padding: 0;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: 2px groove #eeede0;
+  font-weight: bold;
+}
+.pokerole .items-header > * {
+  font-size: 14px;
+  text-align: center;
+}
+.pokerole .items-header .item-name {
+  font-weight: bold;
+  padding-left: 5px;
+  text-align: left;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.pokerole .items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.pokerole .items-list .item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pokerole .items-list .item-name {
+  -webkit-box-flex: 1.1;
+  -ms-flex: 1.1;
+  flex: 1.1;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+}
+.pokerole .items-list .item-name h3, .pokerole .items-list .item-name h4 {
+  margin: 0;
+  white-space: nowrap;
+  overflow-x: hidden;
+}
+.pokerole .items-list .item-name h1, .pokerole .items-list .item-name h2, .pokerole .items-list .item-name h3, .pokerole .items-list .item-name h4 {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.pokerole .items-list .items-header .item-name {
+  -webkit-box-flex: 1.1;
+  -ms-flex: 1.1 0 30px;
+  flex: 1.1 0 30px;
+}
+.pokerole .items-list .item-controls {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 110px;
+  flex: 0 0 110px;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+.pokerole .items-list .item-controls.control-small {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 55px;
+  flex: 0 1 55px;
+}
+.pokerole .items-list .item-controls a {
+  font-size: 12px;
+  text-align: center;
+  margin: 0 6px;
+}
+.pokerole .items-list .inner > .item {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding: 2px 2px;
+  border-bottom: 1px solid #c9c7b8;
+}
+.pokerole .items-list .inner > .item:last-child {
+  border-bottom: none;
+}
+.pokerole .items-list .inner > .item .item-name .item-image,
+.pokerole .items-list .inner > .item .item-name-container .item-image {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 30px;
+  flex: 0 0 30px;
+  height: 30px;
+  background-size: 30px;
+  border: none;
+  margin-right: 5px;
+}
+.pokerole .items-list .item-prop {
+  text-align: center;
+  border-left: 1px solid #c9c7b8;
+  border-right: 1px solid #c9c7b8;
+  font-size: 12px;
+}
+.pokerole .items-list .flex-small {
+  -webkit-box-flex: 0.35;
+  -ms-flex: 0.35;
+  flex: 0.35;
+}
+.pokerole .effect-group-list {
+  margin: 0;
+  padding: 0;
+  min-width: 470px;
+}
+.pokerole .effect-group-list input, .pokerole .effect-group-list select {
+  font-size: 0.76rem;
+  height: 23px;
+}
+.pokerole .effect-group-list .effect-list {
+  margin: 0;
+  padding: 0 0 0 5px;
+}
+.pokerole .effect-group-list .effect-list li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 4px;
+  height: 27px;
+}
+.pokerole .effect-group-list .effect-list .items-header {
+  margin-bottom: 0;
+  height: 32px;
+}
+.pokerole .effect-group-list .effect-list .items-header .item-prop * {
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+}
+.pokerole .effect-group-list .effect-list .label-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+  gap: 2px;
+}
+.pokerole .effect-group-list .effect-list .label-wrapper label {
+  font-size: 0.75rem;
+  color: black;
+}
+.pokerole .effect-group-list .item-controls {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: 0;
+  gap: 4px;
+}
+.pokerole .effect-group-list .effect-group-create {
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+  -ms-flex-preferred-size: 100px;
+  flex-basis: 100px;
+}
+.pokerole .effect-group-list .effect-group-add-effect {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.pokerole .effect-group-list .small-input {
+  width: 45px;
+  -ms-flex-preferred-size: 45px;
+  flex-basis: 45px;
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+}
+.pokerole .effect-group-list .condition-wrapper {
+  gap: 2px;
+}
+.pokerole.advancement {
+  --color-pkmn-red: #A21C1C;
+  --color-pkmn-outline: #433727;
+  --color-pkmn-darkfield-text: #FFFFFF;
+  --color-pkmn-darkfield-back: #841722;
+  --color-pkmn-attribute-text: var(--color-dark-1);
+  --color-pkmn-attribute-bg: #48A49D;
+}
+.pokerole.advancement .window-content {
+  background: url(../../../ui/denim075.png);
+  min-width: 400px;
+}
+.pokerole.advancement .dialog-content {
+  overflow: auto;
+  -ms-flex-negative: 1;
+  flex-shrink: 1;
+  -ms-flex-preferred-size: 70vh;
+  flex-basis: 70vh;
+  padding: 6px;
+}
+.pokerole.advancement fieldset {
+  padding-top: 0;
+  gap: 2px;
+}
+.pokerole.advancement .list {
+  font-size: 0.85em;
+  --form-field-height: 1.4em;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.pokerole.advancement .list.attributes .form-group {
+  color: var(--color-pkmn-attribute-text);
+  background-color: var(--color-pkmn-attribute-bg);
+}
+.pokerole.advancement .vitamin-indicator {
+  display: inline-flex;
+  justify-content: center;
+  width: 16px;
+  color: black;
+  visibility: hidden;
+  cursor: help;
+}
+.pokerole.advancement .vitamin-indicator.active {
+  visibility: visible;
+}
+.pokerole.advancement .list.social .form-group {
+  color: var(--color-pkmn-attribute-text);
+  background-color: var(--color-pkmn-attribute-bg);
+}
+.pokerole.advancement .list.social .form-group.attrib-tough {
+  background-color: #F5E28E;
+}
+.pokerole.advancement .list.social .form-group.attrib-cool {
+  background-color: #FBA485;
+}
+.pokerole.advancement .list.social .form-group.attrib-beauty {
+  background-color: #A5BDD9;
+}
+.pokerole.advancement .list.social .form-group.attrib-cute {
+  background-color: #F8AABD;
+}
+.pokerole.advancement .list.social .form-group.attrib-clever {
+  background-color: #A3CF8E;
+}
+.pokerole.advancement .list.skills .form-group {
+  color: var(--color-pkmn-darkfield-text);
+  background-color: var(--color-pkmn-darkfield-back);
+}
+.pokerole.advancement .list .form-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 3px;
+  border-radius: 30px;
+  border: none;
+  padding: 2px 5px;
+  min-height: 28px;
+}
+.pokerole.advancement .list .form-group input[type=text] {
+  width: 32px;
+  height: 24px;
+  text-align: center;
+  padding: 1px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+.pokerole.advancement .list .form-group .delta {
+  font-size: 10px;
+  font-weight: bold;
+  min-width: 28px;
+  text-align: center;
+}
+.pokerole.advancement .list .form-group button {
+  -ms-flex-preferred-size: 24px;
+  flex-basis: 24px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  line-height: 1;
+}
+.pokerole.advancement .list .form-group button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pokerole.advancement .list button {
+  line-height: unset;
+}
+.pokerole.advancement .list label {
+  -webkit-box-flex: 10;
+  -ms-flex: 10;
+  flex: 10;
+  line-height: 24px;
+  color: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding-left: 5px;
+}
+.pokerole.advancement .list input {
+  text-align: right;
+}
+.pokerole.advancement .list .max {
+  text-align: left;
+}
+
+.pokerole.evolve .window-content {
+  min-width: 480px;
+}
+.pokerole.evolve .evolve-quickpicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pokerole.evolve .evolve-pickers {
+  display: flex;
+  gap: 8px;
+}
+.pokerole.evolve .evolve-pickers select {
+  flex: 1;
+}
+.pokerole.evolve .evolve-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.pokerole.evolve .evolve-column {
+  border: 1px solid var(--color-pkmn-outline, #433727);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+.pokerole.evolve .evolve-column-name {
+  font-weight: 700;
+  margin: 0;
+}
+.pokerole.evolve .evolve-column-types {
+  margin: 0 0 4px;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.pokerole.evolve .evolve-column table {
+  width: 100%;
+  font-size: 0.9em;
+}
+.pokerole.evolve .evolve-column table td:last-child {
+  text-align: right;
+}
+.pokerole.evolve .evolve-summary {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.pokerole.evolutions-editor .window-content {
+  min-width: 600px;
+}
+.pokerole.evolutions-editor .hint {
+  font-size: 0.85em;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.pokerole.evolutions-editor .evolution-editor-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px 70px 1fr 1fr 60px 1fr 24px;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.pokerole.evolutions-editor .evolution-editor-header {
+  font-weight: 700;
+  font-size: 0.85em;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--color-pkmn-outline, #433727);
+}
+.pokerole.evolutions-editor .evolution-editor-row input,
+.pokerole.evolutions-editor .evolution-editor-row select {
+  width: 100%;
+}
+.pokerole.evolutions-editor .evolution-editor-delete {
+  text-align: center;
+  cursor: pointer;
+}
+.pokerole.evolutions-editor .evolution-editor-add {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.pokerole.actor.sheet {
+  --color-pkmn-header-back: #DB442D;
+  --color-pkmn-red: #DB442D;
+  --color-pkmn-outline: #433727;
+  --color-pkmn-orange: #DB442D;
+  --color-pkmn-dkorange: #AB3E2E;
+  --color-pkmn-blue: #0095db;
+  --color-pkmn-field-back: #FFFFFF;
+  --color-pkmn-darkfield-back: #841722;
+  --color-pkmn-container-bg: #151515;
+  --background: #111;
+  --color-disposition: #999999;
+  --input-pkmn-text-color: black;
+  --color-pkmn-team-card-bg: #c23a24;
+  --color-pkmn-hp-low-hi: #ff7a1a;
+  --color-pkmn-hp-low-lo: #d94e0a;
+  --color-pkmn-overridden: #8a6d00;
+}
+.pokerole.actor.sheet:not(.theme-light) {
+  --color-pkmn-header-back: #251915;
+  --color-pkmn-red: #251915;
+  --color-pkmn-outline: #675c59;
+  --color-pkmn-orange: #251915;
+  --color-pkmn-dkorange: #AB3E2E;
+  --color-pkmn-blue: #0095db;
+  --color-pkmn-field-back: #3a2e2a;
+  --color-pkmn-darkfield-back: #841722;
+  --color-pkmn-container-bg: #151515;
+  --background: #111;
+  --color-disposition: #999999;
+  --input-pkmn-text-color: white;
+  --color-pkmn-team-card-bg: #841722;
+  --color-pkmn-hp-low-hi: #ff5a42;
+  --color-pkmn-hp-low-lo: #c2301c;
+  --color-pkmn-overridden: #ffd23f;
+}
+.pokerole.actor.sheet .window-header slide-toggle {
+  --slide-toggle-track-color-unchecked: darkgray;
+}
+.pokerole.actor.sheet .window-content {
+  overflow-y: scroll;
+  background: var(--background);
+  display: block;
+}
+.pokerole.actor.sheet .tab {
+  margin: 10px;
+  margin-top: 5px;
+}
+.pokerole.actor.sheet .recovery-mode-warning {
+  color: red;
+  font-weight: bold;
+  padding: 10px;
+  border: 2px solid red;
+  margin-bottom: 10px;
+}
+.pokerole.actor.sheet select,
+.pokerole.actor.sheet input {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+.pokerole.actor.sheet .butonable:hover {
+  text-shadow: 0px 0px 5px #5ac0ce;
+}
+.pokerole.actor.sheet .Geoboxer,
+.pokerole.actor.sheet .conditions-panel {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 10px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.pokerole.actor.sheet .Geoboxer .items-list,
+.pokerole.actor.sheet .conditions-panel .items-list {
+  color: inherit;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--color-pkmn-container-bg);
+  border: 1px solid var(--color-fieldset-border);
+  min-height: 78px;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .items-header,
+.pokerole.actor.sheet .conditions-panel .items-list .items-header {
+  border-radius: 10px;
+  background: var(--color-pkmn-container-bg);
+  gap: 10px;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .items-header .item-name,
+.pokerole.actor.sheet .conditions-panel .items-list .items-header .item-name {
+  height: 80%;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  color: inherit;
+}
+.pokerole.actor.sheet .Geoboxer .items-list.inventory,
+.pokerole.actor.sheet .conditions-panel .items-list.inventory {
+  height: 78px;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .item > .item-name,
+.pokerole.actor.sheet .Geoboxer .items-list .item > .item-name-container,
+.pokerole.actor.sheet .conditions-panel .items-list .item > .item-name,
+.pokerole.actor.sheet .conditions-panel .items-list .item > .item-name-container {
+  -ms-flex-preferred-size: 60px;
+  flex-basis: 60px;
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .item-name-container,
+.pokerole.actor.sheet .conditions-panel .items-list .item-name-container {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .item-name-container > a,
+.pokerole.actor.sheet .conditions-panel .items-list .item-name-container > a {
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+  margin-right: 0;
+}
+.pokerole.actor.sheet .Geoboxer .items-list .item-name-container .item-name,
+.pokerole.actor.sheet .conditions-panel .items-list .item-name-container .item-name {
+  color: inherit;
+  font-size: 12px;
+  font-weight: normal;
+  font-family: var(--font-sans);
+}
+.pokerole.actor.sheet .character-header {
+  display: block;
+  width: 100%;
+  background-color: var(--color-pkmn-header-back);
+}
+.pokerole.actor.sheet .character-header .main-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  height: 100px;
+  padding: 0 8px;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 256px;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 auto;
+  flex: 0 1 auto;
+  height: 50px;
+  min-width: 256px;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left, .pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.down-left {
+  background: var(--color-pkmn-outline);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left {
+  padding: 3px 3px 2px 3px;
+  clip-path: polygon(0% 0%, 100% 0%, calc(100% - 30px) 101%, 0% 101%);
+  background: var(--color-pkmn-outline);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left > .internal {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  height: 45px;
+  min-width: 250px;
+  padding: 0 30px 0 0;
+  background: var(--color-pkmn-field-back);
+  clip-path: polygon(0% 0%, calc(100% - 3px) 0%, calc(100% - 30px) 102%, 0% 102%);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left > .internal input[name=name] {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 170px;
+  border: none;
+  padding: 1px 3px;
+  background: transparent;
+  font-size: 22px;
+  overflow: clip;
+  color: var(--input-pkmn-text-color);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left > .internal .settings-container {
+  background: var(--color-pkmn-outline);
+  height: 100%;
+  width: 50px;
+  clip-path: polygon(0px 0%, 102% 0%, calc(100% - 30px) 102%, 0% 102%);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-left > .internal .settings-container > .internal {
+  background: var(--color-pkmn-red);
+  clip-path: polygon(0px 0%, 102% 0%, calc(100% - 30px) 102%, 0% 102%);
+  width: 45px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding-left: 2px;
+  color: white;
+  font-size: 20px;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-right {
+  padding: 3px 3px 2px 3px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 101%, 30px 101%);
+  background: var(--color-pkmn-outline);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.up-right > .internal {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  height: 45px;
+  min-width: 250px;
+  padding: 0 0 0 30px;
+  background: var(--color-pkmn-field-back);
+  clip-path: polygon(3px 0%, 102% 0%, 102% 102%, 30px 102%);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.down-left {
+  padding: 2px 3px 3px 3px;
+  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.down-left > .internal {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  gap: 2px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  height: 45px;
+  min-width: 250px;
+  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, calc(100% - 3px) 101%, 0% 101%);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.down-right {
+  padding: 2px 3px 3px 3px;
+  clip-path: polygon(30px 0%, 100% 0%, 100% 101%, 0% 101%);
+  background: var(--color-pkmn-outline);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot.down-right > .internal {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  gap: 2px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  height: 45px;
+  min-width: 250px;
+  clip-path: polygon(30px 0%, 100% 0%, 100% 101%, 3px 101%);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot .rank-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  background: var(--color-pkmn-field-back);
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot .rank-container select {
+  width: 100%;
+  border: none;
+  padding: 0px 3px;
+  background: inherit;
+  color: var(--input-pkmn-text-color);
+  font-size: 22px;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot .rank-label-container {
+  background: var(--color-pkmn-outline);
+  height: 100%;
+  width: 75px;
+  clip-path: polygon(0px 0%, 102% 0%, 102% 102%, 30px 102%);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot .rank-label-container > .internal {
+  background: var(--color-pkmn-red);
+  clip-path: polygon(0px 0%, 102% 0%, 102% 102%, 30px 102%);
+  height: 100%;
+  width: 70px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding-left: 15px;
+  color: white;
+  font-size: 18px;
+}
+.pokerole.actor.sheet .character-header .main-header .portrait-img {
+  height: 100px;
+  width: 100px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  min-width: 100px;
+  background-color: rgba(244, 244, 244, 0.231372549);
+  border-radius: 50%;
+  border: 2px solid var(--color-disposition);
+  margin: 0;
+}
+.pokerole.actor.sheet .character-header .main-header .portrait-img .profile-img {
+  width: 100px;
+  height: 100px;
+  z-index: 10;
+  border: none;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+.pokerole.actor.sheet .character-header .main-header .portrait-img .profile-img[data-action=editImage] {
+  cursor: pointer;
+}
+.pokerole.actor.sheet .character-header .info-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 auto;
+  flex: 0 1 auto;
+  height: 21.5938px;
+  min-width: 250px;
+  padding: 0 32px 0 10px;
+  background: var(--color-pkmn-red);
+}
+.pokerole.actor.sheet .character-header .info-container .pokedex-info {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 1px;
+}
+.pokerole.actor.sheet .character-header .info-container .pokedex-info label {
+  color: white;
+  background: transparent;
+  text-align: center;
+  padding: 2px 0;
+  max-width: 185px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pokerole.actor.sheet .character-header .info-container .pokedex-info input {
+  color: white;
+  background: transparent;
+  text-align: center;
+  padding: 2px 0;
+  max-width: 185px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: none;
+}
+.pokerole.actor.sheet .character-header .info-container .pokedex-info img {
+  width: 22px;
+  height: 22px;
+  border: none;
+}
+.pokerole.actor.sheet .character-header .type-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 auto;
+  flex: 0 1 auto;
+  min-width: 250px;
+  height: 21.5938px;
+}
+.pokerole.actor.sheet .character-header .type-container .type-selector {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  padding: 0 12px;
+  background: var(--type-color);
+  overflow: visible;
+  clip-path: polygon(0% 0%, calc(100% - 12.5px) 0%, 100% 101%, 12.5px 101%);
+}
+.pokerole.actor.sheet .character-header .type-container .type-selector img {
+  width: auto;
+  height: 100%;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  border: none;
+}
+.pokerole.actor.sheet .character-header .type-container .type-selector .type-override-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  visibility: hidden;
+  cursor: help;
+  flex-shrink: 0;
+}
+.pokerole.actor.sheet .character-header .type-container .type-selector .type-override-icon.active {
+  visibility: visible;
+}
+.pokerole.actor.sheet .character-header .type-container .type-selector select,
+.pokerole.actor.sheet .character-header .type-container .type-selector span {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  border: none;
+  background: var(--type-color);
+  color: white;
+  font-weight: 400;
+  padding: 0 3px;
+  height: 100%;
+  line-height: 100%;
+}
+.pokerole.actor.sheet .character-header .rank-display-box {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  background: var(--color-pkmn-outline);
+  height: 100%;
+  width: 75px;
+  clip-path: polygon(0px 0%, 102% 0%, 102% 102%, 30px 102%);
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+.pokerole.actor.sheet .character-header .rank-display-box .rank-display-inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  background: var(--sheet-color-2);
+  clip-path: polygon(0px 0%, 102% 0%, 102% 102%, 30px 102%);
+  height: 100%;
+  width: 70px;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding-left: 15px;
+  color: white;
+  font-size: 18px;
+}
+.pokerole.actor.sheet .character-header .item-selector-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 auto;
+  flex: 0 1 auto;
+  min-width: 250px;
+  height: 21.5938px;
+  padding: 0 6px;
+  background: var(--color-pkmn-field-back);
+}
+.pokerole.actor.sheet .character-header .item-selector-container label {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  padding: 3px 10px 3px 17px;
+  background: var(--color-pkmn-red);
+  color: white;
+  height: 100%;
+  clip-path: polygon(0px 0%, 100% 0%, calc(100% - 12.5px) 101%, 0% 101%);
+  text-align: center;
+  width: 84px;
+}
+.pokerole.actor.sheet .character-header .item-selector-container select,
+.pokerole.actor.sheet .character-header .item-selector-container span {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 154px;
+  border: none;
+  padding: 0 3px;
+  color: var(--input-pkmn-text-color);
+}
+.pokerole.actor.sheet .character-header .item-selector-container select {
+  height: 100%;
+  line-height: 100%;
+  background: var(--color-pkmn-field-back);
+}
+.pokerole.actor.sheet .character-header .item-selector-container:nth-child(2) {
+  padding-left: 0;
+}
+.pokerole.actor.sheet .character-header .item-selector-container:nth-child(2) label {
+  padding-left: 12px;
+  width: 77px;
+}
+.pokerole.actor.sheet .character-header .rank-icon {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 0;
+  margin: 0 -10px;
+  z-index: 10;
+  max-width: unset;
+}
+.pokerole.actor.sheet .character-header .sub-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  -webkit-box-align: end;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  width: 40%;
+  background: var(--color-pkmn-outline);
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 3px;
+  background: var(--color-pkmn-red);
+  width: 100%;
+  padding: 2px 3px;
+  height: 100%;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal label,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal label {
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .pp-displayer,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal .pp-displayer {
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 101%, 0% 101%);
+  background: var(--color-pkmn-outline);
+  width: 80px;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .pp-displayer input,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal .pp-displayer input {
+  width: 46px;
+  height: 28px;
+  text-align: center;
+  border: none;
+  padding: 2px;
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .pp-displayer label,
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal .pp-displayer label {
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  width: 17px;
+  padding-left: 4px;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container {
+  clip-path: polygon(21px 0%, 102% 0%, 102% 102%, 0% 102%);
+  padding: 3px 0 0 3px;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal {
+  clip-path: polygon(21px 0%, 102% 0%, 102% 102%, 2px 102%);
+  padding-right: 20px;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container {
+  clip-path: polygon(-1% 0%, calc(100% - 21px) 0%, 100% 102%, -1% 102%);
+  padding: 3px 3px 0 0;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .wp-container > .internal {
+  clip-path: polygon(-1% 0%, calc(100% - 21px) 0%, calc(100% - 2px) 102%, -1% 102%);
+  padding-left: 20px;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes].active {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .recovery-mode-warning {
+  color: red;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .bubbles {
+  width: calc(var(--num-bubbles) * 11px);
+  min-height: 11px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .skills {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 3px;
+  background-color: var(--color-pkmn-darkfield-back);
+  border-radius: 15px;
+  padding: 5px;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .skills .attribute label {
+  width: 80px;
+  color: white;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box {
+  background-color: var(--color-pkmn-darkfield-back);
+  border-radius: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 10px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute {
+  --color-text-primary: white;
+  color: var(--color-text-primary);
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute input,
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute select,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute input,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute select {
+  border-radius: 10px;
+  width: 40px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute input,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute input {
+  text-align: center;
+  width: 90px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute select,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute select {
+  text-align: left;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .nature-box .attribute select.large,
+.pokerole.actor.sheet .tab[data-tab=attributes] .battles-box .attribute select.large {
+  width: 90px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .matchups .typematch {
+  position: relative;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .matchups .typematch .typematch-icon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 0;
+  top: -8px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .matchups .typematch .types {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .matchups .typematch .types img {
+  width: 20px;
+  height: 20px;
+  border: none;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .social-skills {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .combat-stats {
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 0;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .combat-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .combat-stat-row + .combat-stat-row {
+  margin-top: 4px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .combat-stat-row label {
+  cursor: pointer;
+  font-weight: 700;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .combat-stat-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--color-pkmn-field-back);
+  color: var(--input-pkmn-text-color);
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .physical-capacity-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .physical-capacity-row + .physical-capacity-row {
+  margin-top: 4px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .physical-capacity-label {
+  font-weight: 700;
+  min-width: 50px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .physical-capacity-value {
+  flex: 1;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .physical-capacity-info {
+  color: var(--color-pkmn-dkorange);
+  font-size: 16px;
+  cursor: help;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .button-container,
+.pokerole.actor.sheet .tab[data-tab=training] .button-container {
+  margin-bottom: 6px;
+  margin-top: 3px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .button-container button,
+.pokerole.actor.sheet .tab[data-tab=training] .button-container button {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+.pokerole.actor.sheet .tab[data-tab=items] {
+  background-color: var(--color-pkmn-darkfield-back);
+  border-radius: 10px;
+  padding: 7px;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .inventory-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .inventory-header .money-container img {
+  border: none;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .inventory-header > .item-controls {
+  color: white;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .inventory-header .create-item-link {
+  font-size: 14px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .move-group > .inner .move-image img {
+  border: none;
+  width: 30px;
+  height: 30px;
+}
+.pokerole.actor.sheet .tab[data-tab=items] .items-list .inner > .item:nth-last-child(2) {
+  border-bottom: none;
+}
+.pokerole.actor.sheet .tab[data-tab=items] img {
+  border: none;
+}
+.pokerole.actor.sheet .tab[data-tab=moves],
+.pokerole.actor.sheet .tab[data-tab=training] {
+  background-color: var(--color-pkmn-darkfield-back);
+  border-radius: 10px;
+  padding: 7px;
+}
+.pokerole.actor.sheet .tab[data-tab=moves] .Geoboxer {
+  gap: 6px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.pokerole.actor.sheet .tab[data-tab=effects].active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 15px;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+}
+.pokerole.actor.sheet .tab[data-tab=effects] .attribute-col {
+  max-width: 250px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  gap: 5px;
+}
+.pokerole.actor.sheet .tab[data-tab=effects] .conditions-panel {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 375px;
+  background-color: var(--color-pkmn-darkfield-back);
+  border-radius: 10px;
+  padding: 7px;
+  margin-top: 5px;
+}
+.pokerole.actor.sheet .tab[data-tab=effects] .conditions-panel .section-header {
+  color: white;
+}
+.pokerole.actor.sheet .tab[data-tab=effects] .conditions-panel .quick-ailment-list img {
+  width: 18px;
+  height: 18px;
+}
+.pokerole.actor.sheet .tab[data-tab=effects] .item-image.ailment {
+  background-color: var(--ailment-tint);
+}
+.pokerole.actor.sheet .tab[data-tab=biography].active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .species-data {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .nature-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .nature-row select {
+  flex: 1;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .nature-keywords {
+  color: var(--color-pkmn-dkorange);
+  font-size: 16px;
+  cursor: help;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-row:hover {
+  text-decoration: underline;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-row + .evolution-row {
+  margin-top: 4px;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-label {
+  font-weight: 700;
+  min-width: 70px;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-species {
+  flex: 1;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolution-info {
+  color: var(--color-pkmn-dkorange);
+  font-size: 16px;
+  cursor: help;
+}
+.pokerole.actor.sheet .tab[data-tab=biography] .evolutions legend a {
+  cursor: pointer;
+  margin-left: 4px;
+}
+.pokerole.actor.sheet .resource {
+  background-color: black;
+  border-radius: 20px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  color: white;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  padding: 7px 10px;
+  font-size: 1.3em;
+}
+.pokerole.actor.sheet .resource input,
+.pokerole.actor.sheet .resource .rank-select {
+  width: 40px;
+  background-color: white;
+  border: none;
+  border-radius: 20px;
+  text-align: center;
+}
+.pokerole.actor.sheet .resource .rank-select {
+  width: 110px;
+  text-align: left;
+}
+.pokerole.actor.sheet .resource.large {
+  -webkit-box-flex: 1.35;
+  -ms-flex: 1.35;
+  flex: 1.35;
+}
+.pokerole.actor.sheet .resources {
+  gap: 10px;
+  margin: 10px 0 5px 0;
+}
+.pokerole.actor.sheet .resource-label {
+  font-weight: bold;
+  width: 30px;
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .combat-resources,
+.pokerole.actor.sheet .money,
+.pokerole.actor.sheet .item-controls {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  font-size: 0.75rem;
+  margin-bottom: 5px;
+  gap: 5px;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole.actor.sheet .combat-resources button,
+.pokerole.actor.sheet .money button,
+.pokerole.actor.sheet .item-controls button {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  line-height: 20px;
+  font-size: 0.75rem;
+}
+.pokerole.actor.sheet .combat-resources button i.fa-plus,
+.pokerole.actor.sheet .money button i.fa-plus,
+.pokerole.actor.sheet .item-controls button i.fa-plus {
+  margin: 0;
+}
+.pokerole.actor.sheet .combat-resources input,
+.pokerole.actor.sheet .money input,
+.pokerole.actor.sheet .item-controls input {
+  width: 80px;
+}
+.pokerole.actor.sheet .item-controls.centered {
+  margin-bottom: 0px;
+}
+.pokerole.actor.sheet .action-count {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  color: white;
+}
+.pokerole.actor.sheet .action-count .input-group {
+  margin: 0 5px;
+}
+.pokerole.actor.sheet .action-count input {
+  width: 30px;
+  text-align: right;
+}
+.pokerole.actor.sheet .clash-evade {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 2px;
+}
+.pokerole.actor.sheet .attribute,
+.pokerole.actor.sheet .add-custom-value {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 1px;
+}
+.pokerole.actor.sheet .attribute label,
+.pokerole.actor.sheet .add-custom-value label {
+  width: 100px;
+  display: inline-block;
+}
+.pokerole.actor.sheet .attribute .value-input,
+.pokerole.actor.sheet .attribute .add-value-button,
+.pokerole.actor.sheet .add-custom-value .value-input,
+.pokerole.actor.sheet .add-custom-value .add-value-button {
+  width: 22px;
+  height: 22px;
+  text-align: center;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+.pokerole.actor.sheet .attribute .bubbles,
+.pokerole.actor.sheet .add-custom-value .bubbles {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 1px;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+}
+.pokerole.actor.sheet .attribute .bubble,
+.pokerole.actor.sheet .add-custom-value .bubble {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: inline-block;
+  -webkit-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.pokerole.actor.sheet .attribute .bubble.bubble-black,
+.pokerole.actor.sheet .add-custom-value .bubble.bubble-black {
+  background-color: #222;
+  border-color: black;
+}
+.pokerole.actor.sheet .attribute .bubble.bubble-red,
+.pokerole.actor.sheet .add-custom-value .bubble.bubble-red {
+  background-color: #d32f2f;
+  border-color: #690f0f;
+}
+.pokerole.actor.sheet .attribute .bubble.bubble-yellow,
+.pokerole.actor.sheet .add-custom-value .bubble.bubble-yellow {
+  background-color: #f9a825;
+  border-color: #7a4f00;
+}
+.pokerole.actor.sheet .attribute .bubble.bubble-blue,
+.pokerole.actor.sheet .add-custom-value .bubble.bubble-blue {
+  background-color: #1976d2;
+  border-color: #082858;
+}
+.pokerole.actor.sheet .attribute .bubble.bubble-white,
+.pokerole.actor.sheet .add-custom-value .bubble.bubble-white {
+  background-color: white;
+  border-color: #666;
+}
+.pokerole.actor.sheet .attribute-col {
+  gap: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.pokerole.actor.sheet .attribute-col .main-attributes,
+.pokerole.actor.sheet .attribute-col .social,
+.pokerole.actor.sheet .attribute-col .extra-attributes {
+  gap: 3px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.pokerole.actor.sheet .attribute-col .attribute[data-kind="social.tough"] {
+  background-color: #F5E28E;
+}
+.pokerole.actor.sheet .attribute-col .attribute[data-kind="social.cool"] {
+  background-color: #FBA485;
+}
+.pokerole.actor.sheet .attribute-col .attribute[data-kind="social.beauty"] {
+  background-color: #A5BDD9;
+}
+.pokerole.actor.sheet .attribute-col .attribute[data-kind="social.cute"] {
+  background-color: #F8AABD;
+}
+.pokerole.actor.sheet .attribute-col .attribute[data-kind="social.clever"] {
+  background-color: #A3CF8E;
+}
+.pokerole.actor.sheet .attribute-col .attribute,
+.pokerole.actor.sheet .custom-attribute {
+  padding: 1px 6px;
+  border-radius: 30px;
+  border: 3px black solid;
+  background-color: #48A49D;
+  color: var(--color-dark-1);
+}
+.pokerole.actor.sheet .overridden,
+.pokerole.actor.sheet .attribute .value-input.overridden {
+  font-weight: bold;
+  border: 2px dashed var(--color-pkmn-overridden);
+}
+.pokerole.actor.sheet .custom-skill {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 5px;
+}
+.pokerole.actor.sheet .custom-skill a {
+  color: white;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input {
+  height: 20px;
+  border: none;
+  border-bottom: 2px solid white;
+  background-color: unset;
+  border-radius: 0;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  color: white;
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input:-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input::-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.pokerole.actor.sheet .add-custom-value .add-value-button {
+  color: black;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+.pokerole.actor.sheet .add-custom-value .add-value-button i {
+  width: 100%;
+  height: 100%;
+  line-height: 22px;
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input {
+  color: black;
+  border: none;
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input::-webkit-input-placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input::-moz-placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input:-ms-input-placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input::-ms-input-placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.pokerole.actor.sheet .custom-attribute.add-custom-value .add-value-input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+.pokerole.actor.sheet .delete-value-button {
+  margin-right: 5px;
+}
+.pokerole.actor.sheet fieldset {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 10px;
+  margin: 0;
+  list-style-type: none;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  background-color: var(--color-pkmn-container-bg);
+  border: 3px solid var(--color-pkmn-dkorange);
+  min-height: 50px;
+}
+.pokerole.actor.sheet fieldset legend {
+  background: var(--background);
+  color: var(--color-pkmn-dkorange);
+  border-radius: 20px;
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid var(--color-pkmn-dkorange);
+}
+.pokerole.actor.sheet .stat-changes.pain .pain-penalty-status {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85em;
+}
+.pokerole.actor.sheet .stat-changes.pain .pain-penalty-level {
+  font-weight: bold;
+  font-size: 1.15em;
+  color: var(--color-pkmn-dkorange);
+  background: rgb(48, 40, 49);
+  border-radius: 4px;
+  padding: 2px 8px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole.actor.sheet .stat-changes.pain .pain-penalty-level:disabled {
+  opacity: 1;
+  color: var(--color-pkmn-dkorange);
+  -webkit-text-fill-color: var(--color-pkmn-dkorange);
+  background: rgb(48, 40, 49);
+}
+.pokerole.actor.sheet .stat-changes.pain .pain-penalty-resisted {
+  font-weight: bold;
+  font-size: 1.15em;
+  color: var(--color-pkmn-blue);
+  white-space: nowrap;
+}
+.pokerole.actor.sheet .stat-changes.pain .pain-penalty-override-toggle {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel {
+  margin-top: 5px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .button-container {
+  margin-bottom: 3px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: 14px;
+  padding: 2px 0px;
+  gap: 12px;
+  font-family: Signika, sans-serif;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split {
+  background-color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  color: grey;
+  border: solid 2px;
+  height: 28px;
+  width: 38px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  font-size: 17px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split.negative {
+  color: #e41b13;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split.positive {
+  color: #0095db;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split .changebox-icon {
+  position: relative;
+  left: 4px;
+  top: 1px;
+  width: 0px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split .changebox {
+  text-align: end;
+  color: inherit;
+  background-color: transparent;
+  height: 24px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange .split .changebox.editable {
+  text-decoration: underline;
+  border: 0px;
+  text-underline-offset: 2px;
+}
+.pokerole.actor.sheet .stat-changes.stat-changes-panel .statchange label {
+  width: 60px;
+  text-align: center;
+  font-size: 1.1em;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+.pokerole.actor.sheet .stat-change-label {
+  width: 60px;
+  text-align: center;
+  font-size: 1.1em;
+}
+.pokerole.actor.sheet .accuracy-label {
+  width: 60px;
+  text-align: center;
+  font-size: 1.1em;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+.pokerole.actor.sheet .effects-list h3 {
+  border: none;
+}
+.pokerole.actor.sheet .effects-list .item .ailment-duration,
+.pokerole.actor.sheet .effects-list .item .ailment-controls {
+  text-align: center;
+  border-left: 1px solid #c9c7b8;
+  border-right: 1px solid #c9c7b8;
+  font-size: 12px;
+}
+.pokerole.actor.sheet .effects-list .item .ailment-controls {
+  border: none;
+}
+.pokerole.actor.sheet .effects-list .item .item-image {
+  border-radius: 6px;
+}
+.pokerole.actor.sheet .effects-list .item .item-image img {
+  border: none;
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 4px;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  margin: 0 5px;
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list a[data-action=addAilment],
+.pokerole.actor.sheet .effects-list .quick-ailment-list .disabled-elem {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background-color: var(--color-pkmn-darkfield-back);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list .disabled-elem {
+  -webkit-filter: brightness(40%);
+  filter: brightness(40%);
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list img {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list .add-ailment img {
+  -webkit-filter: brightness(10%);
+  filter: brightness(10%);
+}
+.pokerole.actor.sheet .effects-list .quick-ailment-list .add-ailment img:hover {
+  -webkit-filter: brightness(10%) drop-shadow(0 0 8px var(--color-shadow-primary));
+  filter: brightness(10%) drop-shadow(0 0 8px var(--color-shadow-primary));
+}
+.pokerole.actor.sheet .battles-box {
+  background-color: #A74D39;
+}
+.pokerole.actor.sheet .section-header {
+  margin: 0.5rem 0;
+  color: #A74D39;
+  text-transform: uppercase;
+  border-bottom: none;
+  text-align: left;
+}
+.pokerole.actor.sheet .section-header.centered {
+  text-align: center;
+}
+.pokerole.actor.sheet .middle {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 5px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+.pokerole.actor.sheet .matchups,
+.pokerole.actor.sheet .pokedex {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 3px;
+}
+.pokerole.actor.sheet .matchups .inner-list,
+.pokerole.actor.sheet .pokedex .inner-list {
+  background-color: var(--color-pkmn-dkorange);
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  gap: 3px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.pokerole.actor.sheet .matchups .inner-list > fieldset,
+.pokerole.actor.sheet .pokedex .inner-list > fieldset {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  border: none;
+  margin: 3px;
+  margin-top: -5px;
+}
+.pokerole.actor.sheet .matchups input,
+.pokerole.actor.sheet .matchups textarea,
+.pokerole.actor.sheet .pokedex input,
+.pokerole.actor.sheet .pokedex textarea {
+  font-family: inherit;
+  font-size: inherit;
+  background-color: unset;
+  border: none;
+  padding: 0;
+  width: 100%;
+}
+.pokerole.actor.sheet .matchups input.small,
+.pokerole.actor.sheet .matchups textarea.small,
+.pokerole.actor.sheet .pokedex input.small,
+.pokerole.actor.sheet .pokedex textarea.small {
+  width: 35px;
+  text-align: right;
+}
+.pokerole.actor.sheet .matchups input.pokedex-description,
+.pokerole.actor.sheet .matchups textarea.pokedex-description,
+.pokerole.actor.sheet .pokedex input.pokedex-description,
+.pokerole.actor.sheet .pokedex textarea.pokedex-description {
+  height: 76px;
+}
+.pokerole.actor.sheet .matchups input,
+.pokerole.actor.sheet .pokedex input {
+  border-bottom: 1px solid black;
+  border-radius: 0;
+}
+.pokerole.actor.sheet .matchups input:hover,
+.pokerole.actor.sheet .matchups input:active,
+.pokerole.actor.sheet .matchups input:focus,
+.pokerole.actor.sheet .matchups textarea:hover,
+.pokerole.actor.sheet .matchups textarea:active,
+.pokerole.actor.sheet .matchups textarea:focus,
+.pokerole.actor.sheet .pokedex input:hover,
+.pokerole.actor.sheet .pokedex input:active,
+.pokerole.actor.sheet .pokedex input:focus,
+.pokerole.actor.sheet .pokedex textarea:hover,
+.pokerole.actor.sheet .pokedex textarea:active,
+.pokerole.actor.sheet .pokedex textarea:focus,
+.pokerole.actor.sheet .species-data .pokedex-number-name input:hover,
+.pokerole.actor.sheet .species-data .pokedex-number-name input:active,
+.pokerole.actor.sheet .species-data .pokedex-number-name input:focus,
+.pokerole.actor.sheet .species-data .pokedex-number-name textarea:hover,
+.pokerole.actor.sheet .species-data .pokedex-number-name textarea:active,
+.pokerole.actor.sheet .species-data .pokedex-number-name textarea:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+.pokerole.actor.sheet .biography {
+  gap: 10px;
+}
+.pokerole.actor.sheet .sheet-body .biography .editor {
+  background-color: white;
+  border-radius: 20px;
+  padding: 5px;
+  height: calc(100% - 5px);
+  -webkit-box-flex: 1.5;
+  -ms-flex: 1.5;
+  flex: 1.5;
+}
+.pokerole.actor.sheet .species-data {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 10px;
+  padding: 5px 0;
+}
+.pokerole.actor.sheet .species-data .pokedex-number-name {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 5px;
+}
+.pokerole.actor.sheet .species-data .pokedex-number-name input {
+  border: none;
+  background-color: unset;
+  font-size: 1.25rem;
+  color: #A74D39;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.pokerole.actor.sheet .species-data .number-sign {
+  font-size: 1.25rem;
+  color: #A74D39;
+}
+.pokerole.actor.sheet .species-data .pokedex-num {
+  width: 80px;
+  text-align: center;
+}
+.pokerole.actor.sheet .species-data .settings-button {
+  font-size: 1.1rem;
+  color: #A74D39;
+}
+.pokerole.actor.sheet .abilities {
+  background-color: var(--color-pkmn-container-bg);
+  color: var(--color-text-primary);
+  border-radius: 15px;
+  padding: 5px;
+}
+.pokerole.actor.sheet .abilities h4 {
+  text-transform: uppercase;
+  margin: 3px 0;
+}
+.pokerole.actor.sheet .abilities ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 5px;
+}
+.pokerole.actor.sheet .abilities ul li {
+  border-radius: 15px;
+  padding: 5px;
+  font-size: 0.75rem;
+  max-height: 150px;
+  overflow: hidden;
+}
+.pokerole.actor.sheet .abilities ul li p,
+.pokerole.actor.sheet .abilities ul li p:not(:empty) ~ p {
+  display: none;
+}
+.pokerole.actor.sheet .abilities ul li p:not(:empty) {
+  display: block;
+}
+.pokerole.actor.sheet .abilities ul h5 {
+  margin: 0;
+  font-weight: bold;
+  font-size: inherit;
+}
+.pokerole.actor.sheet .strikethrough {
+  text-decoration: line-through;
+}
+.pokerole.actor.sheet .items-list .move-toggle-used {
+  margin-right: 5px;
+}
+.pokerole.actor.sheet .items-list ul.inner {
+  margin: 0;
+  padding: 0 0 5px 0;
+}
+.pokerole.actor.sheet .items-list ul.inner.items-hidden {
+  padding: 0;
+}
+.pokerole.actor.sheet .items-list ul.inner.items-hidden li {
+  display: none;
+}
+.pokerole.actor.sheet .translucent {
+  opacity: 60%;
+}
+.pokerole.actor.sheet:not(.editable) input:not(.always-interactive) {
+  color: inherit;
+}
+.pokerole.actor.sheet:not(.editable) select:not(.always-interactive) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+body.theme-light .pokerole.actor.sheet:not(.theme-dark),
+.pokerole.actor.sheet.theme-light {
+  --background: #DDD;
+  --color-pkmn-container-bg: white;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content,
+.pokerole.actor.sheet.theme-light .window-content {
+  background: inherit;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content input,
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content select,
+.pokerole.actor.sheet.theme-light .window-content input,
+.pokerole.actor.sheet.theme-light .window-content select {
+  --input-text-color: black;
+  --input-background-color: white;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content input:focus,
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content select:focus,
+.pokerole.actor.sheet.theme-light .window-content input:focus,
+.pokerole.actor.sheet.theme-light .window-content select:focus {
+  color: var(--input-text-color);
+  background-color: var(--input-background-color);
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content button,
+.pokerole.actor.sheet.theme-light .window-content button {
+  background: #DDD;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark):not(.editable) input:not(.always-interactive),
+.pokerole.actor.sheet.theme-light:not(.editable) input:not(.always-interactive) {
+  color: inherit;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark):not(.editable) select:not(.always-interactive),
+.pokerole.actor.sheet.theme-light:not(.editable) select:not(.always-interactive) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: inherit;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark):not(.editable) .type-selector select,
+.pokerole.actor.sheet.theme-light:not(.editable) .type-selector select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: white;
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .stat-changes.pain .pain-penalty-level,
+.pokerole.actor.sheet.theme-light .stat-changes.pain .pain-penalty-level {
+  background: none;
+  border: 1px solid rgb(102, 102, 102);
+}
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .stat-changes.pain .pain-penalty-level:disabled,
+.pokerole.actor.sheet.theme-light .stat-changes.pain .pain-penalty-level:disabled {
+  background: none;
+}
+
+body.theme-light .pokerole.actor.sheet:not(.theme-light) .effects-list .quick-ailment-list,
+.pokerole.actor.sheet.theme-dark .effects-list .quick-ailment-list {
+  -webkit-filter: invert(1);
+  filter: invert(1);
+}
+
+/* Team tab */
+.pokerole .team-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(260px, (100% - 12px) / 2), 1fr));
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.pokerole .team-member {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--color-pkmn-team-card-bg);
+  color: #fff;
+}
+
+.pokerole .team-member.empty {
+  align-items: center;
+  background: var(--color-pkmn-container-bg);
+  border: 1px dashed var(--color-pkmn-outline);
+  color: var(--color-disposition);
+  opacity: 0.7;
+}
+
+.pokerole .team-member-portrait {
+  position: relative;
+  height: 90px;
+  width: 90px;
+  flex: 0 0 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 90px;
+  background-color: rgba(244, 244, 244, 0.231372549);
+  border-radius: 50%;
+  border: 3px solid var(--color-disposition);
+  margin: 0;
+  cursor: pointer;
+}
+
+.pokerole .team-member-portrait.fainted {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.pokerole .team-member-portrait.empty {
+  background: transparent;
+  border: 2px dashed var(--color-pkmn-outline);
+  cursor: default;
+}
+
+.pokerole .team-member-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.pokerole .team-rank-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 0;
+  max-width: unset;
+}
+
+.pokerole .team-member-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  text-align: left;
+  padding-top: 5px;
+  padding-right: 8px;
+}
+
+.pokerole .team-empty-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+
+.pokerole .team-member-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+}
+
+.pokerole .team-member-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pokerole .team-gender-icon {
+  width: 13px;
+  height: 13px;
+  border: none;
+  max-width: unset;
+}
+
+.pokerole .team-fainted-tag {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+.pokerole .team-bar {
+  display: flex;
+  height: 13px;
+  border: 1.5px solid #000;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  overflow: hidden;
+}
+
+.pokerole .team-bar-label,
+.pokerole .team-bar-value {
+  flex: 0 0 auto;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.pokerole .team-bar-label {
+  min-width: 20px;
+  font-size: 8px;
+  padding: 0 5px 0 7px;
+  border-right: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.pokerole .team-bar-value {
+  min-width: 34px;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 5px;
+}
+
+.pokerole .team-bar-track {
+  flex: 1;
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 1px solid rgba(0, 0, 0, 0.35);
+  min-width: 0;
+}
+
+.pokerole .team-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--color-pkmn-blue);
+}
+
+.pokerole .team-bar.hp.low .team-bar-fill {
+  background: linear-gradient(180deg, var(--color-pkmn-hp-low-hi) 0%, var(--color-pkmn-hp-low-lo) 100%);
+}
+.pokerole .team-bar.hp.mid .team-bar-fill {
+  background: linear-gradient(180deg, #e0a827 0%, #b57a12 100%);
+}
+.pokerole .team-bar.hp.high .team-bar-fill {
+  background: linear-gradient(180deg, #3ddc1f 0%, #128a0a 100%);
+}
+.pokerole .team-bar.hp.fainted .team-bar-fill {
+  background: #6b5f52;
+}
+
+.pokerole .team-ailment-row {
+  display: flex;
+  gap: 3px;
+  min-height: 15px;
+}
+
+.pokerole .team-ailment-chip {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background-color: var(--ailment-tint);
+  border: 1.5px solid rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pokerole .team-ailment-chip img {
+  width: 10px;
+  height: 10px;
+}
+
+.pokerole .team-member-clear {
+  margin-left: auto;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  color: inherit;
+  opacity: 0.6;
+}
+.pokerole .team-member-clear:hover {
+  opacity: 1;
+  color: #ff0000;
+}
+
+.pokerole.item.sheet {
+  --background: #111;
+  --color-pkmn-header-back: #DB442D;
+  --color-pkmn-red: #DB442D;
+  --color-pkmn-outline: #433727;
+  --color-pkmn-field-back: #DAECF9;
+  --color-pkmn-darkfield-back: #841722;
+  --color-disposition: #999999;
+}
+.pokerole.item.sheet .window-header slide-toggle {
+  --slide-toggle-track-color-unchecked: darkgray;
+}
+.pokerole.item.sheet .window-content {
+  overflow-y: scroll;
+  background: var(--background);
+  display: block;
+}
+.pokerole.item.sheet .tab {
+  margin: 10px;
+  margin-top: 5px;
+}
+.pokerole.item.sheet .tab > * + * {
+  margin-top: 10px;
+}
+.pokerole.item.sheet .tab h3 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.pokerole.item.sheet .tab p {
+  margin: 5px 0;
+}
+.pokerole.item.sheet .tab hr {
+  margin: 15px 0;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+.pokerole.item.sheet .form-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.pokerole.item.sheet .form-group label {
+  font-weight: bold;
+}
+.pokerole.item.sheet .form-group input[type=text],
+.pokerole.item.sheet .form-group input[type=number],
+.pokerole.item.sheet .form-group select {
+  padding: 5px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.pokerole.item.sheet .form-group input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+}
+.pokerole.item.sheet .resource {
+  background-color: black;
+  border-radius: 20px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  color: white;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 1.2em;
+  gap: 10px;
+}
+.pokerole.item.sheet .resource input, .pokerole.item.sheet .resource select {
+  min-width: 40px;
+  width: auto;
+  background-color: white;
+  border: none;
+  border-radius: 20px;
+  text-align: center;
+  color: black;
+}
+.pokerole.item.sheet .resource-label {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.pokerole.item.sheet .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0px, 1fr));
+  gap: 10px;
+  margin: 3px 0;
+}
+.pokerole.item.sheet .flag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px 10px;
+  margin: 3px 0;
+}
+.pokerole.item.sheet .flag-checkbox {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+  -ms-flex-direction: row-reverse;
+  flex-direction: row-reverse;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  text-align: right;
+  gap: 6px;
+  cursor: pointer;
+  line-height: 16px;
+}
+.pokerole.item.sheet .flag-checkbox input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] h3, .pokerole.item.sheet .tab[data-tab=rules] h3 {
+  margin: 10px 0 5px 0;
+  padding: 3px 8px;
+  background: var(--color-pkmn-red);
+  color: white;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] h3:first-child, .pokerole.item.sheet .tab[data-tab=rules] h3:first-child {
+  margin-top: 0;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] hr, .pokerole.item.sheet .tab[data-tab=rules] hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group, .pokerole.item.sheet .tab[data-tab=rules] .form-group {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group.alternative-stat, .pokerole.item.sheet .tab[data-tab=rules] .form-group.alternative-stat {
+  grid-template-columns: 140px 1fr 3px 1fr;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group label, .pokerole.item.sheet .tab[data-tab=rules] .form-group label {
+  font-size: 0.75em;
+  font-weight: 500;
+  text-align: right;
+  padding-right: 3px;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group input[type=text],
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group input[type=number],
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group select, .pokerole.item.sheet .tab[data-tab=rules] .form-group input[type=text],
+.pokerole.item.sheet .tab[data-tab=rules] .form-group input[type=number],
+.pokerole.item.sheet .tab[data-tab=rules] .form-group select {
+  padding: 3px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  font-size: 0.85em;
+  height: 24px;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group input[type=text]:focus,
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group input[type=number]:focus,
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group select:focus, .pokerole.item.sheet .tab[data-tab=rules] .form-group input[type=text]:focus,
+.pokerole.item.sheet .tab[data-tab=rules] .form-group input[type=number]:focus,
+.pokerole.item.sheet .tab[data-tab=rules] .form-group select:focus {
+  outline: none;
+  border-color: var(--color-pkmn-red);
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group select, .pokerole.item.sheet .tab[data-tab=rules] .form-group select {
+  cursor: pointer;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group textarea, .pokerole.item.sheet .tab[data-tab=rules] .form-group textarea {
+  grid-column: 2/-1;
+  padding: 3px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.85em;
+  min-height: 40px;
+  resize: vertical;
+  line-height: 1.3;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group textarea:focus, .pokerole.item.sheet .tab[data-tab=rules] .form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-pkmn-red);
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group:has(textarea), .pokerole.item.sheet .tab[data-tab=rules] .form-group:has(textarea) {
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: start;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group:has(textarea) label, .pokerole.item.sheet .tab[data-tab=rules] .form-group:has(textarea) label {
+  padding-top: 3px;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .form-group input[type=checkbox], .pokerole.item.sheet .tab[data-tab=rules] .form-group input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-pkmn-red);
+  justify-self: start;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .checkbox-pair-grid, .pokerole.item.sheet .tab[data-tab=rules] .checkbox-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+}
+.pokerole.item.sheet .tab[data-tab=attributes] .checkbox-pair-grid .form-group, .pokerole.item.sheet .tab[data-tab=rules] .checkbox-pair-grid .form-group {
+  margin-bottom: 0;
+}
+.pokerole.item.sheet .attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.pokerole.item.sheet .attributes-grid .attribute-field {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 3px;
+}
+.pokerole.item.sheet .attributes-grid .attribute-field label {
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #191813;
+}
+.pokerole.item.sheet .attributes-grid .attribute-field input, .pokerole.item.sheet .attributes-grid .attribute-field select {
+  padding: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.pokerole.item.sheet .effects-list .rule-row {
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+.pokerole.item.sheet .effects-list .rule-kind,
+.pokerole.item.sheet .effects-list .rule-field {
+  margin: 0 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 60px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 30px;
+  flex: 1 1 30px;
+}
+.pokerole.item.sheet .effects-list .rule-attribute {
+  -webkit-box-flex: 2;
+  -ms-flex: 2 1 30px;
+  flex: 2 1 30px;
+}
+.pokerole.item.sheet .effects-list .rule-value,
+.pokerole.item.sheet .effects-list .rule-pool-dice {
+  -webkit-box-flex: 0.6;
+  -ms-flex: 0.6 1 30px;
+  flex: 0.6 1 30px;
+}
+.pokerole.item.sheet .effects-list .items-header .rule-details {
+  -webkit-box-flex: 3;
+  -ms-flex: 3 1 30px;
+  flex: 3 1 30px;
+}
+.pokerole.item.sheet .effects-list .rule-row .item-controls {
+  /* Fixed (not content-sized) so the header's "+Add" and the data rows' trash icon share the same
+     column width - overrides the shared 110px .item-controls rule (pokerole.css ~885). */
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 60px;
+  flex: 0 0 60px;
+}
+.pokerole.item.sheet .effects-list input, .pokerole.item.sheet .effects-list select {
+  height: 30px;
+  padding: 3px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+/* Usage Lines editor (Properties tab, item-item-properties.hbs) - each line reads as one seamless
+   rounded capsule: a number "cap" on the left, a wrapping field area in the middle, a trash "cap" on
+   the right - 3 flush flex siblings whose borders merge into a single rounded-rectangle outline. Only
+   the middle slot wraps (a Damage line alone can carry ~8 fields across up to 3 rows); the end caps
+   stay minimal/fixed so they never reflow. The Formula field (when shown) always gets forced onto its
+   own final full-width row via `order` + a 100% flex-basis, regardless of how many other fields precede it. */
+.pokerole.item.sheet .usage-line-list .items-header {
+  justify-content: space-between;
+}
+.pokerole.item.sheet .usage-line-header-title {
+  font-weight: bold;
+}
+.pokerole.item.sheet .usage-line-entry {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 6px;
+}
+.pokerole.item.sheet .usage-line-number,
+.pokerole.item.sheet .usage-line-actions {
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #AB3E2E;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+}
+.pokerole.item.sheet .usage-line-number {
+  border-right: none;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+.pokerole.item.sheet .usage-line-actions {
+  border-left: none;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  cursor: pointer;
+}
+.pokerole.item.sheet .usage-line-actions .item-control {
+  color: inherit;
+}
+.pokerole.item.sheet .usage-line-actions .item-control i {
+  margin-right: 0;
+}
+.pokerole.item.sheet .usage-line-fields {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #AB3E2E;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  padding: 5px 6px;
+}
+.pokerole.item.sheet .usage-field {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  flex: 0 0 auto;
+}
+.pokerole.item.sheet .usage-field-label {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.pokerole.item.sheet .usage-field input,
+.pokerole.item.sheet .usage-field select {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  padding: 0 6px;
+  font-size: 12px;
+  min-width: 0;
+  background: white;
+  color: black;
+}
+.pokerole.item.sheet .usage-field-formula {
+  order: 100;
+  flex: 1 1 100%;
+  width: 100%;
+  height: 26px;
+}
+.pokerole.item.sheet .usage-field-formula input {
+  flex: 1;
+}
+/* Heal Status (select+Add/Remove list) and Effects (nested group/effect editor) Usage Line kinds -
+   reuse the same .usage-field merged-pill language; these just add a couple of small new pieces
+   (an inline "add" icon-button, and a compact chip for each added ailment). */
+.pokerole.item.sheet .usage-field-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.pokerole.item.sheet .usage-field-add-btn:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+.pokerole.item.sheet .usage-heal-status-add {
+  gap: 0;
+}
+.pokerole.item.sheet .usage-heal-status-add select {
+  border-radius: 0;
+}
+.pokerole.item.sheet .usage-heal-status-add .usage-field-add-btn {
+  border-radius: 0 5px 5px 0;
+  border-left: none;
+}
+.pokerole.item.sheet .usage-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 4px 0 8px;
+  border-radius: 12px;
+  background: white;
+  color: black;
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+.pokerole.item.sheet .usage-chip a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  cursor: pointer;
+}
+.pokerole.item.sheet .usage-chip a:hover {
+  color: var(--color-pkmn-red, red);
+}
+.pokerole.item.sheet .usage-effects-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.pokerole.item.sheet .usage-effect-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.15);
+}
+.pokerole.item.sheet .usage-effect-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-basis: 100%;
+  padding-left: 10px;
+}
+.pokerole.item.sheet .effect-group-list {
+  margin-top: 10px;
+}
+.pokerole.item.sheet .effect-group-list .effect-group-condition-amount {
+  width: 50px;
+  margin-right: 5px;
+}
+.pokerole.item.sheet .effect-group-list .effect-group-condition {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 150px;
+}
+.pokerole.item.sheet .effect-group-list .condition-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0px 5px;
+}
+.pokerole.item.sheet .effect-group-list .effect-item {
+  padding-left: 15px;
+  background: rgba(0, 0, 0, 0.05);
+}
+.pokerole.item.sheet .effect-group-list .effect-type,
+.pokerole.item.sheet .effect-group-list .effect-target,
+.pokerole.item.sheet .effect-group-list .effect-effect-amount {
+  margin: 0 3px;
+}
+.pokerole.item.sheet .effect-group-list input[type=number] {
+  width: 60px;
+}
+.pokerole.item.sheet .item-control {
+  cursor: pointer;
+  -webkit-transition: color 0.2s;
+  transition: color 0.2s;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.pokerole.item.sheet .item-control:hover {
+  color: var(--color-pkmn-red);
+}
+.pokerole.item.sheet .item-control i {
+  margin-right: 3px;
+}
+.pokerole.item.sheet .effect-group-control {
+  cursor: pointer;
+  font-weight: bold;
+}
+.pokerole.item.sheet .effect-group-control:hover {
+  color: var(--color-pkmn-red);
+}
+.pokerole.item.sheet .properties-section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 15px;
+}
+.pokerole.item.sheet.move:not(.editable) .window-content > *:not(.move-tooltip) {
+  display: none;
+}
+.pokerole.item.sheet.move.editable .window-content > .move-tooltip {
+  display: none;
+}
+
+body.theme-light .pokerole.item.sheet:not(.theme-dark),
+.pokerole.item.sheet.theme-light {
+  --background: #DDD;
+}
+
+.move-tooltip {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background: var(--pkmn-type-main-bg);
+  color: var(--pkmn-type-text-color);
+  font-family: "Prototype", var(--font-body);
+  font-size: 10pt;
+}
+.move-tooltip header {
+  grid-column: 1/3;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  background: var(--pkmn-type-header-bg);
+}
+.move-tooltip header h2 {
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  color: inherit;
+  margin: 0 5px;
+  font-family: "Blissful Thinking", var(--font-h2);
+}
+.move-tooltip header .power-container {
+  background: var(--pkmn-type-footer-bg);
+  padding: 5px 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  height: 100%;
+}
+.move-tooltip header .power-container .move-power {
+  font-family: "Cafe Nero M54", var(--font-body);
+  font-size: 14pt;
+}
+.move-tooltip header .move-category {
+  width: 80px;
+}
+.move-tooltip section {
+  margin: 5px;
+  gap: 5px;
+}
+.move-tooltip section + section {
+  margin-left: 0;
+}
+.move-tooltip section .move-type,
+.move-tooltip section .move-category {
+  display: inline-block;
+  margin-right: 5px;
+}
+.move-tooltip section.description .label {
+  font-family: "Cafe Nero M54", var(--font-body);
+  font-size: 8pt;
+}
+.move-tooltip section.description .label .label-colon {
+  font-family: "Prototype", var(--font-body);
+}
+.move-tooltip section.attributes {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap-reverse;
+  flex-wrap: wrap-reverse;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  max-height: 105px;
+  gap: 5px;
+  justify-self: end;
+}
+.move-tooltip section.attributes > * {
+  width: 50px;
+  height: 50px;
+  -webkit-box-flex: 0;
+  -ms-flex-positive: 0;
+  flex-grow: 0;
+  -ms-flex-preferred-size: 50px;
+  flex-basis: 50px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.move-tooltip section.attributes > * .number {
+  position: absolute;
+  top: 20px;
+  bottom: 5px;
+  left: 25px;
+  right: 5px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+.move-tooltip section.attributes > *.teal .number {
+  color: #6bb9bc;
+}
+.move-tooltip footer {
+  grid-column: 1/3;
+  background: var(--pkmn-type-footer-bg);
+  min-height: 48px;
+}
+.move-tooltip footer > * {
+  margin: 5px;
+}
+.move-tooltip footer > * + * {
+  margin-top: 0;
+}
+.pokerole.reroll-dialog .form-group {
+  flex-wrap: nowrap;
+}
+.pokerole.reroll-dialog .form-group label {
+  flex: 1;
+}
+.pokerole.reroll-dialog .reroll-count-input {
+  flex: 0 0 auto;
+  width: 50px;
+  text-align: center;
+}
+#pokerole-regional-rules .window-content,
+#pokerole-display-options .window-content,
+#pokerole-sheet-preferences .window-content,
+#pokerole-automation .window-content {
+  overflow-y: auto;
+}
+.pokerole-settings-menu fieldset {
+  border-radius: 6px;
+  margin: 0 0 12px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.pokerole-settings-menu fieldset legend {
+  font-size: 15px;
+  font-weight: 700;
+}
+.pokerole-settings-menu .setting-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.pokerole-settings-menu .setting-row label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pokerole-settings-menu .setting-row .setting-control {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.pokerole-settings-menu .setting-row .setting-control select {
+  max-width: 140px;
+}
+.pokerole-settings-menu .setting-row .setting-control input[type=number] {
+  width: 60px;
+}
+.pokerole-settings-menu .notes {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .vitamin-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: black;
+  font-family: "Roboto", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .vitamin-note.increase {
+  background-color: #1976d2;
+  border: 1px solid #082858;
+}
+.pokerole.actor.sheet .tab[data-tab=attributes] .vitamin-note.decrease {
+  background-color: #d32f2f;
+  border: 1px solid #690f0f;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .training-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .training-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.pokerole.actor.sheet .tab[data-tab=training] fieldset {
+  margin-bottom: 0;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .vitamin-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 56px;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .vitamin-row-label {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .vitamin-checkbox-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .vitamin-row input[type=checkbox] {
+  justify-self: center;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .vitamin-row-header {
+  font-size: 11px;
+  font-weight: 700;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .tp-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-pkmn-outline);
+  border-radius: 6px;
+  background-color: var(--color-pkmn-field-back);
+  color: var(--input-pkmn-text-color);
+  cursor: pointer;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .tp-action-row:disabled {
+  opacity: 0.5;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .tp-action-label {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pokerole.actor.sheet .tab[data-tab=training] .tp-action-progress {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pokerole.actor.sheet .tab[data-tab=training] img.tp-action-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.pokerole.actor.sheet .tab[data-tab=training] i.tp-action-icon {
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rules-light rework                                                  */
+/* ------------------------------------------------------------------ */
+.pokerole.actor.sheet .character-header .main-header .side-containers .side-slot .rank-container input {
+  width: 100%;
+  border: none;
+  padding: 0 3px;
+  background: inherit;
+  color: var(--input-pkmn-text-color);
+  font-size: 22px;
+  text-align: center;
+}
+.pokerole.actor.sheet .character-header .item-selector-container input {
+  flex: 1;
+  min-width: 154px;
+  height: 100%;
+  border: none;
+  padding: 0 3px;
+  background: var(--color-pkmn-field-back);
+  color: var(--input-pkmn-text-color);
+}
+.pokerole.actor.sheet .character-header .info-container .pokedex-info input {
+  text-align: left;
+  max-width: 200px;
+}
+.pokerole.actor.sheet .character-header .pp-displayer input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Stats tab */
+.pokerole .rl-stats-tab {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) 1fr;
+  gap: 10px;
+  padding: 6px;
+  align-items: start;
+}
+.pokerole .rl-game-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pokerole .rl-stat-row {
+  display: grid;
+  grid-template-columns: 70px 56px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.pokerole .rl-stat-row label {
+  font-weight: bold;
+}
+.pokerole .rl-stat-row input {
+  text-align: center;
+  height: 24px;
+}
+.pokerole .rl-stat-track {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.pokerole .rl-stat-fill {
+  height: 100%;
+  border-radius: 5px;
+}
+.pokerole .rl-stat-total {
+  border-top: 1px solid var(--color-pkmn-outline);
+  padding-top: 4px;
+}
+.pokerole .rl-stat-total span {
+  text-align: center;
+  font-weight: bold;
+}
+.pokerole .rl-matchups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pokerole .rl-matchups .typematch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 6px 4px;
+}
+.pokerole .rl-matchups .typematch legend {
+  font-weight: bold;
+}
+.pokerole .rl-matchups .typematch-icon {
+  width: 28px;
+  height: 28px;
+  border: none;
+  flex: 0 0 28px;
+}
+.pokerole .rl-matchups .types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.pokerole .rl-matchups .type-icon {
+  width: 26px;
+  height: 26px;
+  border: none;
+}
+.pokerole .rl-matchups .rl-none {
+  opacity: 0.5;
+}
+
+/* Moves and Training tabs */
+.pokerole .rl-move-drop {
+  min-height: 100%;
+  padding: 4px;
+}
+.pokerole .rl-move-list > .item:not(.items-header) {
+  align-items: center;
+  padding: 2px;
+  border-bottom: 1px solid #c9c7b8;
+}
+.pokerole .rl-move-list .item-name-container {
+  flex: 1.4;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pokerole .rl-move-list .item-name-container .move-image,
+.pokerole .rl-move-list .item-name-container .move-image img {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: none;
+}
+.pokerole .rl-move-list h4.item-name {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pokerole .rl-move-list .rl-col {
+  flex: 0.7;
+  text-align: center;
+  font-size: 12px;
+}
+.pokerole .rl-move-list .rl-col-narrow {
+  flex: 0.45;
+}
+.pokerole .rl-move-list .rl-col-wide {
+  flex: 1.3;
+}
+.pokerole .rl-type-chip {
+  display: inline-block;
+  min-width: 64px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--type-color);
+  color: white;
+  font-weight: bold;
+}
+.pokerole .rl-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pokerole .rl-progress-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.pokerole .rl-progress-fill {
+  height: 100%;
+  background: #48A49D;
+}
+.pokerole .rl-progress-input {
+  width: 48px;
+  flex: 0 0 48px;
+  text-align: center;
+  height: 22px;
+}
+.pokerole .rl-dim {
+  opacity: 0.45;
+}
+.pokerole .rl-empty-hint {
+  padding: 18px 8px;
+  text-align: center;
+  opacity: 0.65;
+  font-style: italic;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  margin-top: 6px;
+  border-radius: 6px;
+}
+
+/* Trainer biography */
+.pokerole .rl-trainer-bio {
+  height: 100%;
+  padding: 6px;
+}
+.pokerole .rl-trainer-bio .multi-editor,
+.pokerole .rl-trainer-bio prose-mirror {
+  min-height: 300px;
+  height: 100%;
+}
+
+/* Team tab level badge */
+.pokerole .rl-team-level {
+  position: absolute;
+  bottom: -4px;
+  right: -6px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--color-pkmn-red);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+.pokerole.actor.sheet .rl-matchups fieldset.typematch {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 0;
+}
+.pokerole.actor.sheet fieldset.rl-game-stats {
+  justify-content: flex-start;
+}
+
+/* ------------------------------------------------------------------ */
+/* Poké-RP item sheet (move / ability / item cards) */
+.poke-rp.item .window-content { display: flex; flex-direction: column; gap: 10px; padding: 0 0 8px; }
+.poke-rp.item { --type-color: #841722; }
+.poke-rp .prp-banner { display: flex; gap: 12px; align-items: center; padding: 10px 12px;
+  background: linear-gradient(135deg, var(--type-color) 0%, color-mix(in srgb, var(--type-color) 65%, black) 100%); color: white; }
+.poke-rp .prp-banner-ability { --type-color: #5b4b8a; }
+.poke-rp .prp-banner-item { --type-color: #2e6f73; }
+.poke-rp .prp-banner-icon img { width: 64px; height: 64px; object-fit: contain; border: none; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85); padding: 6px; cursor: pointer; }
+.poke-rp .prp-banner-main { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.poke-rp .prp-banner-name { font-size: 1.6em; font-weight: bold; color: white; background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 2px 8px; height: auto; }
+.poke-rp .prp-banner-name::placeholder { color: rgba(255, 255, 255, 0.6); }
+.poke-rp .prp-banner-sub { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+.poke-rp .prp-banner-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25); font-weight: bold; }
+.poke-rp .prp-banner-chip img { width: 16px; height: 16px; border: none; }
+.poke-rp .prp-banner-post { margin-left: auto; color: white; }
+.poke-rp .prp-item-details { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.poke-rp .prp-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.poke-rp .prp-row > * { flex: 1; }
+.poke-rp .prp-field { display: flex; flex-direction: column; gap: 2px; font-weight: bold; font-size: 12px; }
+.poke-rp .prp-field textarea { resize: vertical; font-weight: normal; }
+.poke-rp .prp-select-icon { display: flex; align-items: center; gap: 6px; }
+.poke-rp .prp-select-icon img { width: 22px; height: 22px; border: none; }
+.poke-rp .prp-select-icon select { flex: 1; }
+.poke-rp .prp-statboxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.poke-rp .prp-statbox { display: flex; flex-direction: column; align-items: center; border: 2px solid var(--type-color);
+  border-radius: 8px; overflow: hidden; }
+.poke-rp .prp-statbox span { width: 100%; text-align: center; background: var(--type-color); color: white; font-weight: bold;
+  font-size: 11px; text-transform: uppercase; padding: 2px 0; }
+.poke-rp .prp-statbox input { border: none; text-align: center; font-size: 1.3em; font-weight: bold; width: 100%; background: transparent; }
+.poke-rp .prp-check { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; flex: 0 1 auto; }
+.poke-rp .prp-hints .hint { font-size: 11px; opacity: 0.7; }
+.poke-rp .prp-tags { border: 1px solid color-mix(in srgb, var(--type-color) 50%, transparent); border-radius: 6px; }
+.poke-rp .prp-tags multi-checkbox { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.poke-rp .prp-item-description { flex: 1; min-height: 200px; padding: 0 12px; display: flex; flex-direction: column; }
+.poke-rp .prp-section-title { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; border-bottom: 2px solid var(--type-color); }
+.poke-rp .prp-item-description prose-mirror { flex: 1; min-height: 180px; }
+.poke-rp .prp-pocket { margin-bottom: 8px; }
+.poke-rp.chat-card .card-header { border-bottom: 2px solid var(--type-color, #999); }
+.poke-rp .evolution-row { display: flex; gap: 8px; align-items: baseline; }
+.poke-rp .evolution-row .evolution-label { font-weight: bold; min-width: 130px; }
+.poke-rp .evolution-row .hint { opacity: 0.7; font-size: 11px; }
+
+/* No initiative in Poké-RP: hide initiative numbers and roll buttons in the combat tracker. */
+#combat .token-initiative, .combat-sidebar .token-initiative,
+#combat [data-action="rollAll"], #combat [data-action="rollNPC"], #combat [data-action="rollInitiative"],
+#combat [data-control="rollAll"], #combat [data-control="rollNPC"], #combat [data-control="rollInitiative"] { display: none !important; }
+.poke-rp .evolution-row .evolution-label { min-width: 0; }
+.poke-rp a.prp-evolve { font-weight: bold; text-decoration: underline dotted; cursor: pointer; }
+.poke-rp a.prp-evolve:hover { text-shadow: 0 0 6px var(--color-pkmn-red, #db442d); }
+
+/* Empty second-type slot: no icon, no text */
+.pokerole.actor.sheet .character-header .type-container .type-selector.type-empty select { color: transparent; }
+.pokerole.actor.sheet .character-header .type-container .type-selector.type-empty select option { color: initial; }
+.pokerole.actor.sheet .rl-matchup-ability { margin: 4px 2px 0; font-size: 12px; font-style: italic; opacity: 0.85; }
+
+/* ---- Trainer: Gym badges under HP/EN ---- */
+.pokerole.actor.sheet .character-header .sub-header.prp-trainer-sub { flex-direction: column; gap: 4px; padding-top: 4px; }
+.pokerole .prp-badges { display: flex; align-items: flex-start; justify-content: center; gap: 6px; flex-wrap: wrap;
+  padding: 4px 8px; background: var(--color-pkmn-outline, #3a3226); border-radius: 6px; max-width: 540px; width: 100%; row-gap: 2px; }
+.pokerole .prp-badges-label { flex-basis: 100%; text-align: center; align-self: center; color: #fff; font-weight: bold; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+.pokerole .prp-badge-count { opacity: 0.8; font-weight: normal; }
+.pokerole .prp-badge { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 56px; }
+.pokerole .prp-badge-toggle { width: 34px; height: 34px; padding: 3px; margin: 0; border-radius: 50%;
+  border: 2px solid #777; background: #222; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pokerole .prp-badge-toggle img { width: 100%; height: 100%; border: none; filter: grayscale(1) brightness(0.55); opacity: 0.6; }
+.pokerole .prp-badge.earned .prp-badge-toggle { border-color: #e8c547; background: #fff8dc; box-shadow: 0 0 6px #e8c547; }
+.pokerole .prp-badge.earned .prp-badge-toggle img { filter: none; opacity: 1; }
+.pokerole .prp-badges select.prp-badge-type.prp-badge-type { width: 56px; height: 20px; min-height: 0; line-height: 18px; font-size: 11px;
+  padding: 0 2px; margin: 0; box-sizing: border-box; text-align: center; text-align-last: center;
+  color: #fff; background: #2b2420; border: 1px solid #8a7a6a; border-radius: 4px; }
+.pokerole .prp-badges .prp-badge-type option { color: #000; background: #fff; }
+
+/* ---- Trainer: Pokédex tab ---- */
+.pokerole .prp-pokedex { display: flex; gap: 10px; padding: 6px; align-items: flex-start; }
+.pokerole .prp-dex-list { flex: 1; min-width: 0; border-radius: 8px; }
+.pokerole .prp-dex-list legend a { margin-left: 6px; }
+.pokerole .prp-dex-entry { margin: 4px 0; border: 1px solid #999; border-radius: 6px; background: rgba(255,255,255,0.6); }
+.pokerole .prp-dex-entry summary { display: flex; align-items: center; gap: 6px; padding: 3px 6px; cursor: pointer; }
+.pokerole .prp-dex-entry summary input { flex: 1; font-weight: bold; }
+.pokerole .prp-dex-entry textarea { width: calc(100% - 12px); margin: 0 6px 6px; resize: vertical; }
+.pokerole .prp-dex-text { margin: 0 8px 6px; white-space: pre-wrap; }
+
+
+/* ---- Biography text box: follows light / dark mode ---- */
+.pokerole textarea.prp-bio.prp-bio { display: block; width: 100%; max-width: none; align-self: stretch; flex: 1; min-height: 280px; height: 100%; box-sizing: border-box;
+  resize: vertical; padding: 8px 10px; border-radius: 10px; font-size: 14px; line-height: 1.4;
+  background: #ffffff; color: #000000; border: 1px solid #999; }
+body.theme-dark .pokerole:not(.theme-light) textarea.prp-bio.prp-bio,
+.pokerole.theme-dark textarea.prp-bio.prp-bio { background: #1f1f23; color: #ffffff; border-color: #555; }
+body.theme-light .pokerole:not(.theme-dark) textarea.prp-bio.prp-bio,
+.pokerole.theme-light textarea.prp-bio.prp-bio { background: #ffffff; color: #000000; border-color: #999; }
+.pokerole textarea.prp-bio.prp-bio::placeholder { color: #888; }
+.pokerole .rl-trainer-bio { display: flex; flex-direction: column; min-height: 400px; flex: 1; width: 100%; box-sizing: border-box; }
+.pokerole .rl-trainer-bio textarea.prp-bio.prp-bio { flex: 1; min-height: 400px; }
+
+/* ---- Trainer portrait: photos fill the circle (cropped like a profile picture), framed a little above centre.
+   Pokémon art is left as it was and can spill past the circle. ---- */
+.pokerole.actor.sheet .character-header .main-header .portrait-img.prp-photo { overflow: hidden; box-sizing: border-box; }
+.pokerole.actor.sheet .character-header .main-header .portrait-img.prp-photo .profile-img {
+  width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+body.theme-light .pokerole.actor.sheet:not(.theme-dark) .window-content .prp-badges select.prp-badge-type,
+.pokerole.actor.sheet.theme-light .window-content .prp-badges select.prp-badge-type { color: #fff; background: #2b2420; }
+.pokerole .evolutions .evolution-method { margin-left: 4px; font-size: 0.9em; opacity: 0.8; font-style: italic; }
+.pokerole .rl-trainer-bio .prp-trainer-field { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: bold; }
+.pokerole .rl-trainer-bio .prp-trainer-field input { flex: 1; max-width: 320px; }
+
+/* ---- Trainer sheet themes (one per type). JS sets --prp-t* from the type colour; these map them onto the
+   sheet's own colour variables for each mode. Text boxes keep their normal readable colours. ---- */
+/* Dark mode */
+.pokerole.actor.sheet.prp-themed:not(.theme-light) {
+  --color-pkmn-header-back: var(--prp-t-d4);
+  --color-pkmn-red: var(--prp-t-d4);
+  --color-pkmn-orange: var(--prp-t-d4);
+  --color-pkmn-outline: var(--prp-a-muted);
+  --color-pkmn-dkorange: var(--prp-a);
+  --color-pkmn-darkfield-back: var(--prp-a-d2);
+  --color-pkmn-field-back: var(--prp-t-d3);
+  --color-pkmn-team-card-bg: var(--prp-t-d2);
+  --color-disposition: var(--prp-a);
+}
+/* Light mode */
+.pokerole.actor.sheet.prp-themed.theme-light,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) {
+  --color-pkmn-header-back: var(--prp-t);
+  --color-pkmn-red: var(--prp-t);
+  --color-pkmn-orange: var(--prp-t);
+  --color-pkmn-outline: var(--prp-a-d3);
+  --color-pkmn-dkorange: var(--prp-a-d1);
+  --color-pkmn-darkfield-back: var(--prp-a-d2);
+  --color-pkmn-team-card-bg: var(--prp-t);
+  --color-disposition: var(--prp-a-d2);
+}
+/* Badge panel follows the theme too */
+.pokerole.actor.sheet.prp-themed .prp-badges { background: var(--color-pkmn-outline); }
+.pokerole.actor.sheet.prp-themed .prp-badges select.prp-badge-type.prp-badge-type { background: var(--prp-t-d3); border-color: var(--prp-a); }
+.pokerole.actor.sheet .prp-theme-button { cursor: pointer; }
+.pokerole.actor.sheet .prp-theme-button:hover i { filter: drop-shadow(0 0 3px white); }
+
+/* Theme picker */
+.prp-theme-dialog .prp-theme-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 6px 0; }
+.prp-theme-dialog .prp-theme-swatch { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px;
+  height: auto; line-height: 1.1; border: 2px solid transparent; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(135deg, var(--sw) 55%, var(--sw-dark) 55%); color: white; font-size: 11px; font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+.prp-theme-dialog .prp-theme-swatch img { width: 26px; height: 26px; border: none; }
+.prp-theme-dialog .prp-theme-swatch.active { border-color: white; box-shadow: 0 0 0 2px var(--sw); }
+.prp-theme-dialog .prp-theme-swatch:hover { filter: brightness(1.12); }
+
+/* ---- Light mode + type theme: lists (Items, Moves, Training) sit on the type colour, so their text and
+   icons are white. Number boxes keep their dark text on white. ---- */
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list .item-name,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list h4,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list .rl-col,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list .items-header,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list .item-controls a,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list .item-controls i,
+.pokerole.actor.sheet.prp-themed.theme-light .inventory-header .item-controls a,
+.pokerole.actor.sheet.prp-themed.theme-light .rl-empty-hint,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list .item-name,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list h4,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list .rl-col,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list .items-header,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list .item-controls a,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list .item-controls i,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .inventory-header .item-controls a,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-empty-hint { color: #fff; }
+.pokerole.actor.sheet.prp-themed.theme-light .rl-move-list input,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list input { color: #111; }
+
+/* ---- Pause screen: spinning Poké Ball (the image is swapped in by poke-rp.mjs; this is a fallback too) ---- */
+#pause img { content: url("../images/icons/pokeball.svg"); }
+#pause img.prp-pokeball, #pause img {
+  animation: prp-pokeball-spin 1.6s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.6));
+}
+@keyframes prp-pokeball-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Move / item names in the Moves, Training and Items lists: the sheet's regular font (Foundry's default heading
+   font for h4 is a narrow small-caps face that's hard to read at this size). */
+.pokerole.actor.sheet .rl-move-list h4.item-name {
+  font-family: var(--font-body, "Signika"), sans-serif;
+  font-variant: normal;
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* ---- Trainer class (header) and Hometown ---- */
+.pokerole.actor.sheet .character-header .pokedex-info input.prp-trainer-class {
+  background: transparent; border: none; box-shadow: none; color: inherit; font-weight: bold; font-size: inherit;
+  padding: 0; height: auto; width: 100%; }
+.pokerole.actor.sheet .character-header .pokedex-info input.prp-trainer-class::placeholder { color: inherit; opacity: 1; }
+.pokerole.actor.sheet .character-header .pokedex-info input.prp-trainer-class:focus { background: rgba(255,255,255,0.12); }
+.pokerole .rl-trainer-bio .prp-trainer-fields { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
+.pokerole .rl-trainer-bio .prp-trainer-fields .prp-trainer-field { margin: 0; flex: 1 1 240px; }
+
+/* ---- Pokémon: status icons under HP/EN ---- */
+.pokerole.actor.sheet .character-header .sub-header.prp-pokemon-sub { flex-direction: column; gap: 3px; }
+.pokerole .prp-statuses { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.pokerole .prp-status { width: 24px; height: 24px; padding: 2px; margin: 0; line-height: 0; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.35); cursor: pointer; }
+.pokerole .prp-status img { width: 100%; height: 100%; border: none; filter: grayscale(1); opacity: 0.45; }
+.pokerole .prp-status.active { border-color: #fff; background: rgba(255,255,255,0.85); box-shadow: 0 0 5px rgba(255,255,255,0.8); }
+.pokerole .prp-status.active img { filter: none; opacity: 1; }
+.pokerole .prp-status:disabled { cursor: default; }
+
+/* ---- Pokémon: Poké Ball icon in the header, picker, Friendship hearts, Origins ---- */
+.pokerole.actor.sheet .character-header .pokedex-info img.prp-ball-icon { width: 18px; height: 18px; border: none; image-rendering: pixelated; }
+.pokerole .prp-ball-pick { display: flex; align-items: center; gap: 4px; }
+.pokerole .prp-ball-pick img { width: 24px; height: 24px; border: none; image-rendering: pixelated; }
+.pokerole .prp-hearts { display: flex; gap: 3px; font-size: 18px; justify-content: center; }
+.pokerole .prp-heart { color: #e0607e; cursor: pointer; text-shadow: 0 0 1px rgba(0,0,0,0.6); }
+.pokerole .prp-heart:not(.filled) { opacity: 0.55; }
+.pokerole .prp-heart:hover { filter: brightness(1.2); transform: scale(1.1); }
+.pokerole .prp-origins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.pokerole .prp-origins-grid label { display: flex; flex-direction: column; font-size: 11px; font-weight: bold; gap: 1px; }
+.pokerole .prp-origins-grid input { font-weight: normal; }
+
+/* Team tab: Pokémon Center button */
+.pokerole.actor.sheet .prp-pokecenter { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 4px; font-weight: bold; }
+.pokerole.actor.sheet .prp-pokecenter i { color: #e3350d; }

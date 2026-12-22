@@ -1,0 +1,127 @@
+{{!-- Sheet header (Pokémon and Trainer) --}}
+<div class="character-header">
+  <div class="main-header">
+    <div class="side-containers">
+      <div class="side-slot up-left">
+        <div class="internal">
+          <div class="settings-container{{#if canTheme}} prp-theme-button{{/if}}" {{#if canTheme}}data-action="pickTheme" data-tooltip="Sheet theme"{{/if}}><div class="internal"><i class="fas fa-circle-dot"></i></div></div>
+          <input name="name" type="text" value="{{actor.name}}" placeholder="Name">
+        </div>
+      </div>
+      <div class="side-slot down-left">
+        <div class="internal">
+          <div class="info-container">
+            <div class="pokedex-info">
+              {{#if isTrainer}}
+              <input type="text" class="prp-trainer-class" name="system.trainerClass" value="{{system.trainerClass}}" placeholder="Trainer" title="Trainer class / title" {{#unless editable}}readonly{{/unless}}>
+              {{else}}
+              <input type="text" name="system.species" value="{{system.species}}" placeholder="Species" title="Species">
+              {{#if pokeBallImg}}<img class="icon prp-ball-icon" title="Caught in a {{pokeBallLabel}}" src="{{pokeBallImg}}">{{/if}}
+              {{#if variationImage}}<img class="icon" title="{{variationLabel}}" src="{{variationImage}}">{{/if}}
+              {{/if}}
+              {{#unless isTrainer}}{{#if (genderImage system.gender)}}<img class="icon" src="{{genderImage system.gender}}" title="{{lookup genders system.gender}}">{{/if}}{{/unless}}
+            </div>
+          </div>
+          {{#unless isTrainer}}
+          <div class="type-container">
+            <div class="type-selector" style="--type-color: {{typeColor system.type1}};">
+              <img src="{{typeImage system.type1}}">
+              <select name="system.type1">{{selectOptions types selected=system.type1}}</select>
+            </div>
+            <div class="type-selector{{#if (eq system.type2 "none")}} type-empty{{/if}}" style="--type-color: {{typeColor system.type2}};">
+              {{#unless (eq system.type2 "none")}}<img src="{{typeImage system.type2}}">{{/unless}}
+              <select name="system.type2">{{selectOptions types2 selected=system.type2}}</select>
+            </div>
+          </div>
+          {{/unless}}
+        </div>
+      </div>
+    </div>
+    <div class="portrait-img{{#if isTrainer}} prp-photo{{/if}}">
+      <img class="profile-img" {{#if editable}}data-action="editImage"{{/if}} src="{{actor.img}}" title="{{actor.name}}" height="100" width="100">
+    </div>
+    <div class="side-containers">
+      <div class="side-slot up-right">
+        <div class="internal">
+          {{#if isTrainer}}
+          <div class="rank-container"><input type="text" name="system.age" value="{{system.age}}" placeholder="-"></div>
+          <div class="rank-label-container"><div class="internal"><label>Age</label></div></div>
+          {{else}}
+          <div class="rank-container"><input type="number" min="1" max="100" name="system.level" value="{{system.level}}"></div>
+          <div class="rank-label-container"><div class="internal"><label>Level</label></div></div>
+          {{/if}}
+        </div>
+      </div>
+      <div class="side-slot down-right">
+        <div class="internal">
+          {{#if isTrainer}}
+          <div class="item-selector-container"><label>Height</label><input type="text" name="system.height" value="{{system.height}}" placeholder="-"></div>
+          <div class="item-selector-container"><label>Weight</label><input type="text" name="system.weight" value="{{system.weight}}" placeholder="-"></div>
+          {{else}}
+          <div class="item-selector-container">
+            <label>Ability</label>
+            {{#if editable}}
+            <select name="system.activeAbility">{{selectOptions abilitySelect selected=system.activeAbility}}</select>
+            {{else}}<span>{{activeAbilityName}}</span>{{/if}}
+          </div>
+          <div class="item-selector-container">
+            <label>Item</label>
+            {{#if editable}}
+            <select name="system.activeItem">{{selectOptions heldItemSelect selected=system.activeItem blank="None"}}</select>
+            {{else}}<span>{{activeItemName}}</span>{{/if}}
+          </div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sub-header{{#if isTrainer}} prp-trainer-sub{{else}} prp-pokemon-sub{{/if}}">
+    {{#unless isTrainer}}
+    <div class="sub-container">
+      <div class="hp-container">
+        <div class="internal">
+          <label for="{{id}}-hp"> HP </label>
+          <div class="pp-displayer">
+            <input id="{{id}}-hp" type="number" min="0" max="100" name="system.hp.value" value="{{system.hp.value}}">
+            <label>%</label>
+          </div>
+        </div>
+      </div>
+      <img class="rank-icon" src="systems/poke-rp/images/icons/none.svg">
+      <div class="wp-container">
+        <div class="internal">
+          <label for="{{id}}-en"> EN </label>
+          <div class="pp-displayer">
+            <input id="{{id}}-en" type="number" min="0" max="100" name="system.will.value" value="{{system.will.value}}">
+            <label>%</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prp-statuses">
+      {{#each statusList as |st|}}
+      <button type="button" class="prp-status{{#if st.active}} active{{/if}}" {{#if @root.editable}}data-action="toggleStatus"{{else}}disabled{{/if}}
+              data-status="{{st.id}}" data-tooltip="{{st.name}}" aria-pressed="{{st.active}}"><img src="{{st.img}}" alt="{{st.name}}"></button>
+      {{/each}}
+    </div>
+    {{/unless}}
+    {{#if isTrainer}}
+    <div class="prp-badges" title="Gym Badges: click a badge to mark it earned">
+      <span class="prp-badges-label">Badges <span class="prp-badge-count">{{badgeCount}}/8</span></span>
+      {{#each badges as |b|}}
+      <div class="prp-badge{{#if b.earned}} earned{{/if}}">
+        <button type="button" class="prp-badge-toggle" {{#if @root.editable}}data-action="toggleBadge"{{else}}disabled{{/if}}
+                data-index="{{b.index}}" title="{{b.label}}: {{#if b.earned}}earned{{else}}not earned{{/if}}" aria-pressed="{{b.earned}}">
+          <img src="{{b.img}}" alt="">
+        </button>
+        {{#if @root.editable}}
+        <select class="prp-badge-type" data-array="badges" data-index="{{b.index}}" data-field="type" title="Badge type">
+          {{selectOptions @root.badgeTypes selected=b.type}}
+        </select>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,35 @@
+{{!-- Team tab (Trainers) --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="Geoboxer">
+    <ul class="items-list team-list">
+      {{#each team as |member|}}
+      <li class="item team-member{{#if member.empty}} empty{{/if}}{{#if member.missing}} missing{{/if}}">
+        {{#if member.empty}}
+        <div class="team-member-portrait empty"></div>
+        <div class="team-member-info"><span class="team-empty-label">- Empty -</span></div>
+        {{else}}
+        {{#unless member.missing}}
+        <div class="team-member-portrait draggable{{#if member.fainted}} fainted{{/if}}" draggable="true" data-action="openTeamMember" data-uuid="{{member.uuid}}" title="Open {{member.name}}'s sheet">
+          <img class="team-member-img" src="{{member.img}}" alt="{{member.name}}"/>
+          <span class="rl-team-level">Lv {{member.level}}</span>
+        </div>
+        {{/unless}}
+        <div class="team-member-info">
+          <div class="team-member-header">
+            <span class="team-member-name">{{member.name}}</span>
+            {{#if member.fainted}}<span class="team-fainted-tag">Fainted</span>{{/if}}
+          </div>
+          {{#unless member.missing}}
+          <div class="team-bar hp {{member.hpClass}}"><span class="team-bar-label">HP</span><span class="team-bar-value">{{member.hp}}%</span><div class="team-bar-track"><div class="team-bar-fill" style="width: {{member.hp}}%;"></div></div></div>
+          <div class="team-bar wp"><span class="team-bar-label">EN</span><span class="team-bar-value">{{member.en}}%</span><div class="team-bar-track"><div class="team-bar-fill" style="width: {{member.en}}%;"></div></div></div>
+          {{/unless}}
+        </div>
+        {{#if @root.editable}}<a class="team-member-clear" data-action="clearTeamMember" data-uuid="{{member.uuid}}" title="Remove from team"><i class="fas fa-times"></i></a>{{/if}}
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{#if editable}}<button type="button" class="prp-pokecenter" data-action="pokemonCenter" data-tooltip="Restore every team member's HP and EN to full and clear status conditions"><i class="fas fa-kit-medical"></i> Pokémon Center</button>{{/if}}
+  <p class="hint">Drag an owned Pokémon actor here to add it to this Trainer's team (up to {{teamSizeLimit}}).</p>
+</section>

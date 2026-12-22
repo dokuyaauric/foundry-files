@@ -1,0 +1,89 @@
+{{!-- Biography tab --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  {{#if isTrainer}}
+  <div class="rl-trainer-bio">
+    <div class="prp-trainer-fields">
+      <label class="prp-trainer-field">Gender
+        <input type="text" name="system.gender" value="{{system.gender}}" placeholder="e.g. she/her, he/him, they/them" {{#unless editable}}readonly{{/unless}}>
+      </label>
+      <label class="prp-trainer-field">Hometown
+        <input type="text" name="system.hometown" value="{{system.hometown}}" placeholder="e.g. Pallet Town" {{#unless editable}}readonly{{/unless}}>
+      </label>
+    </div>
+    <textarea class="prp-bio" name="system.biography" placeholder="Write a biography…" {{#unless editable}}readonly{{/unless}}>{{biographyText}}</textarea>
+  </div>
+  {{else}}
+  <aside class="species-data">
+    <div class="pokedex-number-name">
+      <span class="number-sign">#</span>
+      <input type="number" class="pokedex-num" name="system.pokedexId" value="{{system.pokedexId}}" min="0">
+      <span class="rl-species-label">{{system.species}}</span>
+    </div>
+    <div class="pokedex">
+      <fieldset><legend>Category</legend><input name="system.pokedexCategory" value="{{system.pokedexCategory}}" placeholder="Pokédex Category"></fieldset>
+      <fieldset><legend>Pokédex Entry</legend><textarea class="pokedex-description" name="system.pokedexDescription">{{system.pokedexDescription}}</textarea></fieldset>
+      <fieldset class="evolutions">
+        <legend>Evolutions</legend>
+        {{#each evolutions}}
+        <div class="evolution-row">
+          <span class="evolution-label">{{this.label}}:</span>
+          {{#if @root.editable}}
+          <a class="evolution-species prp-evolve" data-action="evolve" data-species="{{this.species}}" data-kind="{{this.kind}}" title="{{this.label}} {{this.species}}">{{this.species}}</a>
+          {{else}}<span class="evolution-species">{{this.species}}</span>{{/if}}
+          {{#if this.method}}<span class="evolution-method">({{this.method}})</span>{{/if}}
+        </div>
+        {{else}}<p class="hint">Doesn't evolve</p>{{/each}}
+      </fieldset>
+      <div class="inner-list">
+        <fieldset><legend>Height</legend><span><input class="small" type="number" step="0.1" min="0" name="system.height" value="{{system.height}}"> m / {{heightImperial}} ft</span></fieldset>
+        <fieldset><legend>Weight</legend><span><input class="small" type="number" step="0.1" min="0" name="system.weight" value="{{system.weight}}"> kg / {{weightImperial}} lbs</span></fieldset>
+      </div>
+    </div>
+    <fieldset class="abilities">
+      <legend>Abilities {{#if editable}}<a data-action="createItem" data-type="ability" title="Create ability"><i class="fas fa-plus"></i></a>{{/if}}</legend>
+      <ul>
+        {{#each abilities as |ability|}}
+        <li class="item draggable" draggable="true" data-item-id="{{ability.id}}">
+          <h5>
+            <a data-action="useItem">{{ability.name}}</a>{{#if ability.system.hidden}} <span class="hint">(Hidden)</span>{{/if}}
+            {{#if @root.editable}}<a data-action="editItem" title="Edit"><i class="fas fa-edit"></i></a><a data-action="deleteItem" title="Delete"><i class="fas fa-trash"></i></a>{{/if}}
+          </h5>
+        </li>
+        {{/each}}
+      </ul>
+    </fieldset>
+  </aside>
+  <div class="species-data">
+    <div class="pokedex-number-name"><span class="number-sign">Character Data</span></div>
+    <div class="pokedex">
+      <div class="inner-list">
+        <fieldset><legend>Nature</legend><select name="system.nature">{{selectOptions natures selected=system.nature}}</select></fieldset>
+        <fieldset><legend>Gender</legend><select name="system.gender">{{selectOptions genders selected=system.gender}}</select></fieldset>
+        <fieldset><legend>Variation</legend><select name="system.variation">{{selectOptions variations selected=system.variation}}</select></fieldset>
+      </div>
+      <div class="inner-list">
+        <fieldset class="prp-friendship"><legend>Friendship</legend>
+          <span class="prp-hearts" title="{{system.friendship}} of 5">
+            {{#each friendshipHearts as |h|}}<a class="prp-heart{{#if h.filled}} filled{{/if}}" {{#if @root.editable}}data-action="setFriendship"{{/if}} data-value="{{h.value}}" aria-label="{{h.value}} hearts"><i class="{{#if h.filled}}fas{{else}}far{{/if}} fa-heart"></i></a>{{/each}}
+          </span>
+        </fieldset>
+        <fieldset><legend>Poké Ball</legend>
+          <span class="prp-ball-pick">{{#if pokeBallImg}}<img src="{{pokeBallImg}}" alt="">{{/if}}<select name="system.pokeBall">{{selectOptions pokeBalls selected=system.pokeBall}}</select></span>
+        </fieldset>
+      </div>
+      <fieldset class="prp-origins"><legend>Origins</legend>
+        <div class="prp-origins-grid">
+          <label>Original Trainer <input type="text" name="system.originalTrainer" value="{{system.originalTrainer}}" placeholder="Who caught it"></label>
+          <label>Met at <input type="text" name="system.metLocation" value="{{system.metLocation}}" placeholder="e.g. Route 3"></label>
+          <label>Met at Lv. <input type="number" min="1" max="100" name="system.metLevel" value="{{system.metLevel}}" placeholder="—"></label>
+          <label>Date <input type="text" name="system.metDate" value="{{system.metDate}}" placeholder="In-world date"></label>
+        </div>
+      </fieldset>
+    </div>
+    <fieldset class="biography">
+      <legend>Biography</legend>
+      <textarea class="prp-bio" name="system.biography" placeholder="Write a biography…" {{#unless editable}}readonly{{/unless}}>{{biographyText}}</textarea>
+    </fieldset>
+  </div>
+  {{/if}}
+</section>

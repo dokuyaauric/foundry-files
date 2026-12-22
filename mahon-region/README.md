@@ -1,0 +1,24 @@
+# Mahon Region (Poké-RP module)
+
+Mahon Region content for the **Poké-RP** system (needs Poké-RP 1.0.4 or later).
+
+## Compendiums (folder "Mahon Region")
+- **Mahon Pokémon**: 101 species from the Mahon Region Stats workbook, split into **Mahon Pokémon** and **Mahon Forms** (the Mahonian Forms and Klinklang (Overdrive)). Each has its types, base stats, abilities (Hidden Ability marked), height, weight, Mahon National Dex number, Pokédex category and entry (the Myth entry from the Mahon Myth & Legend Pokédex) and evolutions. Clicking an evolution on the sheet evolves it. 28 have art; the rest show a Poké Ball placeholder for now.
+- **Mahon Moves**: Mahon's 24 new moves, from the Mahon Region Index (New Moves & Abilities). Mahon's Smog is the weather move; the old Smog attack is Fumes.
+- **Mahon Abilities**: Mahon's 16 new abilities.
+- **Mahon Items > Items > TMs**: TM001 to TM215, from the Index's TM LIST. Each TM links to the move it teaches and shows that move's description. TMs for Mahon moves (Debilitate, Star Shot, Smog, Grand Entrance, Shimmering Scales) link to the Mahon versions.
+
+## Rules hooks
+- **Mime Jr.** can evolve into **Mr. Mime (Mahonian Form)**, and **Klinklang** can change into **Klinklang (Overdrive)**, which reverts to Klinklang. These links appear on Poké-RP's own Mime Jr. and Klinklang while the module is active.
+- **Extraplanar** counts in the Stats tab's type matchups (immune to the Pokémon's own types).
+
+Mahon items are marked so Poké-RP's `game.pokeRP.syncGameData()` never overwrites them with the base game's versions.
+
+## Install
+Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry, and enable **Mahon Region** in a Poké-RP world.
+
+### 1.0.2
+- New **Mahon Items** folder in the Items compendium, starting with a placeholder **Cleansing Cloth** (Ducklett (Mahonian Form) levels up holding it to evolve into Scrubbaduck). Its description is still to be written.
+
+### 1.0.3
+- Installs and updates from GitHub (RyrinA/foundry-files), so Foundry can show an Update button for new versions.

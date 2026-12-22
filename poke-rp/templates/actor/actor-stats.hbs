@@ -1,0 +1,38 @@
+{{!-- Stats tab: base stats (from the Pokémon's data) and type matchups --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="rl-stats-tab">
+    <fieldset class="rl-game-stats">
+      <legend>Base Stats</legend>
+      {{#each statRows as |stat|}}
+      <div class="rl-stat-row">
+        <label for="{{@root.id}}-stat-{{stat.key}}">{{stat.label}}</label>
+        <input id="{{@root.id}}-stat-{{stat.key}}" type="number" min="0" name="system.gameStats.{{stat.key}}" value="{{stat.value}}">
+        <div class="rl-stat-track"><div class="rl-stat-fill" style="width: {{stat.percent}}%; background: {{stat.color}};"></div></div>
+      </div>
+      {{/each}}
+      <div class="rl-stat-row rl-stat-total"><label>Total</label><span>{{statTotal}}</span><div></div></div>
+    </fieldset>
+    <div class="rl-matchups">
+      {{#if matchups.x8.length}}{{> matchup label="Weak (×8)" types=matchups.x8}}{{/if}}
+      {{> matchup label="Weak (×4)" types=matchups.x4 img="systems/poke-rp/images/icons/matchups/X4.svg"}}
+      {{> matchup label="Weak (×2)" types=matchups.x2 img="systems/poke-rp/images/icons/matchups/X2.svg"}}
+      {{> matchup label="Resists (×½)" types=matchups.half img="systems/poke-rp/images/icons/matchups/1-2.svg"}}
+      {{> matchup label="Resists (×¼)" types=matchups.quarter img="systems/poke-rp/images/icons/matchups/1-4.svg"}}
+      {{#if matchups.eighth.length}}{{> matchup label="Resists (×⅛)" types=matchups.eighth}}{{/if}}
+      {{> matchup label="Immune (×0)" types=matchups.immune img="systems/poke-rp/images/icons/matchups/X0.svg"}}
+      {{#if matchups.ability}}
+      <p class="rl-matchup-ability"><strong>Includes {{matchups.ability}}.</strong>{{#each matchups.notes}} {{this}}{{/each}}</p>
+      {{/if}}
+    </div>
+  </div>
+</section>
+
+{{#*inline "matchup"}}
+<fieldset class="typematch">
+  <legend>{{label}}</legend>
+  {{#if img}}<img class="typematch-icon" src="{{img}}" />{{/if}}
+  <div class="types">
+    {{#each types}}<img title="{{typeLabel this}}" src="{{typeImage this}}" class="type-icon">{{else}}<span class="rl-none">-</span>{{/each}}
+  </div>
+</fieldset>
+{{/inline}}

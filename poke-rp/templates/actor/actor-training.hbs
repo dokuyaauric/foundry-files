@@ -1,0 +1,38 @@
+{{!-- Training tab: moves in training with % learned --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="rl-move-drop" data-move-drop="training">
+    <ul class="items-list rl-move-list rl-training-list">
+      <li class="item flexrow items-header">
+        <div class="item-name">Move in Training</div>
+        <div class="rl-col">Type</div>
+        <div class="rl-col rl-col-wide">% Learned</div>
+        <div class="item-controls centered">
+          {{#if editable}}<a data-action="createItem" data-type="move" data-training="true" title="Create move"><i class="fas fa-plus"></i>Add</a>{{/if}}
+        </div>
+      </li>
+      {{#each trainingMoves as |row|}}
+      <li class="item flexrow draggable" draggable="true" data-item-id="{{row.item.id}}">
+        <div class="item-name-container flexrow">
+          <img class="move-image" src="{{row.item.img}}" width="30" height="30"/>
+          <h4 class="item-name" {{#if row.item.system.effect}}data-tooltip="{{row.item.system.effect}}"{{/if}}>{{row.item.name}}</h4>
+        </div>
+        <div class="rl-col"><span class="rl-type-chip" style="--type-color: {{typeColor row.item.system.type}};">{{row.typeLabel}}</span></div>
+        <div class="rl-col rl-col-wide rl-progress">
+          <div class="rl-progress-track"><div class="rl-progress-fill" style="width: {{row.item.system.trainingProgress}}%;"></div></div>
+          <input type="number" min="0" max="100" step="5" class="rl-progress-input" data-move-progress="{{row.item.id}}" value="{{row.item.system.trainingProgress}}" {{#unless ../editable}}disabled{{/unless}}>
+          <span>%</span>
+        </div>
+        <div class="item-controls centered">
+          {{#if ../editable}}
+          <a data-action="learnTrainedMove" title="Mark as learned (moves it to the Moves tab)" class="{{#unless row.complete}}rl-dim{{/unless}}"><i class="fas fa-graduation-cap"></i></a>
+          <a data-action="editItem" title="Edit move"><i class="fas fa-edit"></i></a>
+          <a data-action="deleteItem" title="Delete move"><i class="fas fa-trash"></i></a>
+          {{/if}}
+        </div>
+      </li>
+      {{else}}
+      <li class="rl-empty-hint">Drag a move here to start training it.</li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

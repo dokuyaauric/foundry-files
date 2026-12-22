@@ -1,0 +1,16 @@
+<div class="pokerole poke-rp chat-card item-card" {{#if typeColor}}style="--type-color: {{typeColor}};"{{/if}}>
+  <header class="card-header flexrow">
+    <img src="{{item.img}}" title="{{item.name}}" width="36" height="36"/>
+    <h3 class="item-name">{{item.name}}</h3>
+  </header>
+  <div class="card-content">
+    {{#if inGameText}}<p><em>{{inGameText}}</em></p>{{/if}}
+    {{{description}}}
+    {{#if effect}}<p><b>Effect:</b> {{effect}}</p>{{/if}}
+  </div>
+  {{#if properties.length}}
+  <footer class="card-footer">
+    {{#each properties}}<span>{{this}}</span>{{/each}}
+  </footer>
+  {{/if}}
+</div>

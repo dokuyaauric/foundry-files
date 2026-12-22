@@ -1,0 +1,7 @@
+{{!-- Description (rich text) --}}
+<section class="prp-item-description">
+  <h3 class="prp-section-title">{{#if isAbility}}Effect{{else if isMove}}Description{{else}}Description{{/if}}</h3>
+  <prose-mirror name="system.description" value="{{system.description}}" document-uuid="{{item.uuid}}" toggled {{#unless editable}}disabled{{/unless}}>
+    {{{enrichedDescription}}}
+  </prose-mirror>
+</section>

@@ -1,0 +1,97 @@
+# Poké-RP
+
+A rules-light Pokémon roleplaying system for Foundry VTT (v13–v14). Forked from
+[foundry-pokerole](https://github.com/Pokerole-Software-Development/foundry-pokerole) 0.8.0 (MIT), rebuilt
+around game-accurate data and a minimal sheet.
+
+## Install
+
+Extract the `poke-rp` folder into `Data/systems/` and restart Foundry. Create a new world with the **Poké-RP**
+system. It installs alongside Pokérole and does not replace it.
+
+## Sheets
+
+- **Pokémon:** Name, Species, Type, Level, Ability and Held Item in the header; HP and Energy (EN) as 0–100%.
+  - **Stats:** base stats from the games, the stat total, and weaknesses/resistances/immunities from the
+    Pokémon's types.
+  - **Moves:** starts empty; drag moves in. Clicking a move posts it to chat.
+  - **Training:** drag a move here to train it, track % learned, then mark it learned.
+  - **Items and Biography** tabs.
+- **Trainers:** Age, Height and Weight in the header; HP/EN %.
+  - **Biography:** free-text.
+  - **Items:** with money.
+  - **Team:** drag owned Pokémon in.
+
+## Compendiums
+
+| Compendium | Contents |
+|---|---|
+| Pokémon | All 1,025 species plus battle-relevant forms: regional forms, every Mega Evolution including the Legends: Z-A / Mega Dimension Megas, Primal, Origin and other formes. Game stats, types, abilities (hidden marked), size, Pokédex entry and art. |
+| Moves | Every move from the games (incl. Z-Moves, Max and G-Max Moves): type, category, power, accuracy, PP, priority, target, effect, in-game description. |
+| Abilities | Every Ability with its in-game description and current-generation effect. |
+| Items | Held items, all 92 Mega Stones, Z-Crystals, berries, Poké Balls, medicine, vitamins, mints, evolution items, battle items and fossils, with Scarlet/Violet shop prices and item sprites. |
+
+Not included on purpose: Gigantamax, Totem, cosplay/cap Pikachu, cosmetic colour/pattern variants, and TMs/TRs/key items.
+
+### Exclusive Items (Mystery Dungeon)
+The Items compendium has an **Exclusive Items (Mystery Dungeon)** folder with all 906 exclusive items from Pokémon Mystery Dungeon: Explorers of Time/Darkness/Sky (source: Bulbapedia). They're split into type specialist items and Pokémon-specific items by region. Each one lists its effect, who it's for, its rarity and where it's found. Type items use the type icon, and Pokémon items use that Pokémon's art.
+
+## Combat
+
+There is no initiative: turns run in the order combatants are added to the combat tracker, so add them in the
+order you want them to act.
+
+## Homebrew
+
+- **Custom moves:** create a Move (or duplicate **Templates → Custom Move** in the Moves compendium). The sheet takes
+  on the colour of the type you pick, and the move icon follows its type unless you click it to set a custom image.
+- **Custom abilities:** create an Ability (or duplicate **Templates → Custom Ability**). Fill in the short in-game
+  text and the full effect.
+
+## Macros
+
+`game.pokeRP.syncGameData()` re-copies compendium data onto moves, abilities and items already on actors
+(keeps learned/training state and quantities).
+
+## Credits
+
+Original system by techticks, Axorum, Guitarist and DylanIsSuperOK (foundry-pokerole, MIT). Game data cross-checked
+against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: official artwork / game sprites (personal use).
+
+### Trainer sheet extras
+- **Badges:** eight badge slots in place of HP/EN (trainers have no HP/EN). Click a badge to mark it earned; the dropdown under it sets its type (the type icon stands in for badge art).
+- **Pokédex tab:** Contacts and Apps & Add-ons, each a list of named entries with free-text notes.
+
+### Forms and abilities
+- Temporary forms (Mega, Primal, Zen Mode, Therian, Blade, Pirouette, School, Core, No Ice, Ash/Battle Bond, Rotom appliances, Zygarde 10%/50%/Complete and more) list **Changes into** / **Reverts to** links in the Evolutions box. Clicking one changes form and keeps HP, EN, Level, moves, training and items.
+- The active Ability is included in the Stats tab's type matchups (e.g. Levitate adds a Ground immunity).
+
+### More features
+- **TMs teach moves:** drag a TM onto a Pokémon. On the Moves tab the move is learned; on the Training tab it starts training at 0%. The TM is kept. (A TM's move comes from its `poke-rp.teachesMove` flag, or from a name like "TM001 Take Down".)
+- **Evolution methods** shown in the Evolutions box, e.g. "Evolves into: Charmeleon (Lv. 16)", "(Moon Stone)", "(High friendship)".
+- **Official names:** Ho-Oh, Mime Jr., Nidoran♀, Nidoran♂.
+- **Cleanup:** Egg uses the games' Egg sprite; Rotom (Dex Form), Zygarde Cell and Pokerole's generic TMs/TRs removed.
+- **Trainer gender** is a free-text field on the Biography tab.
+- **Trainer sheet themes:** click the ◉ button left of a Trainer's name to pick a type. Its colours tint the sheet's frame, bars, badge panel and tabs, in both light and dark mode (light colours like Electric are deepened so white text stays readable). New trainers start on Normal.
+- **Pokémon sheet themes:** a Pokémon's sheet takes its first type's colour as the main colour (header and frame) and its second type's colour as the accent (borders, label bars, portrait ring, darker panels). Single-type Pokémon use one colour throughout. It updates when the types change. Works in light and dark mode.
+
+### 1.0.1
+- Light mode with a type theme: text and edit/delete icons on the Items, Moves and Training lists are white so they're readable on the type colour (number boxes keep dark text).
+
+### 1.0.2
+- The pause screen shows a spinning Poké Ball.
+
+### 1.0.3
+- The Training tab has the same coloured panel as the Moves and Items tabs.
+- Move and item names in those lists use the sheet's regular font (easier to read than Foundry's narrow small-caps heading font).
+
+### 1.0.4
+- **Pokémon:** Friendship (0–5 hearts, click to set), Origins (Original Trainer, met at, met at level, date), Poké Ball it was caught in (icon shown by the species name), and clickable status-condition icons under HP/EN (the same conditions as the token).
+- **Trainers:** editable class/title in the header (blank shows "Trainer") and a Hometown field on the Biography tab.
+
+### 1.0.5
+- **Pokémon Center** button on a Trainer's Team tab: every team member goes back to full HP and EN with no status conditions.
+- **Settings** (Game Settings → Configure Settings → Poké-RP): turn the spinning Poké Ball pause screen on or off, turn type-coloured sheets on or off, and choose the theme new Trainers start with.
+
+### 1.0.6
+- Installs and updates from GitHub (RyrinA/foundry-files), so Foundry can show an Update button for new versions.

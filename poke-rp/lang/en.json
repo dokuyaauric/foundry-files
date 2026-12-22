@@ -1,0 +1,6 @@
+{
+  "TYPES": {
+    "Actor": { "pokemon": "Pokémon", "trainer": "Trainer" },
+    "Item": { "move": "Move", "ability": "Ability", "item": "Item" }
+  }
+}

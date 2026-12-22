@@ -1,0 +1,144 @@
+{
+  "id": "poke-rp",
+  "title": "Poké-RP",
+  "description": "A rules-light Pokémon roleplaying system: game-accurate Pokémon, moves, abilities and items with percentage HP/Energy, levels, drag-and-drop moves and move training. Forked from foundry-pokerole 0.8.0.",
+  "version": "1.0.6",
+  "compatibility": {
+    "minimum": 13,
+    "verified": "14.364",
+    "maximum": 14
+  },
+  "authors": [
+    {
+      "name": "Poké-RP fork"
+    },
+    {
+      "name": "techticks (foundry-pokerole)"
+    },
+    {
+      "name": "Axorum (foundry-pokerole)",
+      "url": "https://github.com/Axorum"
+    },
+    {
+      "name": "Guitarist (foundry-pokerole)",
+      "url": "https://github.com/p4vl0-dev"
+    },
+    {
+      "name": "DylanIsSuperOK (foundry-pokerole)",
+      "url": "https://github.com/righthandofvecna"
+    }
+  ],
+  "esmodules": [
+    "module/poke-rp.mjs"
+  ],
+  "styles": [
+    "css/poke-rp.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "pokemon": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "trainer": {
+        "htmlFields": [
+          "biography"
+        ]
+      }
+    },
+    "Item": {
+      "move": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "item": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "pokemon",
+      "label": "Pokémon",
+      "path": "packs/pokemon",
+      "type": "Actor",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "moves",
+      "label": "Moves",
+      "path": "packs/moves",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "abilities",
+      "label": "Abilities",
+      "path": "packs/abilities",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "items",
+      "label": "Items",
+      "path": "packs/items",
+      "type": "Item",
+      "system": "poke-rp",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Poké-RP",
+      "sorting": "m",
+      "color": "#841722",
+      "packs": [
+        "pokemon",
+        "moves",
+        "abilities",
+        "items"
+      ]
+    }
+  ],
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "hp",
+  "secondaryTokenAttribute": "will",
+  "license": "LICENSE",
+  "url": "https://github.com/RyrinA/foundry-files",
+  "manifest": "https://github.com/RyrinA/foundry-files/releases/latest/download/system.json",
+  "download": "https://github.com/RyrinA/foundry-files/releases/latest/download/poke-rp.zip"
+}

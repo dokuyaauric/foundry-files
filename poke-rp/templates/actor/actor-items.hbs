@@ -1,0 +1,40 @@
+{{!-- Items tab: inventory grouped by pocket --}}
+<section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="inventory-header">
+    {{#if isTrainer}}
+    <div class="money money-container">
+      <img src="systems/poke-rp/images/icons/money.png" alt="Pokédollars" width="26" height="26">
+      <input type="number" min="0" name="system.money" value="{{system.money}}">
+    </div>
+    {{/if}}
+    <div class="item-controls">
+      {{#if editable}}<a data-action="createItem" data-type="item" title="Create item"><i class="fas fa-plus"></i> Add</a>{{/if}}
+    </div>
+  </div>
+  {{#each pockets as |pocket|}}
+  <ul class="items-list rl-move-list prp-pocket">
+    <li class="item flexrow items-header">
+      <div class="item-name">{{pocket.label}}</div>
+      <div class="rl-col rl-col-narrow">Qty</div>
+      <div class="item-controls centered"></div>
+    </li>
+    {{#each pocket.items as |item|}}
+    <li class="item flexrow draggable" draggable="true" data-item-id="{{item.id}}">
+      <div class="item-name-container flexrow">
+        <a class="move-image" data-action="useItem" title="Post {{item.name}} to chat"><img src="{{item.img}}" width="30" height="30"/></a>
+        <h4 class="item-name">{{item.name}}</h4>
+      </div>
+      <div class="rl-col rl-col-narrow"><input type="number" min="0" class="rl-progress-input" data-item-quantity="{{item.id}}" value="{{item.system.quantity}}" {{#unless @root.editable}}disabled{{/unless}}></div>
+      <div class="item-controls centered">
+        {{#if @root.editable}}
+        <a data-action="editItem" title="Edit item"><i class="fas fa-edit"></i></a>
+        <a data-action="deleteItem" title="Delete item"><i class="fas fa-trash"></i></a>
+        {{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="rl-empty-hint">Drag items here from the Items compendium.</p>
+  {{/each}}
+</section>

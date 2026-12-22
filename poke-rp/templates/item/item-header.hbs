@@ -1,0 +1,19 @@
+{{!-- Header: a coloured banner. Moves take their type's colour and icon; abilities and items use the system colour. --}}
+<header class="prp-banner prp-banner-{{item.type}}" {{#if typeColor}}style="--type-color: {{typeColor}};"{{/if}}>
+  <div class="prp-banner-icon">
+    <img src="{{item.img}}" {{#if editable}}data-action="editImage"{{/if}}
+      title="{{#if isMove}}{{#if customImage}}Custom image - click to change{{else}}Icon follows the move's type - click to set a custom image{{/if}}{{else}}Click to change the image{{/if}}"/>
+  </div>
+  <div class="prp-banner-main">
+    <input class="prp-banner-name" name="name" type="text" value="{{item.name}}" placeholder="{{#if isMove}}Move name{{else if isAbility}}Ability name{{else}}Item name{{/if}}" {{#unless editable}}disabled{{/unless}}/>
+    <div class="prp-banner-sub">
+      {{#if isMove}}
+        <span class="prp-banner-chip"><img src="{{typeIconPath}}"/> {{typeLabel system.type}}</span>
+        {{#if categoryIcon}}<span class="prp-banner-chip"><img src="{{categoryIcon}}"/> {{lookup categories system.category}}</span>{{else}}<span class="prp-banner-chip">{{lookup categories system.category}}</span>{{/if}}
+      {{/if}}
+      {{#if isAbility}}<span class="prp-banner-chip">Ability</span>{{#if system.hidden}}<span class="prp-banner-chip">Hidden Ability</span>{{/if}}{{/if}}
+      {{#if isItem}}<span class="prp-banner-chip">{{lookup pockets system.pocket}}</span>{{/if}}
+      <a class="prp-banner-post" data-action="use" title="Post to chat"><i class="fas fa-comment"></i> Post to chat</a>
+    </div>
+  </div>
+</header>

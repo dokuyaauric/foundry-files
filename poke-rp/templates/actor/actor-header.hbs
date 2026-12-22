@@ -6,7 +6,7 @@
         <div class="internal">
           <div class="settings-container{{#if canTheme}} prp-theme-button{{/if}}" {{#if canTheme}}data-action="pickTheme" data-tooltip="Sheet theme"{{/if}}><div class="internal"><i class="fas fa-circle-dot"></i></div></div>
           <input name="name" type="text" value="{{actor.name}}" placeholder="Name">
-          {{#if shownTitle}}<span class="prp-shown-title" title="Title from a Ribbon or mark">{{shownTitle}}</span>{{/if}}
+          {{#if shownTitle}}<span class="prp-shown-title" title="{{actor.name}} {{shownTitle}}">{{shownTitle}}</span>{{/if}}
         </div>
       </div>
       <div class="side-slot down-left">

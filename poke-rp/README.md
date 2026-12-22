@@ -129,3 +129,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 ### 1.0.15
 - **Journal tab** on Trainers: Goals, Rumors and a Log (each entry has a name and notes, like Contacts; Log entries start as "Session 1", "Session 2"…).
 - **PC tab** on Trainers: 10 boxes of 30 slots to start, one box per page (◀ ▶ or pick from the list), renamable, with a + Box button for more. Drag an owned Pokémon onto a slot; drag between slots, or between the PC and the Team tab, to move or swap. Hover a Pokémon for "to team" and "take out" buttons; team members get a "send to PC" button. Taking a Pokémon out of the PC doesn't delete it.
+
+### 1.0.16
+- A Ribbon or mark title now sits under the Pokémon's name on the left, so it no longer gets cut off by the slanted edge (very long titles end in "…"; hover for the full one).

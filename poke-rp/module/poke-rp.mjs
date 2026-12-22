@@ -16,6 +16,7 @@ Hooks.once("init", async () => {
   game.pokeRP = { syncGameData, learnLevelUpMoves, config: CONFIG_PL };
 
   CONFIG.Actor.documentClass = PokeRPActor;
+  CONFIG.Actor.collection = pokemonImportsGetNewIds(CONFIG.Actor.collection);
   CONFIG.Item.documentClass = PokeRPItem;
   CONFIG.Actor.dataModels = { pokemon: PokemonData, trainer: TrainerData };
   CONFIG.Item.dataModels = { move: MoveData, ability: AbilityData, item: ItemData };
@@ -63,6 +64,24 @@ Hooks.on("updateActor", (actor, changes) => {
     if (doc?.type === "trainer" && app.rendered && doc.system.team?.includes(actor.uuid)) app.render({ parts: ["team"] });
   }
 });
+
+/**
+ * Every Pokémon brought in from a compendium becomes its own new actor with its own ID. Foundry normally keeps the
+ * compendium's ID, so a second Charmander (for another Trainer) would ask to replace the first one.
+ */
+function pokemonImportsGetNewIds(Base) {
+  const isPokemon = (pack, id) => pack?.documentName === "Actor" && pack.index?.get(id)?.type === "pokemon";
+  return class PokeRPActors extends Base {
+    importFromCompendium(pack, id, updateData = {}, options = {}, ...rest) {
+      if (isPokemon(pack, id)) options = { ...options, keepId: false };
+      return super.importFromCompendium(pack, id, updateData, options, ...rest);
+    }
+    importDocument(document, options = {}, ...rest) {
+      if (document?.pack && document.type === "pokemon") options = { ...options, keepId: false };
+      return super.importDocument(document, options, ...rest);
+    }
+  };
+}
 
 /** Poké-RP's options under Game Settings → Configure Settings → Poké-RP. */
 function registerSettings() {

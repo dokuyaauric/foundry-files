@@ -115,3 +115,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.12
 - Contacts and Apps & Add-ons follow the Trainer's type theme (box borders, entries, text fields, icons and scrollbar), in dark and light mode.
+
+### 1.0.13
+- Every Pokémon brought in from a compendium becomes a new actor with its own ID, so adding a second Charmander (or Raichu, or anything) no longer asks to replace the first one.

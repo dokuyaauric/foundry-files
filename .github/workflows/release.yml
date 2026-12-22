@@ -1,10 +1,9 @@
-# Whenever Poké-RP's or Mahon Region's version changes on main, build both packages and publish them as one
+# On every push to main (and on demand): if this Poké-RP + Mahon Region version pair has no release yet, build both packages and publish them as one
 # GitHub release. Foundry reads the manifests from the newest release, so every release carries both.
 name: Release
 on:
   push:
     branches: [main]
-    paths: ["poke-rp/system.json", "mahon-region/module.json"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" poke-rp.zip system.json mahon-region.zip module.json --clobber
+            echo "Release $TAG already exists; nothing to publish."
           else
             gh release create "$TAG" poke-rp.zip system.json mahon-region.zip module.json --target "$GITHUB_SHA" \
               --title "Poké-RP $PRP + Mahon Region $MAHON" --notes "Poké-RP $PRP and Mahon Region $MAHON." --latest

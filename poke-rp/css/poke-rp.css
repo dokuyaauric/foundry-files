@@ -4725,3 +4725,26 @@ body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .rl-move-list
 /* Team tab: Pokémon Center button */
 .pokerole.actor.sheet .prp-pokecenter { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 4px; font-weight: bold; }
 .pokerole.actor.sheet .prp-pokecenter i { color: #e3350d; }
+
+/* ---- Trainer Pokédex tab (Contacts, Apps & Add-ons) follows the type theme ---- */
+.pokerole.actor.sheet.prp-themed .prp-dex-list { border-color: var(--prp-a); }
+.pokerole.actor.sheet.prp-themed .prp-dex-list legend { color: var(--prp-a-raw); border-color: var(--prp-a); }
+.pokerole.actor.sheet.prp-themed .prp-dex-entry { background: var(--prp-t-d2); border-color: var(--prp-a); }
+.pokerole.actor.sheet.prp-themed .prp-dex-entry summary input,
+.pokerole.actor.sheet.prp-themed .prp-dex-entry textarea { background: var(--prp-t-d4); border-color: var(--prp-a-d1); color: #fff; }
+.pokerole.actor.sheet.prp-themed .prp-dex-entry summary a,
+.pokerole.actor.sheet.prp-themed .prp-dex-entry summary span,
+.pokerole.actor.sheet.prp-themed .prp-dex-entry .prp-dex-text { color: #fff; }
+.pokerole.actor.sheet.prp-themed .prp-dex-entry summary a:hover { color: var(--prp-a-raw); }
+.pokerole.actor.sheet.prp-themed .prp-dex-scroll { scrollbar-color: var(--prp-a) transparent; }
+/* Light mode: brighter shades of the same colours */
+.pokerole.actor.sheet.prp-themed.theme-light .prp-dex-list,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-list { border-color: var(--prp-a-d1); }
+.pokerole.actor.sheet.prp-themed.theme-light .prp-dex-list legend,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-list legend { color: var(--prp-a-d1); }
+.pokerole.actor.sheet.prp-themed.theme-light .prp-dex-entry,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entry { background: var(--prp-t); border-color: var(--prp-a-d2); }
+.pokerole.actor.sheet.prp-themed.theme-light .prp-dex-entry summary input,
+.pokerole.actor.sheet.prp-themed.theme-light .prp-dex-entry textarea,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entry summary input,
+body.theme-light .pokerole.actor.sheet.prp-themed:not(.theme-dark) .prp-dex-entry textarea { background: var(--prp-t-d2); border-color: var(--prp-a-d2); color: #fff; }

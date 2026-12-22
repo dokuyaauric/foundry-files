@@ -95,3 +95,7 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.6
 - Installs and updates from GitHub (dokuyaauric/foundry-files), so Foundry can show an Update button for new versions.
+
+### 1.0.7
+- **Starting moves:** raising a Pokémon's level from 1 teaches it every level-up move up to its new level (from the latest games' learnsets), as known moves. Moves it already has are skipped. Modules can add learnsets for their own Pokémon (`CONFIG.POKE_RP.extraLearnsets`).
+- **Shiny art:** setting a Pokémon's variation to Shiny swaps its portrait and tokens to shiny artwork; changing it back restores the normal art. Custom art is never changed, and shiny Pokémon stay shiny when they evolve. (No shiny art yet for Terapagos Stellar, Mega Garchomp Z and the Mega Tatsugiri forms.)

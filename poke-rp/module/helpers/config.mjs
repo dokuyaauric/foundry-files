@@ -169,6 +169,8 @@ CONFIG_PL.abilityMatchups = ABILITY_MATCHUPS;
 
 // Evolution / form links that modules add to existing species, keyed by species name.
 CONFIG_PL.extraEvolutions = {};
+// Level-up learnsets from modules, keyed by species name: { "Species": [[level, moveUuid], ...] } (see helpers/learnsets.mjs).
+CONFIG_PL.extraLearnsets = {};
 
 export function getTypeMatchups(defending, abilityName) {
   const buckets = { x8: [], x4: [], x2: [], half: [], quarter: [], eighth: [], immune: [], ability: null, notes: [] };

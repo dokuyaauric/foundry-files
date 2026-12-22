@@ -4,6 +4,7 @@
  * everything personal (level, HP/EN, moves, training, items, nature, variation, biography, nickname) is kept.
  * The personal state is also snapshotted before and checked afterwards, so nothing can be lost on the way.
  */
+import { applyVariationArt } from "./shiny-art.mjs";
 import { SYSTEM_ID } from "./config.mjs";
 
 /** What the trainer has built up with this Pokémon. Must survive evolution unchanged. */
@@ -98,7 +99,7 @@ export async function evolvePokemon(actor, targetName, kind) {
   }
   // Swap art unless the actor uses custom art.
   // Species art lives in an images/pokemon folder of Poké-RP or of a module (e.g. Mahon Region).
-  const usesSpeciesArt = !oldImg || /^(systems|modules)\/[^/]+\/images\/pokemon\//.test(oldImg) || oldImg.startsWith("icons/");
+  const usesSpeciesArt = !oldImg || /^(systems|modules)\/[^/]+\/images\/pokemon(-shiny)?\//.test(oldImg) || oldImg.startsWith("icons/");
   if (usesSpeciesArt) {
     update.img = target.img;
     // An unlinked token's actor has no prototype token of its own; its token is updated below.
@@ -128,6 +129,8 @@ export async function evolvePokemon(actor, targetName, kind) {
     if (update.name && (token.name === oldName || plain(token.name) === plain(oldSpecies))) tokenUpdate.name = target.name;
     if (Object.keys(tokenUpdate).length) await token.update(tokenUpdate);
   }
+  // A shiny Pokémon keeps looking shiny after evolving.
+  if (usesSpeciesArt && actor.system.variation === "shiny") await applyVariationArt(actor);
 
   ChatMessage.implementation.create({
     speaker: ChatMessage.implementation.getSpeaker({ actor }),

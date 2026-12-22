@@ -23,3 +23,12 @@ Hooks.once("init", () => {
   // Klinklang can change into its Overdrive form (and Overdrive reverts to Klinklang).
   add("Klinklang", link("to", "Klinklang (Overdrive)", "form"));
 });
+
+/** Level-up moves for Mahon Pokémon (Poké-RP 1.0.7+): raising one from level 1 teaches its moves up to that level. */
+Hooks.once("init", () => {
+  const learnsets = CONFIG.POKE_RP?.extraLearnsets;
+  if (!learnsets) return;   // older Poké-RP: no starting moves
+  fetch("modules/mahon-region/data/learnsets.json").then(r => r.json())
+    .then(data => Object.assign(learnsets, data))
+    .catch(err => console.error("Mahon Region | couldn't load learnsets", err));
+});

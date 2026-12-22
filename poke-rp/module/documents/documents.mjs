@@ -2,6 +2,8 @@
  * Document classes: actors expose game stats to roll formulas; items post a card to chat when used.
  */
 import { CONFIG_PL, PATH, typeIcon, isTypeIcon } from "../helpers/config.mjs";
+import { learnLevelUpMoves } from "../helpers/learnsets.mjs";
+import { applyVariationArt } from "../helpers/shiny-art.mjs";
 
 export class PokeRPActor extends Actor {
   /** Lets roll formulas use @level, @stats.spe, @hp, @en, etc. */
@@ -31,6 +33,21 @@ export class PokeRPActor extends Actor {
       const theme = game.settings.get("poke-rp", "defaultTrainerTheme");
       if (CONFIG_PL.types.includes(theme) && theme !== "none") this.updateSource({ "system.theme": theme });
     }
+  }
+
+  /** Remember the level before an update, so _onUpdate can tell a Pokémon was raised from level 1. */
+  async _preUpdate(changes, options, user) {
+    if ((await super._preUpdate(changes, options, user)) === false) return false;
+    if (this.type === "pokemon" && foundry.utils.hasProperty(changes, "system.level")) options.prpOldLevel = this.system.level;
+  }
+
+  /** Done by the user who made the change: a Pokémon raised from level 1 learns its level-up moves up to its new level,
+   *  and changing its variation swaps in shiny (or normal) art. */
+  _onUpdate(changes, options, userId) {
+    super._onUpdate(changes, options, userId);
+    if (userId !== game.user.id || this.type !== "pokemon") return;
+    if (options.prpOldLevel === 1 && this.system.level > 1) learnLevelUpMoves(this, this.system.level);
+    if (foundry.utils.hasProperty(changes, "system.variation") && !options.prpVariationArt) applyVariationArt(this);
   }
 }
 

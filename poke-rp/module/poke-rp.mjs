@@ -8,10 +8,11 @@ import { PokeRPActor, PokeRPItem } from "./documents/documents.mjs";
 import { PokeRPActorSheet } from "./sheets/actor-sheet.mjs";
 import { PokeRPItemSheet } from "./sheets/item-sheet.mjs";
 import { syncGameData } from "./helpers/game-data-sync.mjs";
+import { learnLevelUpMoves } from "./helpers/learnsets.mjs";
 
 Hooks.once("init", async () => {
   CONFIG.POKE_RP = CONFIG_PL;
-  game.pokeRP = { syncGameData, config: CONFIG_PL };
+  game.pokeRP = { syncGameData, learnLevelUpMoves, config: CONFIG_PL };
 
   CONFIG.Actor.documentClass = PokeRPActor;
   CONFIG.Item.documentClass = PokeRPItem;

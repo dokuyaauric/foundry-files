@@ -22,3 +22,6 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 
 ### 1.0.3
 - Installs and updates from GitHub (dokuyaauric/foundry-files), so Foundry can show an Update button for new versions.
+
+### 1.0.4
+- Level-up learnsets for all 101 Mahon Pokémon (from the Mahon Region Stats workbook), so raising one from level 1 teaches its moves (needs Poké-RP 1.0.7). Granboa's "New Move" and Domaze's "Form Move (click)" are placeholders in the workbook and are skipped.

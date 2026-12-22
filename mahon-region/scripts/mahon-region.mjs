@@ -33,8 +33,9 @@ Hooks.once("init", () => {
     .catch(err => console.error("Mahon Region | couldn't load learnsets", err));
 });
 
-/** Cleansing Cloth: when an encounter ends, Pokémon holding one are cured of poisoning, paralysis, sleep and burns. */
-const CLEANSED = ["poison", "badlyPoisoned", "paralysis", "sleep", "burn"];
+/** Cleansing Cloth: when an encounter ends, Pokémon holding one are cured of every non-volatile status condition
+ *  (poisoning, bad poisoning, paralysis, sleep, burns and freezing). */
+const CLEANSED = ["poison", "badlyPoisoned", "paralysis", "sleep", "burn", "frozen"];
 Hooks.on("deleteCombat", async (combat) => {
   if (!game.user.isActiveGM) return;
   const cured = [];

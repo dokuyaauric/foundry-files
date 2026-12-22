@@ -28,3 +28,6 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 
 ### 1.0.5
 - **Cleansing Cloth** is now a real held item: when an encounter ends, a Pokémon holding it is cured of poisoning, paralysis, sleep and burns (a chat message says who was cleansed). It's still what Ducklett (Mahonian Form) holds to evolve into Scrubbaduck.
+
+### 1.0.6
+- Cleansing Cloth also cures freezing, so it now clears every non-volatile status condition when an encounter ends.

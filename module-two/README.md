@@ -8,7 +8,7 @@ The module's structure is in place and its compendiums are empty, ready for cont
 - **Talynia Pokémon** (folders: Talynia Pokémon, Talynia Forms)
 - **Talynia Moves** (folder: Talynia Moves)
 - **Talynia Abilities** (folder: Talynia Abilities)
-- **Talynia Items** (folders: Talynia Items, TMs)
+- **Talynia Items** (folders: Talynia Items, TMs, HMs): 182 TMs and 11 HMs from the Talynia TM List, each teaching its Poké-RP move
 
 `scripts/talynia-region.mjs` has the Poké-RP hooks ready to fill in: ability type-matchup changes, evolution links from existing Pokémon, and level-up learnsets (`data/learnsets.json`).
 
@@ -23,3 +23,6 @@ Requires Poké-RP 1.0.17 or later.
 
 ### 1.0.1
 - Update links use the release files module-two.json / module-two.zip.
+
+### 1.0.2
+- 182 TMs (TM001–TM182) and 11 HMs (HM01–HM11) from the Talynia TM List, in the TMs and HMs folders. Each one teaches its move (drop on the Moves tab to learn it, or on Training to start training it).

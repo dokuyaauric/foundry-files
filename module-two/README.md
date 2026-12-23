@@ -25,4 +25,4 @@ Requires Poké-RP 1.0.17 or later.
 - Update links use the release files module-two.json / module-two.zip.
 
 ### 1.0.2
-- 182 TMs (TM001–TM182) and 11 HMs (HM01–HM11) from the Talynia TM List, in the TMs and HMs folders. Each one teaches its move (drop on the Moves tab to learn it, or on Training to start training it).
+- 182 TMs (TM001–TM182, with TM135 as Charge) and 11 HMs (HM01–HM11) from the Talynia TM List, in the TMs and HMs folders. Each one teaches its move (drop on the Moves tab to learn it, or on Training to start training it).

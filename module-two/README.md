@@ -28,5 +28,5 @@ Requires Poké-RP 1.0.17 or later.
 - 182 TMs (TM001–TM182, with TM135 as Charge) and 11 HMs (HM01–HM11) from the Talynia TM List, in the TMs and HMs folders. Each one teaches its move (drop on the Moves tab to learn it, or on Training to start training it).
 
 ### 1.0.3
-- 40 Pokémon from the Talynia Region Stats (Variants) workbook: 31 Talynian forms, the convergent species Sludgema and Muckargo, and 7 Paradox Pokémon. Stats, types, abilities, evolutions (including from Galarian Ponyta, Dragonair, Golett and Magikarp) and level-up learnsets.
+- 40 Pokémon from the Talynia Region Stats (Variants) workbook: 31 Talynian forms, the convergent species Sludgema and Muckargo, and 7 Paradox Pokémon (Iron Reactor β and Iron Reactor are forms of one Pokémon that switch back and forth). Stats, types, abilities, evolutions (including from Galarian Ponyta, Dragonair, Golett and Magikarp) and level-up learnsets.
 - 10 new abilities and 2 new moves from the workbook's notes. Flame Dancer and Magma Core show their immunities in the type matchups.

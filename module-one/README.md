@@ -41,3 +41,10 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
 
 ### 1.0.9
 - Update links use the release files module-one.json / module-one.zip.
+
+### 1.0.10
+- Updated from the Mahon Region Index and Stats sheets:
+  - **Domaze** now has both forms: Domaze (Showtime Form stats, ability Main Event, form move Surprise Party) and **Domaze (Closing Time Form)** (its own stats, ability Lights Out, form move Dull Edge), switching back and forth like other temporary forms.
+  - Abilities renamed: Jack of All Traits → **Main Event**, Master of None → **Lights Out**.
+  - New move **Dirty Trick** (Ground, special, 75 BP / 100% / 10 PP, lowers the target's Speed); Granboa learns it at Lv. 35.
+  - **Cleansing Cloth** uses the Index's description and rules, with its price (4,000) and where to find it.

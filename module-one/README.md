@@ -48,3 +48,9 @@ Extract so that `Data/modules/mahon-region/module.json` exists, restart Foundry,
   - Abilities renamed: Jack of All Traits → **Main Event**, Master of None → **Lights Out**.
   - New move **Dirty Trick** (Ground, special, 75 BP / 100% / 10 PP, lowers the target's Speed); Granboa learns it at Lv. 35.
   - **Cleansing Cloth** uses the Index's description and rules, with its price (4,000) and where to find it.
+
+### 1.0.11
+- Updated from the Mahon Region Index and Stats sheets:
+  - Moves: Detain 50 BP, Devious Lick 80 BP, Sap Spit 65 BP, Surprise Party 110 BP with a 10% flinch chance; Shimmering Scales now harshly lowers Sp. Def; Debilitate, Premonition, Smog and Torrential Scream spell out their effects.
+  - Abilities: Main Event boosts Attack, Sp. Atk and Speed; Slippery Suds *may* lower accuracy (30%); Anger Rem's swap happens once.
+  - Pokémon: new base stats for Isolake, Posformer and Sturzerker; ability changes for Brawlynx (Sheer Force), Chateaust and Shabode (Pressure, hidden Arena Trap), Dodominous (adds Unaware) and Verdune (Stakeout); updated level-up moves for Aukward, Brawlynx, Broocada, Goobear, Greendel, Lupinyx, Mosslin, Sagidepths, Scareturne, Shellock, Tuffin and Verdune.

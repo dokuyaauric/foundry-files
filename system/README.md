@@ -140,3 +140,6 @@ against PokeAPI, Pokémon Showdown and Bulbapedia. Pokémon and item art: offici
 
 ### 1.0.18
 - Update links use the release files system.json / system.zip.
+
+### 1.0.19
+- **Wonder Orbs:** all 83 Wonder Orbs from Pokémon Mystery Dungeon in a new "Wonder Orbs" folder in the Items compendium, with a short effect for each. They are used up when used, except the hold items Reviver Orb, Possess Orb and Revive All Orb.
